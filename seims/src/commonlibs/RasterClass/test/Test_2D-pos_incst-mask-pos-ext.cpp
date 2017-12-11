@@ -32,7 +32,7 @@ namespace {
 using ::testing::TestWithParam;
 using ::testing::Values;
 
-string apppath = GetAppPath(); 
+string apppath = GetAppPath();
 
 string rs1_asc = apppath + "../data/dem_1.asc";
 string rs2_asc = apppath + "../data/dem_2.asc";
@@ -203,7 +203,7 @@ TEST_P(clsRasterDataTestMultiPosIncstMaskPosExt, RasterIO) {
     EXPECT_TRUE(rs->outputToFile(newfullname));
 
     /** Copy constructor **/
-    clsRasterData<float, int>* copyrs = new clsRasterData<float, int>(rs);
+    clsRasterData<float, int> *copyrs = new clsRasterData<float, int>(rs);
     // Selected tests
     EXPECT_EQ(73, copyrs->getCellNumber());  // m_nCells
     EXPECT_EQ(3, copyrs->getLayers());
@@ -212,27 +212,27 @@ TEST_P(clsRasterDataTestMultiPosIncstMaskPosExt, RasterIO) {
 
 #ifdef USE_MONGODB
     /** MongoDB I/O test **/
-    MongoClient* conn = MongoClient::Init("127.0.0.1", 27017);
+    MongoClient *conn = MongoClient::Init("127.0.0.1", 27017);
     ASSERT_NE(nullptr, conn);
-    string gfsfilename = "dem2d_" + GetSuffix(oldfullname);
-    MongoGridFS* gfs = new MongoGridFS(conn->getGridFS("test", "spatial"));
+    string gfsfilename = newfullname + "_" + GetSuffix(oldfullname);
+    MongoGridFS *gfs = new MongoGridFS(conn->getGridFS("test", "spatial"));
     gfs->removeFile(gfsfilename);
     copyrs->outputToMongoDB(gfsfilename, gfs);
     clsRasterData<float, int> *mongors = clsRasterData<float, int>::Init(gfs, gfsfilename.c_str(), true, maskrs, true);
     // test mongors data
-    EXPECT_EQ(73, copyrs->getCellNumber());  // m_nCells
-    EXPECT_EQ(3, copyrs->getLayers());
-    EXPECT_EQ(64, copyrs->getValidNumber(1));
-    EXPECT_FLOAT_EQ(8.43900000f, copyrs->getAverage(3));
+    EXPECT_EQ(73, mongors->getCellNumber());  // m_nCells
+    EXPECT_EQ(3, mongors->getLayers());
+    EXPECT_EQ(64, mongors->getValidNumber(1));
+    EXPECT_FLOAT_EQ(8.43900000f, mongors->getAverage(3));
     // output to asc/tif file for comparison
-    EXPECT_TRUE(rs->outputToFile(newfullname4mongo));
+    EXPECT_TRUE(mongors->outputToFile(newfullname4mongo));
 #endif
     delete copyrs;
 }
 
 INSTANTIATE_TEST_CASE_P(MultipleLayers, clsRasterDataTestMultiPosIncstMaskPosExt,
-    Values(new inputRasterFiles(rs1_asc, rs2_asc, rs3_asc, mask_asc_file),
-    new inputRasterFiles(rs1_tif, rs2_tif, rs3_tif, mask_tif_file)));
+                        Values(new inputRasterFiles(rs1_asc, rs2_asc, rs3_asc, mask_asc_file),
+                               new inputRasterFiles(rs1_tif, rs2_tif, rs3_tif, mask_tif_file)));
 #else
 TEST(DummyTest, ValueParameterizedTestsAreNotSupportedOnThisPlatform) {}
 
