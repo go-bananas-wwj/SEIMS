@@ -2,20 +2,21 @@
 
 #include "text.h"
 
-MUSK_CH::MUSK_CH() : m_dt(-1), m_nreach(-1), m_layeringMethod(UP_DOWN), m_subbasinID(-1), m_outletID(-1), m_Kchb(nullptr),
-                     m_Kbank(nullptr), m_Epch(NODATA_VALUE), m_Bnk0(NODATA_VALUE), m_Chs0_perc(NODATA_VALUE),
-                     m_aBank(NODATA_VALUE), m_chSideSlope(nullptr),
-                     m_bBank(NODATA_VALUE), m_subbasin(nullptr), m_qsSub(nullptr),
-                     m_reachDownStream(nullptr), m_chWidth(nullptr),
-                     m_chLen(nullptr), m_chDepth(nullptr), m_chVel(nullptr), m_area(nullptr),
-                     m_ptSub(nullptr), m_qiSub(nullptr), m_qgSub(nullptr), m_petCh(nullptr),
-                     m_gwStorage(nullptr), m_Vseep0(0.f),
-                     m_bankStorage(nullptr), m_seepage(nullptr),
-                     m_qsCh(nullptr), m_qiCh(nullptr), m_qgCh(nullptr),
-                     m_x(NODATA_VALUE), m_co1(NODATA_VALUE), m_qIn(nullptr), m_chStorage(nullptr),
-                     m_preChStorage(nullptr), m_qOut(nullptr),
-                     m_deepGroundwater(0.f), m_chWTdepth(nullptr), m_preChWTDepth(nullptr),
-                     m_chWTWidth(nullptr), m_chBtmWidth(nullptr) {
+MUSK_CH::MUSK_CH() :
+    m_dt(-1), m_nreach(-1), m_inputSubbsnID(-1), m_outletID(-1), m_ptSub(nullptr),
+    m_Kchb(nullptr), m_Kbank(nullptr), m_Epch(NODATA_VALUE), m_Bnk0(NODATA_VALUE),
+    m_chSideSlope(nullptr), m_Chs0_perc(NODATA_VALUE),
+    m_Vseep0(0.f), m_aBank(NODATA_VALUE), m_bBank(NODATA_VALUE),
+    m_subbsnID(nullptr), m_area(nullptr),
+    m_petCh(nullptr), m_qsSub(nullptr), m_qiSub(nullptr), m_qgSub(nullptr),
+    m_gwStorage(nullptr), m_qsCh(nullptr), m_qiCh(nullptr), m_qgCh(nullptr),
+    m_chWidth(nullptr), m_chWTWidth(nullptr),
+    m_chBtmWidth(nullptr), m_chDepth(nullptr),
+    m_chWTdepth(nullptr), m_preChWTDepth(nullptr), m_chLen(nullptr),
+    m_chVel(nullptr), m_bankStorage(nullptr), m_deepGroundwater(0.f), m_seepage(nullptr),
+    m_reachDownStream(nullptr), m_x(NODATA_VALUE),
+    m_co1(NODATA_VALUE), m_chStorage(nullptr), m_preChStorage(nullptr),
+    m_qRchOut(nullptr), m_qIn(nullptr) {
 }
 
 MUSK_CH::~MUSK_CH() {
@@ -23,7 +24,7 @@ MUSK_CH::~MUSK_CH() {
 
     if (nullptr != m_chStorage) Release1DArray(m_chStorage);
     if (nullptr != m_preChStorage) Release1DArray(m_preChStorage);
-    if (nullptr != m_qOut) Release1DArray(m_qOut);
+    if (nullptr != m_qRchOut) Release1DArray(m_qRchOut);
     if (nullptr != m_bankStorage) Release1DArray(m_bankStorage);
     if (nullptr != m_seepage) Release1DArray(m_seepage);
     if (nullptr != m_qsCh) Release1DArray(m_qsCh);
@@ -40,32 +41,32 @@ MUSK_CH::~MUSK_CH() {
 bool MUSK_CH::CheckInputData() {
     CHECK_POSITIVE(MID_MUSK_CH, m_dt);
     CHECK_POSITIVE(MID_MUSK_CH, m_nreach);
-    CHECK_NONNEGATIVE(MID_MUSK_CH, m_subbasinID);
+    CHECK_NONNEGATIVE(MID_MUSK_CH, m_inputSubbsnID);
     CHECK_POSITIVE(MID_MUSK_CH, m_outletID);
-    CHECK_DATA(MID_MUSK_CH, FloatEqual(m_x, NODATA_VALUE), "The parameter: m_x has not been set.");
-    CHECK_DATA(MID_MUSK_CH, FloatEqual(m_co1, NODATA_VALUE), "The parameter: m_co1 has not been set.");
+    CHECK_NODATA(MID_MUSK_CH, m_x);
+    CHECK_NODATA(MID_MUSK_CH, m_co1);
     CHECK_POINTER(MID_MUSK_CH, m_Kchb);
     CHECK_POINTER(MID_MUSK_CH, m_Kbank);
-    CHECK_DATA(MID_MUSK_CH, FloatEqual(m_Epch, NODATA_VALUE), "The parameter: m_Epch has not been set.");
-    CHECK_DATA(MID_MUSK_CH, FloatEqual(m_Bnk0, NODATA_VALUE), "The parameter: m_Bnk0 has not been set.");
-    CHECK_DATA(MID_MUSK_CH, FloatEqual(m_Chs0_perc, NODATA_VALUE), "The parameter: m_Chs0_perc has not been set.");
-    CHECK_DATA(MID_MUSK_CH, FloatEqual(m_aBank, NODATA_VALUE), "The parameter: m_aBank has not been set.");
-    CHECK_DATA(MID_MUSK_CH, FloatEqual(m_bBank, NODATA_VALUE), "The parameter: m_bBank has not been set.");
-    CHECK_DATA(MID_MUSK_CH, FloatEqual(m_Vseep0, NODATA_VALUE), "The parameter: m_Vseep0 has not been set.");
-    CHECK_POINTER(MID_MUSK_CH, m_subbasin);
+    CHECK_NODATA(MID_MUSK_CH, m_Epch);
+    CHECK_NODATA(MID_MUSK_CH, m_Bnk0);
+    CHECK_NODATA(MID_MUSK_CH, m_Chs0_perc);
+    CHECK_NODATA(MID_MUSK_CH, m_aBank);
+    CHECK_NODATA(MID_MUSK_CH, m_bBank);
+    CHECK_NODATA(MID_MUSK_CH, m_Vseep0);
+    CHECK_POINTER(MID_MUSK_CH, m_subbsnID);
     CHECK_POINTER(MID_MUSK_CH, m_qsSub);
     CHECK_POINTER(MID_MUSK_CH, m_chWidth);
     return true;
 }
 
-void MUSK_CH:: InitialOutputs() {
+void MUSK_CH::InitialOutputs() {
     CHECK_POSITIVE(MID_MUSK_CH, m_nreach);
     //initial channel storage
     if (nullptr == m_chStorage) {
         m_chStorage = new float[m_nreach + 1];
         m_preChStorage = new float[m_nreach + 1];
         m_qIn = new float[m_nreach + 1];
-        m_qOut = new float[m_nreach + 1];
+        m_qRchOut = new float[m_nreach + 1];
         m_bankStorage = new float[m_nreach + 1];
         m_seepage = new float[m_nreach + 1];
         m_qsCh = new float[m_nreach + 1];
@@ -79,10 +80,12 @@ void MUSK_CH:: InitialOutputs() {
         for (int i = 1; i <= m_nreach; i++) {
             float qiSub = 0.f;
             float qgSub = 0.f;
-            if (nullptr != m_qiSub) { // interflow (subsurface flow)
+            if (nullptr != m_qiSub) {
+                // interflow (subsurface flow)
                 qiSub = m_qiSub[i];
             }
-            if (nullptr != m_qgSub) { // groundwater
+            if (nullptr != m_qgSub) {
+                // groundwater
                 qgSub = m_qgSub[i];
             }
             m_seepage[i] = 0.f;
@@ -90,7 +93,7 @@ void MUSK_CH:: InitialOutputs() {
             m_chBtmWidth[i] = m_chWidth[i] - 2.f * m_chSideSlope[i] * m_chDepth[i];
             if (m_chBtmWidth[i] <= UTIL_ZERO) {
                 m_chBtmWidth[i] = 0.5f * m_chWidth[i];
-                m_chSideSlope[i] = (m_chWidth[i] - m_chBtmWidth[i]) / 2.f / m_chDepth[i];
+                m_chSideSlope[i] = (m_chWidth[i] - m_chBtmWidth[i]) * 0.5f / m_chDepth[i];
             }
             m_chWTdepth[i] = m_chDepth[i] * m_Chs0_perc;
             m_chWTWidth[i] = m_chBtmWidth[i] + 2.f * m_chSideSlope[i] * m_chWTdepth[i];
@@ -98,7 +101,7 @@ void MUSK_CH:: InitialOutputs() {
             m_chStorage[i] = m_chLen[i] * m_chWTdepth[i] * (m_chBtmWidth[i] + m_chSideSlope[i] * m_chWTdepth[i]);
             m_preChStorage[i] = m_chStorage[i];
             m_qIn[i] = 0.f;
-            m_qOut[i] = m_qsSub[i] + qiSub + qgSub;
+            m_qRchOut[i] = m_qsSub[i] + qiSub + qgSub;
             m_qsCh[i] = m_qsSub[i];
             m_qiCh[i] = qiSub;
             m_qgCh[i] = qgSub;
@@ -118,13 +121,13 @@ void MUSK_CH::PointSourceLoading() {
             m_ptSub[i] = 0.f;
         }
         //cout<<"unique Point Source Factory ID: "<<it->first<<endl;
-        vector<int> m_ptSrcMgtSeqs = it->second->GetPointSrcMgtSeqs();
-        map<int, PointSourceMgtParams *> m_pointSrcMgtMap = it->second->GetPointSrcMgtMap();
-        vector<int> m_ptSrcIDs = it->second->GetPointSrcIDs();
-        map<int, PointSourceLocations *> m_pointSrcLocsMap = it->second->GetPointSrcLocsMap();
+        vector<int>& m_ptSrcMgtSeqs = it->second->GetPointSrcMgtSeqs();
+        map<int, PointSourceMgtParams *>& m_pointSrcMgtMap = it->second->GetPointSrcMgtMap();
+        vector<int>& m_ptSrcIDs = it->second->GetPointSrcIDs();
+        map<int, PointSourceLocations *>& m_pointSrcLocsMap = it->second->GetPointSrcLocsMap();
         // 1. looking for management operations from m_pointSrcMgtMap
         for (auto seqIter = m_ptSrcMgtSeqs.begin(); seqIter != m_ptSrcMgtSeqs.end(); ++seqIter) {
-            PointSourceMgtParams *curPtMgt = m_pointSrcMgtMap.at(*seqIter);
+            PointSourceMgtParams* curPtMgt = m_pointSrcMgtMap.at(*seqIter);
             // 1.1 If current day is beyond the date range, then continue to next management
             if (curPtMgt->GetStartDate() != 0 && curPtMgt->GetEndDate() != 0) {
                 if (m_date < curPtMgt->GetStartDate() || m_date > curPtMgt->GetEndDate()) {
@@ -136,7 +139,7 @@ void MUSK_CH::PointSourceLoading() {
             // 1.3 Sum up all point sources
             for (auto locIter = m_ptSrcIDs.begin(); locIter != m_ptSrcIDs.end(); ++locIter) {
                 if (m_pointSrcLocsMap.find(*locIter) != m_pointSrcLocsMap.end()) {
-                    PointSourceLocations *curPtLoc = m_pointSrcLocsMap.at(*locIter);
+                    PointSourceLocations* curPtLoc = m_pointSrcLocsMap.at(*locIter);
                     int curSubID = curPtLoc->GetSubbasinID();
                     m_ptSub[curSubID] += per_wtrVol * curPtLoc->GetSize() / 86400.f; /// m3/'size'/day ==> m3/s
                 }
@@ -146,18 +149,18 @@ void MUSK_CH::PointSourceLoading() {
 }
 
 int MUSK_CH::Execute() {
-     InitialOutputs();
+    InitialOutputs();
     /// load point source water volume from m_ptSrcFactory
     PointSourceLoading();
-    for (auto it = m_reachLayers.begin(); it != m_reachLayers.end(); ++it) {
+    for (auto it = m_rteLyrs.begin(); it != m_rteLyrs.end(); ++it) {
         // There are not any flow relationship within each routing layer.
         // So parallelization can be done here.
-        int reachNum = it->second.size();
+        int reachNum = CVT_INT(it->second.size());
         // the size of m_reachLayers (map) is equal to the maximum stream order
 #pragma omp parallel for
         for (int i = 0; i < reachNum; i++) {
             int reachIndex = it->second[i]; // index in the array, i.e., subbasinID
-            if (m_subbasinID == 0 || m_subbasinID == reachIndex) {
+            if (m_inputSubbsnID == 0 || m_inputSubbsnID == reachIndex) {
                 // for OpenMP version, all reaches will be executed,
                 // for MPI version, only the current reach will be executed.
                 ChannelFlow(reachIndex);
@@ -167,10 +170,10 @@ int MUSK_CH::Execute() {
     return 0;
 }
 
-bool MUSK_CH::CheckInputSize(const char *key, int n) {
+bool MUSK_CH::CheckInputSize(const char* key, const int n) {
     if (n <= 0) {
-        throw ModelException(MID_MUSK_CH, "CheckInputSize",
-                             "Input data for " + string(key) + " is invalid. The size could not be less than zero.");
+        throw ModelException(MID_MUSK_CH, "CheckInputSize", "Input data for " + string(key) +
+                             " is invalid. The size could not be less than zero.");
     }
     if (m_nreach != n - 1) {
         if (m_nreach <= 0) {
@@ -178,59 +181,59 @@ bool MUSK_CH::CheckInputSize(const char *key, int n) {
         } else {
             std::ostringstream oss;
             oss << "Input data for " + string(key) << " is invalid with size: " << n << ". The origin size is " <<
-                m_nreach << ".\n";
+                    m_nreach << ".\n";
             throw ModelException(MID_MUSK_CH, "CheckInputSize", oss.str());
         }
     }
     return true;
 }
 
-void MUSK_CH::SetValue(const char *key, float value) {
+void MUSK_CH::SetValue(const char* key, const float value) {
     string sk(key);
-    if (StringMatch(sk, VAR_OUTLETID)) { m_outletID = int(value); }
-    else if (StringMatch(sk, Tag_SubbasinId)) { m_subbasinID = int(value); }
-    else if (StringMatch(sk, Tag_ChannelTimeStep)) { m_dt = int(value); }
-    else if (StringMatch(sk, Tag_LayeringMethod)) { m_layeringMethod = LayeringMethod(int(value)); }
-    else if (StringMatch(sk, VAR_EP_CH)) { m_Epch = value; }
-    else if (StringMatch(sk, VAR_BNK0)) { m_Bnk0 = value; }
-    else if (StringMatch(sk, VAR_CHS0_PERC)) { m_Chs0_perc = value; }
-    else if (StringMatch(sk, VAR_VSEEP0)) { m_Vseep0 = value; }
-    else if (StringMatch(sk, VAR_A_BNK)) { m_aBank = value; }
-    else if (StringMatch(sk, VAR_B_BNK)) { m_bBank = value; }
-    else if (StringMatch(sk, VAR_MSK_X)) { m_x = value; }
-    else if (StringMatch(sk, VAR_MSK_CO1)) { m_co1 = value; }
-    else if (StringMatch(sk, VAR_GWRQ)) { m_deepGroundwater = value; }
+    if (StringMatch(sk, VAR_OUTLETID)) m_outletID = CVT_INT(value);
+    else if (StringMatch(sk, Tag_SubbasinId)) m_inputSubbsnID = CVT_INT(value);
+    else if (StringMatch(sk, Tag_ChannelTimeStep)) m_dt = CVT_INT(value);
+    else if (StringMatch(sk, VAR_EP_CH)) m_Epch = value;
+    else if (StringMatch(sk, VAR_BNK0)) m_Bnk0 = value;
+    else if (StringMatch(sk, VAR_CHS0_PERC)) m_Chs0_perc = value;
+    else if (StringMatch(sk, VAR_VSEEP0)) m_Vseep0 = value;
+    else if (StringMatch(sk, VAR_A_BNK)) m_aBank = value;
+    else if (StringMatch(sk, VAR_B_BNK)) m_bBank = value;
+    else if (StringMatch(sk, VAR_MSK_X)) m_x = value;
+    else if (StringMatch(sk, VAR_MSK_CO1)) m_co1 = value;
+    else if (StringMatch(sk, VAR_GWRQ)) m_deepGroundwater = value;
     else {
         throw ModelException(MID_MUSK_CH, "SetValue", "Parameter " + sk + " does not exist.");
     }
 }
 
-void MUSK_CH::SetValueByIndex(const char *key, int index, float value) {
-    if (m_subbasinID == 0) return; // Not for omp version
+void MUSK_CH::SetValueByIndex(const char* key, const int index, const float value) {
+    if (m_inputSubbsnID == 0) return;           // Not for omp version
     if (index <= 0 || index > m_nreach) return; // index should belong 1 ~ m_nreach
-    if (nullptr == m_qOut)  InitialOutputs();
+    if (nullptr == m_qRchOut) InitialOutputs();
     string sk(key);
     /// Set single value of array1D of current subbasin
-    if (StringMatch(sk, VAR_SBOF)) { m_qsSub[index] = value;}
-    else if (StringMatch(sk, VAR_SBIF)) { m_qiSub[index] = value;}
-    else if (StringMatch(sk, VAR_SBQG)) { m_qgSub[index] = value; }
-    else if (StringMatch(sk, VAR_SBPET)) { m_petCh[index] = value; }
-    else if (StringMatch(sk, VAR_SBGS)) { m_gwStorage[index] = value; }
-    /// IN/OUTPUT variables
-    else if (StringMatch(sk, VAR_QRECH)) { m_qOut[index] = value; }
-    else if (StringMatch(sk, VAR_QS)) { m_qsCh[index] = value; }
-    else if (StringMatch(sk, VAR_QI)) { m_qiCh[index] = value; }
-    else if (StringMatch(sk, VAR_QG)) { m_qgCh[index] = value; }
+    if (StringMatch(sk, VAR_SBOF)) m_qsSub[index] = value;
+    else if (StringMatch(sk, VAR_SBIF)) m_qiSub[index] = value;
+    else if (StringMatch(sk, VAR_SBQG)) m_qgSub[index] = value;
+    else if (StringMatch(sk, VAR_SBPET)) m_petCh[index] = value;
+    else if (StringMatch(sk, VAR_SBGS)) m_gwStorage[index] = value;
+        /// IN/OUTPUT variables
+    else if (StringMatch(sk, VAR_QRECH)) m_qRchOut[index] = value;
+    else if (StringMatch(sk, VAR_QS)) m_qsCh[index] = value;
+    else if (StringMatch(sk, VAR_QI)) m_qiCh[index] = value;
+    else if (StringMatch(sk, VAR_QG)) m_qgCh[index] = value;
     else {
         throw ModelException(MID_MUSK_CH, "SetValueByIndex", "Parameter " + sk + " does not exist.");
     }
 }
 
-void MUSK_CH::Set1DData(const char *key, int n, float *value) {
+void MUSK_CH::Set1DData(const char* key, const int n, float* value) {
     string sk(key);
     //check the input data
-    if (StringMatch(sk, VAR_SUBBSN)) { m_subbasin = value; }
-    else if (StringMatch(sk, VAR_SBOF)) {
+    if (StringMatch(sk, VAR_SUBBSN)) {
+        m_subbsnID = value;
+    } else if (StringMatch(sk, VAR_SBOF)) {
         CheckInputSize(key, n);
         m_qsSub = value;
     } else if (StringMatch(sk, VAR_SBIF)) {
@@ -250,28 +253,28 @@ void MUSK_CH::Set1DData(const char *key, int n, float *value) {
     }
 }
 
-void MUSK_CH::GetValue(const char *key, float *value) {
-     InitialOutputs();
+void MUSK_CH::GetValue(const char* key, float* value) {
+    InitialOutputs();
     string sk(key);
-    if (StringMatch(sk, VAR_QOUTLET)) { *value = m_qOut[m_outletID]; }
-    else if (StringMatch(sk, VAR_QSOUTLET)) { *value = m_qsCh[m_outletID]; }
-    /// IN/OUTPUT variables
-    else if (StringMatch(sk, VAR_QRECH) && m_subbasinID > 0) { *value = m_qOut[m_subbasinID]; }
-    else if (StringMatch(sk, VAR_QS) && m_subbasinID > 0) { *value = m_qsCh[m_subbasinID]; }
-    else if (StringMatch(sk, VAR_QI) && m_subbasinID > 0) { *value = m_qiCh[m_subbasinID]; }
-    else if (StringMatch(sk, VAR_QG) && m_subbasinID > 0) { *value = m_qgCh[m_subbasinID]; }
+    if (StringMatch(sk, VAR_QOUTLET)) *value = m_qRchOut[m_outletID];
+    else if (StringMatch(sk, VAR_QSOUTLET)) *value = m_qsCh[m_outletID];
+        /// IN/OUTPUT variables
+    else if (StringMatch(sk, VAR_QRECH) && m_inputSubbsnID > 0) *value = m_qRchOut[m_inputSubbsnID];
+    else if (StringMatch(sk, VAR_QS) && m_inputSubbsnID > 0) *value = m_qsCh[m_inputSubbsnID];
+    else if (StringMatch(sk, VAR_QI) && m_inputSubbsnID > 0) *value = m_qiCh[m_inputSubbsnID];
+    else if (StringMatch(sk, VAR_QG) && m_inputSubbsnID > 0) *value = m_qgCh[m_inputSubbsnID];
     else {
         throw ModelException(MID_MUSK_CH, "GetValue", "Parameter " + sk + " does not exist.");
     }
 }
 
-void MUSK_CH::Get1DData(const char *key, int *n, float **data) {
-     InitialOutputs();
+void MUSK_CH::Get1DData(const char* key, int* n, float** data) {
+    InitialOutputs();
     string sk(key);
     *n = m_nreach + 1;
     if (StringMatch(sk, VAR_QRECH)) {
-        m_qOut[0] = m_qOut[m_outletID];
-        *data = m_qOut;
+        m_qRchOut[0] = m_qRchOut[m_outletID];
+        *data = m_qRchOut;
     } else if (StringMatch(sk, VAR_QS)) {
         m_qsCh[0] = m_qsCh[m_outletID];
         *data = m_qsCh;
@@ -310,9 +313,9 @@ void MUSK_CH::Get1DData(const char *key, int *n, float **data) {
     }
 }
 
-void MUSK_CH::SetScenario(Scenario *sce) {
+void MUSK_CH::SetScenario(Scenario* sce) {
     if (nullptr != sce) {
-        map<int, BMPFactory *> tmpBMPFactories = sce->GetBMPFactories();
+        map<int, BMPFactory *>& tmpBMPFactories = sce->GetBMPFactories();
         for (auto it = tmpBMPFactories.begin(); it != tmpBMPFactories.end(); ++it) {
             /// Key is uniqueBMPID, which is calculated by BMP_ID * 100000 + subScenario;
             if (it->first / 100000 == BMP_TYPE_POINTSOURCE) {
@@ -325,7 +328,7 @@ void MUSK_CH::SetScenario(Scenario *sce) {
     }
 }
 
-void MUSK_CH::SetReaches(clsReaches *reaches) {
+void MUSK_CH::SetReaches(clsReaches* reaches) {
     if (nullptr == reaches) {
         throw ModelException(MID_MUSK_CH, "SetReaches", "The reaches input can not to be NULL.");
     }
@@ -342,10 +345,10 @@ void MUSK_CH::SetReaches(clsReaches *reaches) {
     if (nullptr == m_Kchb) reaches->GetReachesSingleProperty(REACH_KBED, &m_Kchb);
 
     m_reachUpStream = reaches->GetUpStreamIDs();
-    m_reachLayers = reaches->GetReachLayers();
+    m_rteLyrs = reaches->GetReachLayers();
 }
 
-void MUSK_CH::GetDt(float timeStep, float fmin, float fmax, float &dt, int &n) {
+void MUSK_CH::GetDt(float timeStep, float fmin, float fmax, float& dt, int& n) {
     if (fmax >= timeStep) {
         dt = timeStep;
         n = 1;
@@ -361,7 +364,7 @@ void MUSK_CH::GetDt(float timeStep, float fmin, float fmax, float &dt, int &n) {
     }
 }
 
-void MUSK_CH::GetCoefficients(float reachLength, float v0, MuskWeights &weights) {
+void MUSK_CH::GetCoefficients(const float reachLength, const float v0, MuskWeights& weights) {
     float K = (4.64f - 3.64f * m_co1) * reachLength / (5.f * v0 / 3.f);
 
     float min = 2.f * K * m_x;
@@ -390,11 +393,11 @@ void MUSK_CH::GetCoefficients(float reachLength, float v0, MuskWeights &weights)
     }
 }
 
-void MUSK_CH::updateWaterWidthDepth(int i) {
+void MUSK_CH::updateWaterWidthDepth(const int i) {
     /// update channel water depth and width according to channel water storage
     float crossArea = m_chStorage[i] / m_chLen[i];
     m_chWTdepth[i] =
-        (sqrt(m_chBtmWidth[i] * m_chBtmWidth[i] + 4.f * m_chSideSlope[i] * crossArea) - m_chBtmWidth[i]) / 2.f /
+            (sqrt(m_chBtmWidth[i] * m_chBtmWidth[i] + 4.f * m_chSideSlope[i] * crossArea) - m_chBtmWidth[i]) / 2.f /
             m_chSideSlope[i];
     if (m_chWTdepth[i] < UTIL_ZERO) {
         m_chWTWidth[i] = m_chBtmWidth[i];
@@ -403,7 +406,7 @@ void MUSK_CH::updateWaterWidthDepth(int i) {
     }
 }
 
-void MUSK_CH::ChannelFlow(int i) {
+void MUSK_CH::ChannelFlow(const int i) {
     float st0 = m_chStorage[i];
     float qiSub = 0.f; /// interflow flow
     if (nullptr != m_qiSub && m_qiSub[i] >= 0.f) {
@@ -420,7 +423,7 @@ void MUSK_CH::ChannelFlow(int i) {
     //////////////////////////////////////////////////////////////////////////
     // first add all the inflow water
     // 1. water from this subbasin
-    float qIn = m_qsSub[i] + qiSub + qgSub + ptSub + m_deepGroundwater;  /// m^3/s
+    float qIn = m_qsSub[i] + qiSub + qgSub + ptSub + m_deepGroundwater; /// m^3/s
     // 2. water from upstream reaches
     float qsUp = 0.f;
     float qiUp = 0.f;
@@ -451,8 +454,8 @@ void MUSK_CH::ChannelFlow(int i) {
     //////////////////////////////////////////////////////////////////////////
     // then subtract all the outflow water
     // 1. transmission losses to deep aquifer, which is lost from the system
-    // the unit of kchb is mm/hr
-    float seepage = m_Kchb[i] / 1000.f / 3600.f * m_chBtmWidth[i] * m_chLen[i] * m_dt;
+    // the unit of kchb is mm/hr, 1. / 1000. / 3600. = 2.7777777777777776e-07
+    float seepage = m_Kchb[i] * 2.7777777777777776e-07f * m_chBtmWidth[i] * m_chLen[i] * m_dt;
     //if(i == 2) cout << "seepage: " << seepage << endl;
     if (qgSub < UTIL_ZERO) {
         if (m_chStorage[i] > seepage) {
@@ -470,7 +473,7 @@ void MUSK_CH::ChannelFlow(int i) {
     //float dch = m_chStorage[i] / (m_chWTWidth[i] * m_chLen[i]);
     float dch = m_chWTdepth[i];
     float bankLen = dch * sqrt(1.f + m_chSideSlope[i] * m_chSideSlope[i]);
-    float bankInLoss = 2.f * m_Kbank[i] / 1000.f / 3600.f * bankLen * m_chLen[i] * m_dt;   // m^3
+    float bankInLoss = 2.f * m_Kbank[i] * 2.7777777777777776e-07f * bankLen * m_chLen[i] * m_dt; // m^3
     //bankInLoss = 0.f; //TODO, why not consider bankage loss?
     if (m_chStorage[i] > bankInLoss) {
         m_chStorage[i] -= bankInLoss;
@@ -485,12 +488,12 @@ void MUSK_CH::ChannelFlow(int i) {
     m_bankStorage[i] = m_bankStorage[i] + bankInLoss - bankOutGw;
     if (nullptr != m_gwStorage) {
         m_gwStorage[i] += bankOutGw / m_area[i] * 1000.f;
-    }   // updated groundwater storage
+    } // updated groundwater storage
 
     // 3. evaporation losses
     float et = 0.f;
     if (nullptr != m_petCh) {
-        et = m_Epch * m_petCh[i] / 1000.0f * m_chWTWidth[i] * m_chLen[i];    //m3
+        et = m_Epch * m_petCh[i] * 0.001f * m_chWTWidth[i] * m_chLen[i]; //m3
         if (m_chStorage[i] > et) {
             m_chStorage[i] -= et;
         } else {
@@ -499,7 +502,7 @@ void MUSK_CH::ChannelFlow(int i) {
         }
     }
     if (FloatEqual(m_chStorage[i], 0.f)) {
-        m_qOut[i] = 0.f;
+        m_qRchOut[i] = 0.f;
         m_qsCh[i] = 0.f;
         m_qiCh[i] = 0.f;
         m_qgCh[i] = 0.f;
@@ -523,23 +526,23 @@ void MUSK_CH::ChannelFlow(int i) {
     int n = wt.n;
     float q = 0.f;
     for (int j = 0; j < n; j++) {
-        m_qOut[i] = wt.c1 * qIn + wt.c2 * m_qIn[i] + wt.c3 * m_qOut[i];
+        m_qRchOut[i] = wt.c1 * qIn + wt.c2 * m_qIn[i] + wt.c3 * m_qRchOut[i];
         m_qIn[i] = qIn;
-        float tmp = m_chStorage[i] + (qIn - totalLoss / m_dt - m_qOut[i]) * wt.dt;
+        float tmp = m_chStorage[i] + (qIn - totalLoss / m_dt - m_qRchOut[i]) * wt.dt;
         if (tmp < 0.f) {
-            m_qOut[i] = m_chStorage[i] / wt.dt + qIn;
+            m_qRchOut[i] = m_chStorage[i] / wt.dt + qIn;
             m_chStorage[i] = 0.f;
         } else {
             m_chStorage[i] = tmp;
         }
-        q += m_qOut[i];
+        q += m_qRchOut[i];
     }
-    m_qOut[i] = q / n;
+    m_qRchOut[i] = q / n;
 
     float qInSum = m_qsSub[i] + qiSub + qgSub + qsUp + qiUp + qgUp;
-    m_qsCh[i] = m_qOut[i] * (m_qsSub[i] + qsUp) / qInSum;
-    m_qiCh[i] = m_qOut[i] * (qiSub + qiUp) / qInSum;
-    m_qgCh[i] = m_qOut[i] * (qgSub + qgUp) / qInSum;
+    m_qsCh[i] = m_qRchOut[i] * (m_qsSub[i] + qsUp) / qInSum;
+    m_qiCh[i] = m_qRchOut[i] * (qiSub + qiUp) / qInSum;
+    m_qgCh[i] = m_qRchOut[i] * (qgSub + qgUp) / qInSum;
 
     // set variables for next time step
     m_qIn[i] = qIn;
