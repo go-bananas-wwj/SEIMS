@@ -26,7 +26,7 @@ ARG INSTALL_DIR=/seims/dist
 RUN cd /seims \
     && mkdir build \
     && cd build \
-    && cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${INSTALL_DIR} \
+    && cmake .. -DCMAKE_BUILD_TYPE=Release -DINSTALL_PREFIX=${INSTALL_DIR} \
     && make -j 8 \
     && make install -j 8 \
     && cd ..
