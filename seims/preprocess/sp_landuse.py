@@ -92,8 +92,8 @@ class LanduseUtilClass(object):
             n = len(landuse_attr_list)
             f_reclass_lu.write('%d\n' % n)
             f_reclass_lu.write('\n'.join(landuse_attr_list))
-        s = '"%s/reclassify" %s' % (bin_dir, config_file)
-        UtilClass.run_command(s)
+        cmd_list = ['%s/reclassify' % bin_dir, config_file]
+        UtilClass.run_command(cmd_list)
 
     @staticmethod
     def lookup_specific_landcover_parameters(cfg):
@@ -211,7 +211,10 @@ class LanduseUtilClass(object):
             if lucc_id < 0 or MathClass.floatequal(lucc_id, nodata_value):
                 return DEFAULT_NODATA
             else:
-                hg = int(hg) - 1
+                hg = int(hg)
+                if hg < 1 or hg > 4:
+                    return DEFAULT_NODATA
+                hg = hg - 1
                 if lucc_id not in cn2_map:
                     print("lucc %d not existed in cn2 lookup table!" % lucc_id)
                     return DEFAULT_NODATA
@@ -255,11 +258,15 @@ class LanduseUtilClass(object):
             """Calculate runoff coefficient by landuse, soil texture and slope."""
             if abs(lu_id - nodata_value1) < UTIL_ZERO or int(lu_id) < 0:
                 return nodata_value2
+            st = int(soil_texture)
+            if st < 1 or st > 12:
+                return nodata_value2
+            stid = st - 1
             if int(lu_id) not in list(runoff_c0.keys()):
                 if int(lu_id) not in id_omited:
                     print('The landuse ID: %d does not exist.' % int(lu_id))
                     id_omited.append(int(lu_id))
-            stid = int(soil_texture) - 1
+                return nodata_value2
             c0 = runoff_c0[int(lu_id)][stid]
             s0 = runoff_s0[int(lu_id)][stid] / 100.
             slp = slope

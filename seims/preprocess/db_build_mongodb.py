@@ -154,17 +154,17 @@ class ImportMongodbClass(object):
         mask_rasterio(cfg.seims_bin,
                       [[cfg.spatials.subbsn, SpatialNamesUtils._SUBBASINOUT,
                        DEFAULT_NODATA, DEFAULT_NODATA, 'INT32']],
-                      mongoargs=mongoargs, include_nodata=True, mode='MASKDEC')
+                      mongoargs=mongoargs, maskfile=cfg.spatials.subbsn,
+                      include_nodata=True, mode='MASKDEC')
 
     @staticmethod
     def iuh(cfg, n_subbasins):  # type: (PreprocessConfig, int) -> None
         """Invoke IUH program"""
         dt = 24
-        str_cmd = '"%s/iuh" %s %d %s %s %s %d' % (cfg.seims_bin, cfg.hostname, cfg.port,
-                                                  cfg.spatial_db,
-                                                  DBTableNames.gridfs_spatial,
-                                                  dt, n_subbasins)
-        UtilClass.run_command(str_cmd)
+        cmd_list = ['%s/iuh' % cfg.seims_bin, cfg.hostname, str(cfg.port),
+                    cfg.spatial_db, DBTableNames.gridfs_spatial,
+                    str(dt), str(n_subbasins)]
+        UtilClass.run_command(cmd_list)
 
     @staticmethod
     def grid_layering(cfg, n_subbasins, decimals=4):
@@ -173,14 +173,12 @@ class ImportMongodbClass(object):
         layering_dir = cfg.dirs.layerinfo
         UtilClass.mkdir(layering_dir)
         for alg in ['d8', 'dinf', 'mfdmd']:
-            str_cmd = ('"%s/grid_layering" -alg %s -stream %s -outdir %s '
-                       '-decimals %d '
-                       '-mongo %s %d %s %s %d') %\
-                      (cfg.seims_bin, alg, cfg.vecs.reach, layering_dir,
-                       decimals,
-                       cfg.hostname, cfg.port,
-                       cfg.spatial_db, DBTableNames.gridfs_spatial, n_subbasins)
-            UtilClass.run_command(str_cmd)
+            cmd_list = ['%s/grid_layering' % cfg.seims_bin, '-alg', alg,
+                        '-stream', cfg.vecs.reach, '-outdir', layering_dir,
+                        '-decimals', str(decimals),
+                        '-mongo', cfg.hostname, str(cfg.port),
+                        cfg.spatial_db, DBTableNames.gridfs_spatial, str(n_subbasins)]
+            UtilClass.run_command(cmd_list)
 
     @staticmethod
     def workflow(cfg):  # type: (PreprocessConfig) -> None

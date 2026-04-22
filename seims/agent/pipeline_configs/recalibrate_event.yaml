@@ -1,0 +1,66 @@
+name: recalibrate_event
+version: "1.0"
+description: >
+  同流域换事件重新校准。跳过空间预处理，仅更新气象数据，
+  利用知识库中的历史参数经验进行 warm-start 校准。
+
+steps:
+  - name: run_model
+    tool: RunModelTool
+    config:
+      model_dir: /workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model
+      cfg_name: storm
+      simu_mode: 1
+      fdir_mtd: 2
+      lyr_mtd: 1
+      nthread: 4
+    mode_gate: auto
+
+  - name: evaluate
+    tool: EvaluateTool
+    depends_on: [run_model]
+    config:
+      output_dir: "${{steps.run_model.output_dir}}"
+      sim_file: Q.txt
+      observed_file: /workspace/SEIMS/data/youwuzhen/data_prepare/observed/observed_Q_storm.csv
+      metrics: [NSE, PBIAS, RMSE, PeakError]
+    mode_gate: auto
+
+  - name: recommend_params
+    tool: ParamRecommendTool
+    depends_on: [evaluate]
+    config:
+      match_top_k: 3
+    mode_gate: semi
+
+  - name: calibrate
+    tool: CalibrateTool
+    depends_on: [recommend_params]
+    config:
+      model_dir: /workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model
+      cfg_name: storm
+      simu_mode: 1
+      warm_start: true
+      generations: 10
+      population: 8
+      cali_time_start: "2015-09-19 08:45:00"
+      cali_time_end: "2015-09-20 07:30:00"
+      sim_time_start: "2015-09-19 08:45:00"
+      sim_time_end: "2015-09-20 07:30:00"
+    mode_gate: semi
+
+  - name: report
+    tool: ReportTool
+    depends_on: [calibrate]
+    config:
+      output_dir: "${{steps.run_model.output_dir}}"
+      report_dir: /workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model/agent_report
+      formats: [markdown]
+    mode_gate: auto
+
+governance:
+  nse_threshold:
+    min_nse: 0.0
+  pbias_threshold:
+    max_pbias: 100.0
+  require_approval_on: [calibrate]

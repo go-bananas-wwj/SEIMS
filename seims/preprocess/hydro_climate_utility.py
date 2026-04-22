@@ -79,7 +79,7 @@ class HydroClimateUtilClass(object):
                                                         dic[StationFields.y],
                                                         dic[StationFields.elev],
                                                         dic[StationFields.type],
-                                                        dic[StationFields.mode])
+                                                        dic.get(StationFields.mode, ''))
         return sites_loc
 
     @staticmethod

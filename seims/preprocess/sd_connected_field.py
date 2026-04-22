@@ -46,10 +46,14 @@ def connected_field_partition_wu2018(cfg):
     for thresh in threshs:
         # 1. Run the fieldpartition program
         #    Note that flowf is encoded by ArcGIS flow direction code
-        run_field_partition(cfg.seims_bin, maskf, streamf, flowf, luf,
-                            demf, thresh, arcgis_code=True)
         fields_tif = cfg.dirs.geodata2db + os.path.sep + 'FIELDS_%d.tif' % thresh
         fields_txt = cfg.dirs.geodata2db + os.path.sep + 'FIELDS_%d.txt' % thresh
+        if not (os.path.exists(fields_tif) and os.path.exists(fields_txt)):
+            try:
+                run_field_partition(cfg.seims_bin, maskf, streamf, flowf, luf,
+                                    demf, thresh, arcgis_code=True)
+            except Exception as e:
+                print('WARNING: fieldpartition failed: %s' % e)
         if not (os.path.exists(fields_tif) and os.path.exists(fields_txt)):
             print('Cannot find FIELDS data generated!')
             continue
@@ -63,11 +67,11 @@ def connected_field_partition_wu2018(cfg):
 
 def run_field_partition(bin_dir, maskf, streamf, flowf, luf, demf, thresh, arcgis_code=True):
     """Run fieldpartition program."""
-    cmd_str = '"%s/fieldpartition" -mask %s -stream %s -flow %s' \
-              ' -lu %s -dem %s -t %d' % (bin_dir, maskf, streamf, flowf, luf, demf, thresh)
+    cmd_list = ['%s/fieldpartition' % bin_dir, '-mask', maskf, '-stream', streamf,
+                '-flow', flowf, '-lu', luf, '-dem', demf, '-t', str(thresh)]
     if arcgis_code:
-        cmd_str += ' -arcgis'
-    UtilClass.run_command(cmd_str)
+        cmd_list.append('-arcgis')
+    UtilClass.run_command(cmd_list)
 
 
 def read_fields_relationships(fieldtxt):
