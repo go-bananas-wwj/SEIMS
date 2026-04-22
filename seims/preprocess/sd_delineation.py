@@ -107,8 +107,12 @@ class SpatialDelineation(object):
                                              workingdir=cfg.dirs.taudem,
                                              mpi_bin=cfg.mpi_bin,
                                              bin_dir=cfg.seims_bin,
-                                             logfile=cfg.logs.delineation,
-                                             avoid_redo=True)
+                                             logfile=cfg.logs.delineation)
+        # Serialize IDs of subbasins and the corresponding streams (compatibility with pygeoc 0.3.1)
+        id_map = StreamnetUtil.serialize_streamnet(cfg.taudems.streamnet_shp, cfg.taudems.streamnet_m)
+        RasterUtilClass.raster_reclassify(cfg.taudems.subbsn, id_map, cfg.taudems.subbsn_m, gdal.GDT_Int32)
+        StreamnetUtil.assign_stream_id_raster(cfg.taudems.stream_raster, cfg.taudems.subbsn_m, cfg.taudems.stream_m)
+        VectorUtilClass.raster2shp(cfg.taudems.subbsn_m, cfg.taudems.subbsn_shp, 'subbasin', 'SUBBASINID')
         # Convert D8 encoding rule to ArcGIS
         D8Util.convert_code(cfg.taudems.d8flow, cfg.taudems.d8flow_m)
         # D-inf flow direction
@@ -118,18 +122,22 @@ class SpatialDelineation(object):
 
         # Convert Dinf to compressed flow direction according to ArcGIS encoding rule
         DinfUtil.output_compressed_dinf(cfg.taudems.dinf, cfg.taudems.dinf_d8dir,
-                                        cfg.taudems.dinf_weight,
-                                        minfraction=cfg.min_flowfrac,
-                                        subbasin=cfg.taudems.subbsn_m,
-                                        stream=cfg.taudems.stream_m,
-                                        upddinffile=cfg.taudems.dinf_upd)
-        # MFD-md flow directions
-        TauDEM_Ext.mfdmdflowdir(cfg.np, cfg.taudems.filldem, cfg.taudems.mfdmd_dir,
-                                cfg.taudems.mfdmd_frac,
-                                min_portion=cfg.min_flowfrac,
-                                p0=1.1, rng=8.9, lb=0., ub=1.,  # TODO, specified in ini file. lj
-                                workingdir=cfg.dirs.taudem, log_file=cfg.logs.delineation,
-                                mpiexedir=cfg.mpi_bin, exedir=cfg.seims_bin)
+                                        cfg.taudems.dinf_weight)
+        # MFD-md flow directions (custom invocation to handle multi-file output)
+        fname = TauDEM.func_name('flowmfdmd')
+        fname = FileClass.get_executable_fullpath(fname, cfg.seims_bin)
+        commands = ['mpiexec', '-n', str(cfg.np), fname,
+                    '-dem', cfg.taudems.filldem,
+                    '-min_portion', str(cfg.min_flowfrac),
+                    '-p0', '1.1', '-range', '8.9', '-tanb_lb', '0.0', '-tanb_ub', '1.0',
+                    '-mfd', cfg.taudems.mfdmd_dir,
+                    '-portion', cfg.taudems.mfdmd_frac]
+        lines = UtilClass.run_command(commands)
+        TauDEM.log(lines, cfg.logs.delineation)
+        import glob
+        frac_files = glob.glob(FileClass.add_postfix(cfg.taudems.mfdmd_frac, '*'))
+        if not frac_files:
+            TauDEM.error('%s failed, and the %s was not generated!' % (fname, cfg.taudems.mfdmd_frac))
         # Distance to stream using Surface method based on D8 flow direction
         TauDEM_Ext.d8distdowntostream(cfg.np, cfg.taudems.d8flow, cfg.taudems.filldem,
                                       cfg.taudems.stream_raster, cfg.taudems.dist2stream_d8,
@@ -139,7 +147,7 @@ class SpatialDelineation(object):
         # Distance to stream using Surface method in Average length based on D-inf flow direction
         TauDEM.dinfdistdown(cfg.np, cfg.taudems.dinf, cfg.taudems.filldem, cfg.taudems.dinf_slp,
                             cfg.taudems.stream_raster, 'Average', cfg.distdown_method,
-                            False,
+                            'false',
                             cfg.taudems.dinf, cfg.taudems.dist2stream_dinf,
                             workingdir=cfg.dirs.taudem, log_file=cfg.logs.delineation,
                             mpiexedir=cfg.mpi_bin, exedir=cfg.seims_bin)
@@ -150,7 +158,7 @@ class SpatialDelineation(object):
         FileClass.copy_files(cfg.taudems.streamnet_m, cfg.vecs.reach)
         # Get mask raster and shapefile (i.e., basin.shp) from subbasin raster
         UtilClass.mkdir(cfg.dirs.geodata2db)
-        RasterUtilClass.get_mask_from_raster(cfg.taudems.subbsn_m, cfg.spatials.mask)
+        RasterUtilClass.get_mask_from_raster(cfg.taudems.subbsn_m, cfg.spatials.mask, keep_nodata=True)
         VectorUtilClass.raster2shp(cfg.spatials.mask, cfg.vecs.bsn, 'basin',
                                    FieldNames.basin)
         # Convert current coordinate to WGS84 and convert shapefile to GeoJson.

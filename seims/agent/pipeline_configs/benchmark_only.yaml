@@ -1,0 +1,42 @@
+name: benchmark_only
+version: "1.0"
+description: >
+  仅运行基准评估（不调参），用于快速诊断模型效果。
+  假设预处理已完成，直接运行模型、评估指标、生成报告。
+
+steps:
+  - name: run_model
+    tool: RunModelTool
+    config:
+      model_dir: /workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model
+      cfg_name: storm
+      simu_mode: 1
+      fdir_mtd: 2
+      lyr_mtd: 1
+      nthread: 4
+    mode_gate: auto
+
+  - name: evaluate
+    tool: EvaluateTool
+    depends_on: [run_model]
+    config:
+      output_dir: "${{steps.run_model.output_dir}}"
+      sim_file: Q.txt
+      observed_file: /workspace/SEIMS/data/youwuzhen/data_prepare/observed/observed_Q_storm.csv
+      metrics: [NSE, PBIAS, RMSE, PeakError]
+    mode_gate: auto
+
+  - name: report
+    tool: ReportTool
+    depends_on: [evaluate]
+    config:
+      output_dir: "${{steps.run_model.output_dir}}"
+      report_dir: /workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model/agent_report
+      formats: [markdown]
+    mode_gate: auto
+
+governance:
+  nse_threshold:
+    min_nse: -10.0   # Allow negative NSE in benchmark mode (diagnostic only)
+  pbias_threshold:
+    max_pbias: 100.0

@@ -1,0 +1,84 @@
+name: new_basin_daily
+version: "1.0"
+description: >
+  新流域日尺度完整接入流程：数据验证 → 预处理 → 基准运行 → 评估 → 参数推荐 → 校准 → 报告。
+  适用于全新流域的日尺度水文模拟。
+
+steps:
+  - name: validate_data
+    tool: DataValidationTool
+    config:
+      required_files:
+        - DEM.tif
+        - SOILTYPE.tif
+        - LANDUSE.tif
+        - subbasin.tif
+        - stream.tif
+        - meteorology/
+        - observed/
+        - lookup/
+      check_crs: true
+      check_extent_overlap: true
+    mode_gate: auto
+
+  - name: preprocess
+    tool: PreprocessTool
+    depends_on: [validate_data]
+    config:
+      ini_template: preprocess_linux.ini
+      fdir_method: 2
+      lyr_method: 1
+    mode_gate: semi
+
+  - name: run_model
+    tool: RunModelTool
+    depends_on: [preprocess]
+    config:
+      cfg_name: daily
+      simu_mode: 0
+      fdir_mtd: 2
+      lyr_mtd: 1
+      nthread: 4
+      timestep: 86400
+    mode_gate: auto
+
+  - name: evaluate
+    tool: EvaluateTool
+    depends_on: [run_model]
+    config:
+      sim_file: Q.txt
+      metrics: [NSE, PBIAS, RMSE, PeakError, VolumeError, TimeToPeakError]
+    mode_gate: auto
+
+  - name: recommend_params
+    tool: ParamRecommendTool
+    depends_on: [evaluate]
+    config:
+      match_top_k: 3
+    mode_gate: semi
+
+  - name: calibrate
+    tool: CalibrateTool
+    depends_on: [recommend_params]
+    config:
+      algorithm: NSGA2
+      generations: 20
+      population: 16
+      warm_start: true
+      objectives:
+        Q: [[NSE, 1.0, -100], [RSR, -1.0, 100], [PBIAS, -1.0, 500]]
+    mode_gate: semi
+
+  - name: report
+    tool: ReportTool
+    depends_on: [calibrate]
+    config:
+      formats: [markdown, png]
+    mode_gate: auto
+
+governance:
+  nse_threshold:
+    min_nse: 0.0
+  pbias_threshold:
+    max_pbias: 100.0
+  require_approval_on: [preprocess, calibrate]

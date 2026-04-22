@@ -190,8 +190,8 @@ class ImportReaches2Mongo(object):
                     group_dict[subbsn_id]['pmetis'].append(0)
                 continue
             # kmetis, -ptype=kway, direct k-way partitioning (default)
-            str_command = '"%s/gpmetis" %s %d' % (bin_dir, metis_input, n)
-            result = UtilClass.run_command(str_command)
+            cmd_list = ['%s/gpmetis' % bin_dir, metis_input, str(n)]
+            result = UtilClass.run_command(cmd_list)
             kmetis_file = '%s/kmetis/kmetisResult%d.txt' % (wp, n)
             with open(kmetis_file, 'w', encoding='utf-8') as f_metis_output:
                 f_metis_output.write('\n'.join(result))
@@ -203,8 +203,8 @@ class ImportReaches2Mongo(object):
             shutil.move(metis_output, '%s/kmetis/metis.part.%d' % (wp, n))
 
             # pmetis, -ptype=rb, recursive bisectioning
-            str_command = '"%s/gpmetis" -ptype=rb %s %d' % (bin_dir, metis_input, n)
-            result = UtilClass.run_command(str_command)
+            cmd_list = ['%s/gpmetis' % bin_dir, '-ptype=rb', metis_input, str(n)]
+            result = UtilClass.run_command(cmd_list)
             pmetis_file = '%s/pmetis/pmetisResult%d.txt' % (wp, n)
             with open(pmetis_file, 'w', encoding='utf-8') as f_metis_output:
                 f_metis_output.write('\n'.join(result))
