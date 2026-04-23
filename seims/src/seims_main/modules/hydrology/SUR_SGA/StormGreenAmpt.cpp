@@ -51,7 +51,7 @@ void StormGreenAmpt:: InitialOutputs() {
                     m_soilFC[i][j] < 0.f) {
                     continue;
                 }
-                m_soilWtrSto[i][j] = m_initSoilWtrStoRatio[i] * m_soilFC[i][j];
+                m_soilWtrSto[i][j] = m_initSoilWtrStoRatio[i] * m_soilPor[i][j];
             }
         }
         std::cout << "\n[DEBUG] StormGreenAmpt Initialization Check:" << std::endl;

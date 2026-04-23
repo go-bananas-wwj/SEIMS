@@ -61,7 +61,18 @@ class ImportPrecipitation(object):
 
             for j, clim_data_v in enumerate(clim_data_item):
                 if StringClass.string_in_list(clim_flds[j], station_id):
-                    precipitation.append(float(clim_data_v))
+                    p_value = float(clim_data_v)
+                    # Unit detection heuristic:
+                    # - If filename contains 'intensity'/'Intensity', values are assumed
+                    #   to be in mm/h (intensity) and should NOT be converted.
+                    # - For other sub-hourly data (timestep < 3600s), the model's PI_MCS
+                    #   storm mode assumes mm/h input and converts using dt/3600.
+                    #   Thus, mm/timestep -> mm/h conversion is needed.
+                    data_filename = os.path.basename(data_file).lower()
+                    is_intensity = 'intensity' in data_filename
+                    if timestep < 3600 and not is_intensity:
+                        p_value = p_value * 3600.0 / timestep
+                    precipitation.append(p_value)
             utc_time = HydroClimateUtilClass.get_utcdatetime_from_field_values(clim_flds,
                                                                                clim_data_item,
                                                                                tsysin, tzonein)
