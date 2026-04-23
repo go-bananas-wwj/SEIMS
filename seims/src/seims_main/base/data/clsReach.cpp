@@ -368,7 +368,7 @@ clsReaches::clsReaches(MongoClient* conn, const string& db_name,
 
     mongoc_cursor_t* cursor = collection->ExecuteQuery(b, opts);
     const bson_t* bson_table;
-    while (mongoc_cursor_more(cursor) && mongoc_cursor_next(cursor, &bson_table)) {
+    while (mongoc_cursor_next(cursor, &bson_table)) {
         clsReach* cur_reach = new clsReach(bson_table);
         int sub_id = CVT_INT(cur_reach->Get(REACH_SUBBASIN));
 #ifdef HAS_VARIADIC_TEMPLATES

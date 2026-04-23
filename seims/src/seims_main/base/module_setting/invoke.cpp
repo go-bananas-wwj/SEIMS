@@ -286,8 +286,12 @@ InputArgs::InputArgs(const string& model_path, const string& model_cfgname, cons
       subbasin_id(subbasin_id), grp_mtd(grp_mtd), skd_mtd(skd_mtd), time_slices(time_slices),
       log_level(log_level), mpi_version(mpi_version) {
     /// Get model name
-    size_t name_idx = model_path.rfind(SEP);
-    model_name = model_path.substr(name_idx + 1);
+    string tmp_path = model_path;
+    while (!tmp_path.empty() && tmp_path.back() == SEP) {
+        tmp_path.pop_back();
+    }
+    size_t name_idx = tmp_path.rfind(SEP);
+    model_name = tmp_path.substr(name_idx + 1);
     /// Create output folder
     /// This code should be simultaneously updated with `MainSEIMS.UpdateScenarioID` function in Python
     if (mpi_version) output_scene += "_MPI";

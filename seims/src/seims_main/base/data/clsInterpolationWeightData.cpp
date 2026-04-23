@@ -82,6 +82,10 @@ bool ItpWeightData::ReadFromMongoDB(MongoGridFs* gfs, const string& filename) {
     }
     /// Get metadata
     bson_t* md = gfs->GetFileMetadata(wfilename);
+    if (nullptr == md) {
+        StatusMessage(("ItpWeightData::ReadFromMongoDB failed to get metadata of " + wfilename).c_str());
+        return false;
+    }
     /// Get value of given keys
     GetNumericFromBson(md, MONG_GRIDFS_WEIGHT_CELLS, n_rows_);
     GetNumericFromBson(md, MONG_GRIDFS_WEIGHT_SITES, n_cols_);
@@ -98,7 +102,7 @@ bool ItpWeightData::ReadFromMongoDB(MongoGridFs* gfs, const string& filename) {
     }
     FLTPT* tmp_float_weight = reinterpret_cast<FLTPT*>(databuf); // deprecate C-style: (double *) databuf
     Initialize1DArray(n_rows_ * n_cols_, itp_weight_data_, tmp_float_weight);
-    delete[] tmp_float_weight;
+    free(databuf);
     databuf = nullptr;
     return true;
 }

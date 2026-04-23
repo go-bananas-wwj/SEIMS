@@ -7,7 +7,7 @@
 #Depression,0.82
 #ch_width,0.3
 
-#Conductivity,1.25
+Conductivity,0.1
 
 #Ki,5
 #Poreindex,1.2
@@ -18,7 +18,7 @@
 #Clay,0.4
 #Sand,0.6
 
-#sw_cap,1.5
+sw_cap,0.5
 
 #Depre_in,0.05
 

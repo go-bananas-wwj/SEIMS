@@ -175,7 +175,7 @@ void ImplicitKinematicWave_OL:: InitialOutputs() {
 
             // flow length needs to be corrected by slope angle
             for (int j = 1; j <= numOutflows; ++j) {
-                int dir = m_flowOutIdx[i][j];
+                int dir = m_direction[i][j];
                 float dx = m_CellWidth / cos(m_sRadian[i][j]);
                 //if ((int) m_diagonal[dir] == 1) {
                 if (DiagonalCCW[dir] == 1) {

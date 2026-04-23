@@ -744,7 +744,7 @@ void DataCenterMongoDB::Read1DArrayData(const string& remote_filename, int& num,
 
     FLTPT *tmpdata = reinterpret_cast<FLTPT*>(databuf); // deprecate C-style: (double *) databuf;
     Initialize1DArray(num, data, tmpdata);
-    delete[] tmpdata;
+    free(databuf);
     databuf = nullptr;
 }
 
@@ -761,7 +761,7 @@ void DataCenterMongoDB::Read1DArrayData(const string& remote_filename, int& num,
     num = CVT_INT(datalength / sizeof(int));
     int* tmpdata = reinterpret_cast<int*>(databuf); // deprecate C-style: (int *) databuf;
     Initialize1DArray(num, data, tmpdata);
-    delete[] tmpdata;
+    free(databuf);
     databuf = nullptr;
 }
 
@@ -781,7 +781,7 @@ void DataCenterMongoDB::Read2DArrayData(const string& remote_filename, int& rows
     if (!Initialize2DArray(float_values, rows, cols, data)) {
         data = nullptr;
     }
-    Release1DArray(float_values);
+    free(databuf);
     databuf = nullptr;
 }
 
@@ -801,7 +801,7 @@ void DataCenterMongoDB::Read2DArrayData(const string& remote_filename, int& rows
     if (!Initialize2DArray(org_values, rows, cols, data)) {
         data = nullptr;
     }
-    Release1DArray(org_values);
+    free(databuf);
     databuf = nullptr;
 }
 
@@ -858,7 +858,7 @@ void DataCenterMongoDB::ReadIuhData(const string& remote_filename, int& n, FLTPT
     }
     delete[] cols;
 
-    Release1DArray(float_values);
+    free(databuf);
     databuf = nullptr;
 }
 

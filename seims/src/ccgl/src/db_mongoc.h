@@ -285,6 +285,10 @@ void GetVectorVectorFromBsonIter(bson_iter_t* iter, vector<vector<T>>& out){
  */
 template <typename T>
 bool GetNumericFromBson(bson_t* bmeta, const char* key, T& numericvalue) {
+    if (nullptr == bmeta) {
+        StatusMessage(("WARNING: GetNumericFromBson, NULL bson_t for key: " + string(key) + "\n").c_str());
+        return false;
+    }
     bson_iter_t iter;
     if (bson_iter_init(&iter, bmeta) && bson_iter_find(&iter, key)) {
         return GetNumericFromBsonIterator(&iter, numericvalue);
