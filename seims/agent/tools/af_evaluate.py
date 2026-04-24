@@ -20,16 +20,23 @@ from datetime import datetime
 
 import sys
 
+# Auto-detect latest OUTPUT directory
+_storm_dir = "/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/storm"
+_output_dirs = [d for d in os.listdir(_storm_dir) if d.startswith("OUTPUT_") and os.path.isdir(os.path.join(_storm_dir, d))]
+_latest_output = max(_output_dirs, key=lambda d: os.path.getmtime(os.path.join(_storm_dir, d))) if _output_dirs else "OUTPUT_D8_DOWNUP--"
+_auto_sim = os.path.join(_storm_dir, _latest_output, "Q.txt")
+_auto_out = os.path.join(_storm_dir, _latest_output)
+
 if len(sys.argv) >= 4:
     SIM_PATH = sys.argv[1]
     OBS_PATH = sys.argv[2]
     STATION_ID = int(sys.argv[3])
     OUT_DIR = os.path.dirname(SIM_PATH) if len(sys.argv) < 5 else sys.argv[4]
 else:
-    SIM_PATH = "/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/storm/OUTPUT_D8_DOWNUP--/Q.txt"
+    SIM_PATH = _auto_sim
     OBS_PATH = "/workspace/SEIMS/data/Andrews_Forest/data_prepare/observed/observed_Q_storm.csv"
     STATION_ID = 1
-    OUT_DIR = "/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/storm/OUTPUT_D8_DOWNUP--"
+    OUT_DIR = _auto_out
 
 REPORT_PATH = os.path.join(OUT_DIR, "evaluation_report.md")
 PLOT_PATH = os.path.join(OUT_DIR, "hydrograph_comparison.png")
