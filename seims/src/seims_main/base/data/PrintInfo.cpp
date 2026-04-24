@@ -129,7 +129,7 @@ void PrintInfoItem::Flush(const string& projectPath, MongoGridFs* gfs, IntRaster
         //time series data
         std::ofstream fs;
         string filename = projectPath + Filename + "." + TextExtension;
-        fs.open(filename.c_str(), std::ios::out | std::ios::app); /// append if more than one print item. By LJ
+        fs.open(filename.c_str(), std::ios::out); /// append if more than one print item. By LJ
         if (fs.is_open()) {
             if (SubbasinID == 0) {
                 fs << "Watershed: " << endl;

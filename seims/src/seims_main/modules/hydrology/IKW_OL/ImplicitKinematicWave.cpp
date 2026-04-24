@@ -381,7 +381,7 @@ void ImplicitKinematicWave_OL::OverlandFlow(int id) {
                                      1944 };
         bool isDebugTarget = false;
         for (int target : targetCells) { if (id == target) { isDebugTarget = true; break; } }
-        if (isDebugTarget) { // DEBUG_ID
+        if (false) { // TRACE_CSV disabled
             std::cout << "[TRACE_CSV],Step,UNKNOWN"
                 << ",Module,OverlandFlow"
                 << ",Cell," << id
@@ -412,7 +412,7 @@ void ImplicitKinematicWave_OL::OverlandFlow(int id) {
                                      1944 };
         bool isDebugTarget = false;
         for (int target : targetCells) { if (id == target) { isDebugTarget = true; break; } }
-        if (isDebugTarget) { // DEBUG_ID
+        if (false) { // TRACE_CSV disabled
             std::cout << "[TRACE_CSV],Step,UNKNOWN"
                 << ",Module,OverlandFlow"
                 << ",Cell," << id
@@ -610,7 +610,7 @@ void ImplicitKinematicWave_OL::OverlandFlow(int id) {
                                      1944 };
     bool isDebugTarget = false;
     for (int target : targetCells) { if (id == target) { isDebugTarget = true; break; } }
-    if (isDebugTarget) { // DEBUG_ID
+    if (false) { // TRACE_CSV disabled
         std::cout << "[TRACE_CSV],Step,UNKNOWN"
             << ",Module,OverlandFlow"
             << ",Cell," << id

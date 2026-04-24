@@ -315,7 +315,7 @@ int StormGreenAmpt::Execute(void) {
         bool isDebugTarget = false;
         for (int id : targetCells) { if (i == id) { isDebugTarget = true; break; } }
 
-        if (isDebugTarget) { // DEBUG_ID
+        if (false) { // TRACE_CSV disabled
             std::cout << "[TRACE_CSV],Step," << counter  
                 << ",Module,GreenAmpt"
                 << ",Cell," << i

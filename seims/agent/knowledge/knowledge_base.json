@@ -1,0 +1,67 @@
+{
+  "experiences": [
+    {
+      "basin_id": "youwuzhen",
+      "basin_features": {
+        "basin_id": "youwuzhen",
+        "area_km2": 15.0,
+        "elevation_mean": 120.0,
+        "elevation_std": 45.0,
+        "slope_mean": 8.5,
+        "soil_type_distribution": {
+          "200": 35.0,
+          "201": 65.0
+        },
+        "landuse_distribution": {
+          "1": 40.0,
+          "2": 60.0
+        },
+        "climate_zone": "subtropical_monsoon",
+        "mean_annual_precip": 1400.0,
+        "mean_annual_temp": 16.5
+      },
+      "simulation_mode": "storm",
+      "calibrated_params": {},
+      "param_ranges": {},
+      "objectives": {
+        "NSE": -2.9064,
+        "PBIAS": -97.3,
+        "RMSE": 1.2648,
+        "PeakError": -98.03
+      },
+      "pareto_front": [],
+      "convergence_generations": 0,
+      "run_timestamp": "2026-04-23T00:05:29"
+    },
+    {
+      "basin_id": "youwuzhen",
+      "basin_features": {
+        "basin_id": "youwuzhen",
+        "area_km2": 0.0,
+        "elevation_mean": 0.0,
+        "elevation_std": 0.0,
+        "slope_mean": 0.0,
+        "soil_type_distribution": {},
+        "landuse_distribution": {},
+        "climate_zone": "",
+        "mean_annual_precip": 0.0,
+        "mean_annual_temp": 0.0
+      },
+      "simulation_mode": "storm",
+      "calibrated_params": {},
+      "param_ranges": {},
+      "objectives": {
+        "NSE": -2.9064,
+        "PBIAS": -97.3,
+        "RMSE": 1.2648,
+        "PeakError": -98.03,
+        "VolumeError": -97.3,
+        "TimeToPeakError": -21.5
+      },
+      "pareto_front": [],
+      "convergence_generations": 0,
+      "run_timestamp": "2026-04-23T00:44:05.573500"
+    }
+  ],
+  "count": 2
+}

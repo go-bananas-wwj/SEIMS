@@ -155,7 +155,7 @@ int DepressionFS::Execute() {
         }
 
         //debug
-        if (isDebugTarget) {
+        if (false) { // TRACE_CSV disabled
             std::cout << "[TRACE_CSV],Step," << step
                 << ",Module,DepressionFS"
                 << ",Cell," << i

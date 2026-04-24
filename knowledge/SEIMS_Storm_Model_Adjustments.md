@@ -168,3 +168,89 @@ precipitation.append(p_value)
 2. **参数校准**：当前 `param.cali` 设置了 `Conductivity=0.1` 和 `sw_cap=0.5`，但大部分改善来自降雨和 MOIST_IN 修复。可尝试移除这些校准参数，检验默认参数的表现。
 3. **水体验证**：对比模拟总径流量与观测总量，计算 NSE、PBIAS 等指标。
 4. **多事件验证**：用其他暴雨事件数据验证模型鲁棒性。
+
+---
+
+## 8. Andrews Forest NaN 输出调试记录（2026-04-24）
+
+### 8.1 问题现象
+模拟成功完成（~5:46），但所有输出文件（Q.txt、QI.txt、QS.txt、SBQG.txt、SBGS.txt）**全部为 `-nan`**。
+
+### 8.2 排查过程
+1. **排除 TRACE_CSV I/O 阻塞**：移除各模块的 `TRACE_CSV` debug 输出后，运行时间从 7+ 小时降至 ~5:46，但 NaN 依旧。
+2. **排除多线程竞争**：单线程运行（`-thread 1`）仍产生 NaN。
+3. **检查 GridFS 参数数据**：发现以下参数存在大量 `-9999` 或异常 `0.0`：
+   - `0_CLAY`：126,100 个 `-9999`
+   - `0_SAND`：126,100 个 `-9999`
+   - `0_SOILDEPTH`：126,100 个 `-9999`
+   - `0_POROSITY`：126,100 个 `0.0`（来自 NODATA fix 将 `-9999` → `0.0`）
+
+### 8.3 根因分析
+#### 根因 A：`0_POROSITY` 中的 `0.0`
+`PERCO_DARCY` 模块计算：
+```cpp
+float rechargeCap = m_Conductivity[i][j] / 3600.f * m_timestep 
+                    * CalPow(currentMoisture / m_Porosity[i][j], dcIndex);
+```
+当 `m_Porosity = 0.0` 且 `currentMoisture = m_initSoilWtrStoRatio * m_Porosity = 0.0` 时：
+```
+currentMoisture / m_Porosity = 0.0 / 0.0 = NaN
+```
+NaN 从 PERCO_DARCY → GW_RSVR → CH_DW，最终传播到整个输出。
+
+#### 根因 B：`0_CLAY` / `0_SAND` 中的 `-9999`
+`StormGreenAmpt::CalculateCapillarySuction()` 中：
+```cpp
+float cs = 10.0f * CalExp(6.5309f - 7.32561f * por + 0.001583f * CalPow(clay, 2) + ...);
+```
+当 `clay = -9999` 时，`CalPow(-9999, 2) = 9.998e7`，指数项溢出为 `inf`：
+```
+cs = 10 * exp(158268...) = inf
+matricPotential = deficit * inf / 1000 = inf
+p2 = ks * (infilDepth + inf) = inf
+infilRate = (p1 + sqrt(p1^2 + 8*p2*dt)) / (2*dt) = NaN
+```
+
+### 8.4 修复措施
+| 参数 | 修复前 | 修复后 | 说明 |
+|------|--------|--------|------|
+| `0_POROSITY` | `0.0` (126,100 个) | `0.001` | 避免 `0/0 = NaN` |
+| `0_CLAY` | `-9999.0` (126,100 个) | `0.0` | 避免 `exp` 溢出 |
+| `0_SAND` | `-9999.0` (126,100 个) | `0.0` | 避免 `exp` 溢出 |
+| `0_SOILDEPTH` | `-9999.0` (126,100 个) | `0.0` | 避免负的 infilCap |
+
+**修复脚本**（Python + PyMongo）：
+```python
+from pymongo import MongoClient
+import struct
+
+def fix_gridfs_nodata(filename, old_val, new_val):
+    file_doc = db['SPATIAL.files'].find_one({'filename': filename})
+    file_id = file_doc['_id']
+    chunks = list(db['SPATIAL.chunks'].find({'files_id': file_id}).sort('n', 1))
+    data = b''.join(chunk['data'] for chunk in chunks)
+    # ... parse, replace, repack, reinsert chunks ...
+
+fix_gridfs_nodata('0_POROSITY', 0.0, 0.001)
+fix_gridfs_nodata('0_CLAY', -9999.0, 0.0)
+fix_gridfs_nodata('0_SAND', -9999.0, 0.0)
+fix_gridfs_nodata('0_SOILDEPTH', -9999.0, 0.0)
+```
+
+### 8.5 验证结果
+- 重新运行后，Q.txt、QI.txt、QS.txt、SBQG.txt、SBGS.txt **全部恢复正常数值**
+- Q.txt 峰值约 **1619 m³/s**（注意：此时 PI_MCS 代码已移除 `dt/3600` 转换因子，降水输入约为原始版本的 12 倍）
+
+### 8.6 关键教训
+1. **GridFS NODATA 替换需谨慎**：将 `-9999` 替换为 `0.0` 可能引入新的数学问题（除零）。对于分母参数（如 Porosity），应使用小的正数替代。
+2. **预处理生成的参数需校验**：`0_CLAY`、`0_SAND`、`0_SOILDEPTH` 在 Apr 23 的预处理过程中被写入了大量 `-9999`，说明预处理脚本对缺失值的处理有缺陷。
+3. **NaN 传播路径**：PERCO_DARCY → GW_RSVR → CH_DW 是地下水侧 NaN 的主要传播链；SUR_SGA → DEP_FS → IKW_OL 是地表侧传播链。
+
+---
+
+## 9. 后续建议
+
+1. **修正预处理脚本**：确保 `0_CLAY`、`0_SAND`、`0_SOILDEPTH`、`0_POROSITY` 等土壤参数在缺失时使用合理的默认值（而非 `-9999` 或 `0`）。
+2. **PI_MCS 降水单位确认**：当前 PI_MCS 的 STORM 模式 slope correction 代码移除了 `m_hilldt * 0.00027778`，需确认 Andrews Forest 的降水数据库单位是否为 mm/h（强度）还是 mm/timestep（累积量）。
+3. **参数校准**：在消除 NaN 后，Q 峰值 1619 m³/s 远高于观测值 10.5 m³/s，需要校准 Manning、Conductivity、Depression 等参数。
+4. **建立 GridFS 数据校验流程**：在每次预处理后自动检查关键参数的最小值、最大值、NODATA 比例。

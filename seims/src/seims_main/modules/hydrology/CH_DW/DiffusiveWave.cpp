@@ -377,7 +377,7 @@ void DiffusiveWave::ChannelFlow(int iReach, int iCell, int id, float qgEachCell)
         m_hCh[iReach][iCell] = 0.f;
         m_qCh[iReach][iCell] = 0.f;
         //if (isDebug) std::cout << "[Result] Dry condition. Q=0, H=0" << std::endl;
-        if (isInterestCell) {
+        if (false) { // TRACE_CSV disabled
             std::cout << "[TRACE_CSV],Step,Step,DRY_SKIP" 
                 << ",Module,ChannelFlow"
                 << ",Reach," << iReach
@@ -464,7 +464,7 @@ void DiffusiveWave::ChannelFlow(int iReach, int iCell, int id, float qgEachCell)
 
 
 
-    if (isInterestCell) {
+    if (false) { // TRACE_CSV disabled
         float qLat_total = qLat * dx;
         std::cout << "[TRACE_CSV],Step,Step,UNKNOWN"
             << ",Module,ChannelFlow"

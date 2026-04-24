@@ -31,7 +31,6 @@ Percolation_DARCY::~Percolation_DARCY(void) {
 
 //Execute module
 int Percolation_DARCY::Execute() {
-
     if (m_recharge == NULL) {
         CheckInputData();
         m_recharge = new float[m_nCells];
@@ -109,7 +108,7 @@ int Percolation_DARCY::Execute() {
                 break;
             }
         }
-        if (isDebugTarget) { // DEBUG_ID
+        if (false) { // TRACE_CSV disabled
             
             std::cout << "[TRACE_CSV],Step," << stepCount
                 << ",Module,Percolation"
@@ -124,7 +123,6 @@ int Percolation_DARCY::Execute() {
 	}
 
     return true;
-
 }
 
 void Percolation_DARCY::Set2DData(const char* key, int nrows, int ncols, float** data)

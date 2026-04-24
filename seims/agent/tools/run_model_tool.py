@@ -76,9 +76,16 @@ class RunModelTool(BaseTool):
 
         print("[RunModel] Command: %s" % " ".join(cmd))
 
+        # Enforce OpenMP thread limit to prevent CPU thrashing on many-core machines
+        env = os.environ.copy()
+        env["OMP_NUM_THREADS"] = str(nthread)
+        env["OMP_PROC_BIND"] = "spread"
+        env["OMP_PLACES"] = "threads"
+
         # Run
         start = time.time()
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        timeout_sec = int(inputs.get("timeout", 3600))
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec, env=env)
         elapsed = time.time() - start
 
         print("[RunModel] Exit code: %d, elapsed: %.1fs" % (result.returncode, elapsed))

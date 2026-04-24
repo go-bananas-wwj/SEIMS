@@ -156,7 +156,7 @@ int GWaterReservoir::Execute(void) {
         m_storage[i] += percolation - outFlowDepth;
 
         // debug
-        if (targetSubbasins.count(i)) {
+        if (false) { // TRACE_CSV disabled
             std::cout << "[TRACE_CSV],Step," << stepCount
                 << ",Module,Groundwater"
                 << ",Subbasin," << i

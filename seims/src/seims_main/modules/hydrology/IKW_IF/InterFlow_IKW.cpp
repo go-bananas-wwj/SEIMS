@@ -240,7 +240,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
     bool isDebugTarget = false;
     for (int target : targetCells) { if (id == target) { isDebugTarget = true; break; } }
 
-    if (isDebugTarget) { // DEBUG_ID
+    if (false) { // TRACE_CSV disabled
         
         std::cout << "[TRACE_CSV],Step,UNKNOWN"
             << ",Module,InterFlow"

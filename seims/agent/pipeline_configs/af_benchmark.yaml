@@ -1,0 +1,59 @@
+name: af_benchmark
+version: "1.0"
+description: >
+  Andrews Forest benchmark evaluation pipeline.
+  Runs storm simulation and evaluates Q.txt against observed discharge.
+  No calibration — diagnostic only.
+
+variables:
+  model_dir: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model
+  cfg_name: storm
+  observed_file: /workspace/SEIMS/data/Andrews_Forest/data_prepare/observed/observed_Q_storm.csv
+  bin_dir: /workspace/SEIMS/build/seims/bin/seims_project
+  report_dir: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/agent_report
+
+steps:
+  - name: run_model
+    tool: RunModelTool
+    config:
+      model_dir: "${variables.model_dir}"
+      cfg_name: "${variables.cfg_name}"
+      simu_mode: 1
+      fdir_mtd: 0
+      lyr_mtd: 1
+      nthread: 4
+      host: 127.0.0.1
+      port: 27017
+      scenario_id: 0
+      calibration_id: -1
+      subbasin_id: 0
+      bin_dir: "${variables.bin_dir}"
+      timeout: 3600
+    mode_gate: auto
+
+  - name: evaluate
+    tool: EvaluateTool
+    depends_on: [run_model]
+    config:
+      output_dir: "${steps.run_model.output_dir}"
+      sim_file: Q.txt
+      observed_file: "${variables.observed_file}"
+      metrics: [NSE, PBIAS, RMSE, PeakError, VolumeError, TimeToPeakError]
+    mode_gate: auto
+
+  - name: report
+    tool: ReportTool
+    depends_on: [evaluate]
+    config:
+      output_dir: "${steps.run_model.output_dir}"
+      report_dir: "${variables.report_dir}"
+      formats: [markdown]
+    mode_gate: auto
+
+governance:
+  nse_threshold:
+    min_nse: -10.0
+  pbias_threshold:
+    max_pbias: 100.0
+  file_integrity:
+    required_files: [Q.txt]
