@@ -115,10 +115,15 @@ DataCenterMongoDB::~DataCenterMongoDB() {
 }
 
 bool DataCenterMongoDB::CheckModelPreparedData() {
+    printf("[INIT-DB] CheckModelPreparedData start...\n"); fflush(stdout);
     /// Read climate site information from Climate database
+    printf("[INIT-DB] Creating InputStation...\n"); fflush(stdout);
     clim_station_ = new InputStation(mongo_client_, input_->getDtHillslope(), input_->getDtChannel());
+    printf("[INIT-DB] Reading climate site list...\n"); fflush(stdout);
     ReadClimateSiteList();
+    printf("[INIT-DB] Climate site list done.\n"); fflush(stdout);
 
+    printf("[INIT-DB] Reading parameters...\n"); fflush(stdout);
     /// Read initial parameters
     if (!ReadParametersInDB()) {
         return false;
@@ -127,7 +132,9 @@ bool DataCenterMongoDB::CheckModelPreparedData() {
         return false;
     }
     DumpCaliParametersInDB();
+    printf("[INIT-DB] Parameters done.\n"); fflush(stdout);
 
+    printf("[INIT-DB] Reading mask raster...\n"); fflush(stdout);
     /// Read Mask raster data
     std::ostringstream oss;
     oss << subbasin_id_ << "_" << VAR_SUBBSN[0]; // Tag_Mask[0];
@@ -140,18 +147,23 @@ bool DataCenterMongoDB::CheckModelPreparedData() {
     rs_int_map_.insert(make_pair(mask_filename, mask_raster_));
 #endif
 
+    printf("[INIT-DB] Reading subbasin data...\n"); fflush(stdout);
     /// Constructor Subbasin data. Subbasin and slope data are required!
     oss.str("");
     oss << subbasin_id_ << "_" << VAR_SLOPE[0];
     LoadAdjustRasterData(VAR_SLOPE[0], GetUpper(oss.str()));
 
+    printf("[INIT-DB] Initializing subbasins...\n"); fflush(stdout);
     subbasins_ = clsSubbasins::Init(rs_int_map_, rs_map_, subbasin_id_);
     assert(nullptr != subbasins_);
 
+    printf("[INIT-DB] Reading reaches data...\n"); fflush(stdout);
     /// Read Reaches data, all reaches will be read for both MPI and OMP version
     reaches_ = new clsReaches(mongo_client_, model_name_, DB_TAB_REACH, lyr_method_);
     reaches_->Update(init_params_, mask_raster_);
+    printf("[INIT-DB] Reaches data done.\n"); fflush(stdout);
     /// Check if Scenario will be applied, Get scenario database if necessary
+    printf("[INIT-DB] CheckModelPreparedData done.\n"); fflush(stdout);
     if (scenario_id_ >= 0 && use_scenario_) {
         bson_t* query = bson_new();
         scenario_dbname_ = QueryDatabaseName(query, DB_TAB_SCENARIO);

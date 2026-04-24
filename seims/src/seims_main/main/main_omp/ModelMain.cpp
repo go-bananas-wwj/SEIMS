@@ -9,6 +9,7 @@ using namespace ccgl::utils_time;
 ModelMain::ModelMain(DataCenterMongoDB* data_center, ModuleFactory* factory) :
     m_dataCenter(data_center), m_factory(factory), m_readFileTime(0.),
     m_firstRunOverland(true), m_firstRunChannel(true) {
+    printf("[INIT] ModelMain constructor start...\n"); fflush(stdout);
     /// Get SettingInput and SettingOutput
     m_input = m_dataCenter->GetSettingInput();
     m_output = m_dataCenter->GetSettingOutput();
@@ -39,13 +40,16 @@ ModelMain::ModelMain(DataCenterMongoDB* data_center, ModuleFactory* factory) :
         m_tfValueFromModuleIdxs.emplace_back(idIndex);
         m_tfValueNames.emplace_back(param_name);
     }
+    printf("[INIT] Creating module list...\n"); fflush(stdout);
     /// Create module list
     m_factory->CreateModuleList(m_simulationModules,
                                 m_input->getModelMode(),
                                 m_dataCenter->GetThreadNumber(),
                                 m_outputPath);
+    printf("[INIT] Module list created, loading parameters...\n"); fflush(stdout);
     /// Load data from MongoDB, including calibration of value, 1D data, and 2D data.
     m_readFileTime = m_dataCenter->LoadParametersForModules(m_simulationModules);
+    printf("[INIT] Parameters loaded.\n"); fflush(stdout);
     int n = CVT_INT(m_simulationModules.size());
     m_executeTime.resize(n, 0.);
     for (int i = 0; i < n; i++) {
@@ -71,6 +75,7 @@ ModelMain::ModelMain(DataCenterMongoDB* data_center, ModuleFactory* factory) :
     /// Update model data if the scenario has requested.
     // only for the BMPs without effectiveness variable
     m_dataCenter->UpdateScenarioParametersStable(m_dataCenter->GetSubbasinID());
+    printf("[INIT] ModelMain constructor done.\n"); fflush(stdout);
 }
 
 void ModelMain::StepHillSlope(const time_t t, const int year_idx, const int sub_index) {

@@ -419,6 +419,7 @@ void DataCenter::LoadAdjustInt2DArrayData(const string& para_name, const string&
 }
 
 double DataCenter::LoadParametersForModules(vector<SimulationModule *>& modules) {
+    printf("[INIT] LoadParametersForModules start, %zu modules...\n", modules.size()); fflush(stdout);
     double t1 = TimeCounting();
     vector<string>& module_ids = factory_->GetModuleIDs();
     // module_settings
@@ -446,6 +447,7 @@ double DataCenter::LoadParametersForModules(vector<SimulationModule *>& modules)
         }
     }
     double timeconsume = TimeCounting() - t1;
+    printf("[INIT] LoadParametersForModules done in %.3f sec.\n", timeconsume); fflush(stdout);
     CLOG(TRACE, LOG_INIT) << "Loading data for modules, TIMESPAN " << timeconsume << " sec.";
     return timeconsume;
 }

@@ -1,0 +1,75 @@
+{
+  "basin_id": "youwuzhen",
+  "basin_features": {
+    "data_dir": "/workspace/SEIMS/data/youwuzhen"
+  },
+  "start_time": "2026-04-23T00:44:05.573500",
+  "run_history": [
+    {
+      "step": "run_model",
+      "status": "success",
+      "elapsed_sec": 56.513034,
+      "timestamp": "2026-04-23T00:45:02.086589",
+      "output_keys": [
+        "output_dir",
+        "exit_code",
+        "elapsed_sec",
+        "stdout_tail"
+      ],
+      "error": null
+    },
+    {
+      "step": "evaluate",
+      "status": "success",
+      "elapsed_sec": 0.836807,
+      "timestamp": "2026-04-23T00:45:02.923476",
+      "output_keys": [
+        "metrics",
+        "aligned_points",
+        "sim_peak",
+        "obs_peak",
+        "plot_path"
+      ],
+      "error": null
+    },
+    {
+      "step": "report",
+      "status": "success",
+      "elapsed_sec": 0.000279,
+      "timestamp": "2026-04-23T00:45:02.923781",
+      "output_keys": [
+        "report_files",
+        "report_dir"
+      ],
+      "error": null
+    }
+  ],
+  "intermediate_results": {
+    "run_model": {
+      "output_dir": "/workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model/storm/OUTPUT_MFDMD_DOWNUP-0-",
+      "exit_code": 0,
+      "elapsed_sec": 56.45,
+      "stdout_tail": "\u001b[0m\u001b[36m2026-04-23T00:45:01.953 INFO  [TIMESPAN] [COMP][libSUR_SGA] 0.108\n\u001b[0m\u001b[36m2026-04-23T00:45:01.953 INFO  [TIMESPAN] [COMP][libDEP_FS] 0.044\n\u001b[0m\u001b[36m2026-04-23T00:45:01.953 INFO  [TIMESPAN] [COMP][libIKW_OL] 0.550\n\u001b[0m\u001b[36m2026-04-23T00:45:01.953 INFO  [TIMESPAN] [COMP][libPERCO_DARCY] 0.069\n\u001b[0m\u001b[36m2026-04-23T00:45:01.953 INFO  [TIMESPAN] [COMP][libIKW_IF] 0.303\n\u001b[0m\u001b[36m2026-04-23T00:45:01.953 INFO  [TIMESPAN] [COMP][libGW_RSVR] 0.019\n\u001b[0m\u001b[36m2026-04-23T00:45:01.953 INFO  [TIMESPAN] [COMP][libCH_DW] 0.153\n\u001b[0m\u001b[36m2026-04-23T00:45:01.957 INFO  [TIMESPAN] [IO  ][Output] 0.004\n\u001b[0m\u001b[36m2026-04-23T00:45:01.957 INFO  [TIMESPAN] [SIMU][ALL] 56.214\n\u001b[0m"
+    },
+    "evaluate": {
+      "metrics": {
+        "NSE": -2.9064,
+        "PBIAS": -97.3,
+        "RMSE": 1.2648,
+        "PeakError": -98.03,
+        "VolumeError": -97.3,
+        "TimeToPeakError": -21.5
+      },
+      "aligned_points": 2899,
+      "sim_peak": 0.04932547,
+      "obs_peak": 2.5,
+      "plot_path": "/workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model/storm/OUTPUT_MFDMD_DOWNUP-0-/hydrograph_comparison.png"
+    },
+    "report": {
+      "report_files": [
+        "/workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model/agent_report/agent_report.md"
+      ],
+      "report_dir": "/workspace/SEIMS/data/youwuzhen/demo_youwuzhen30m_model/agent_report"
+    }
+  }
+}

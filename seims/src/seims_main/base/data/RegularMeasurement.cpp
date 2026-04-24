@@ -50,6 +50,8 @@ RegularMeasurement::RegularMeasurement(MongoClient* conn, const string& hydroDBN
     std::unique_ptr<MongoCollection>
             collection(new MongoCollection(m_conn->GetCollection(hydroDBName, DB_TAB_DATAVALUES)));
     mongoc_cursor_t* cursor = nullptr;
+    printf("[INIT-DB] RegularMeasurement query: %s, sites=%d, records=%d, interval=%ld\n",
+           siteType.c_str(), nSites, nRecords, (long)interval); fflush(stdout);
     CLOG(TRACE, LOG_INIT) << "Query Regular measurement data: filter: " << bson_as_json(filter, NULL);
     CLOG(TRACE, LOG_INIT) << "Query Regular measurement data: opts: " << bson_as_json(opts, NULL);
     cursor = collection->ExecuteQuery(filter, opts);
@@ -68,7 +70,12 @@ RegularMeasurement::RegularMeasurement(MongoClient* conn, const string& hydroDBN
     int iSite = -1;
     vector<int>::size_type index = 0;
     const bson_t* doc;
+    int docCount = 0;
     while (mongoc_cursor_next(cursor, &doc)) {
+        docCount++;
+        if (docCount % 50000 == 0) {
+            printf("[INIT-DB] RegularMeasurement reading... %d docs processed\n", docCount); fflush(stdout);
+        }
         bson_iter_t iter;
         if (bson_iter_init(&iter, doc) && bson_iter_find(&iter, MONG_HYDRO_DATA_SITEID)) {
             GetNumericFromBsonIterator(&iter, stationID);
@@ -98,6 +105,7 @@ RegularMeasurement::RegularMeasurement(MongoClient* conn, const string& hydroDBN
         m_siteData[index][iSite] = value;
         index++;
     }
+    printf("[INIT-DB] RegularMeasurement total docs read: %d\n", docCount); fflush(stdout);
     if (CVT_INT(index) < nRecords) {
         CLOG(TRACE, LOG_INIT) << "There are no adequate data of " << siteType << " for sites:[" << sitesList << "] in database:" <<
                 hydroDBName << " during " << ConvertToString2(m_startTime) << " to " << ConvertToString2(m_endTime) <<

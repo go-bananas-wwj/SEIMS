@@ -49,6 +49,7 @@ void Usage(const string& appname, const string& error_msg) {
 }
 
 InputArgs* InputArgs::Init(const int argc, const char** argv, bool mpi_version/* = false*/) {
+    printf("[INIT] InputArgs::Init start\n"); fflush(stdout);
     string model_path = "";
     string model_cfgname = "";
     string task_name = "";
@@ -234,6 +235,9 @@ InputArgs* InputArgs::Init(const int argc, const char** argv, bool mpi_version/*
                 Usage(argv[0]);
                 return nullptr;
             }
+        } else {
+            // Skip unknown arguments to avoid infinite loop
+            i++;
         }
     }
     /// Check the validation of input arguments
@@ -263,13 +267,16 @@ InputArgs* InputArgs::Init(const int argc, const char** argv, bool mpi_version/*
         return nullptr;
     }
 
-    return new InputArgs(model_path, model_cfgname, task_name, num_thread,
+    printf("[INIT] InputArgs::Init creating InputArgs\n"); fflush(stdout);
+    InputArgs* result = new InputArgs(model_path, model_cfgname, task_name, num_thread,
                          mode, filein_mongo, flowdir_method, 
                          layering_method, mongodb_ip, port,
                          scenario_id, calibration_id,
                          subbasin_id,
                          group_method, schedule_method, time_slices,
                          log_level, mpi_version);
+    printf("[INIT] InputArgs::Init done\n"); fflush(stdout);
+    return result;
 }
 
 InputArgs::InputArgs(const string& model_path, const string& model_cfgname, const string& task_name,

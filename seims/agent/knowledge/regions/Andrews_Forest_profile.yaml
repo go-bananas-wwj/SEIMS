@@ -1,0 +1,72 @@
+basin_id: "Andrews_Forest"
+data_dir: "/workspace/SEIMS/data/Andrews_Forest"
+model_dir: "/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model"
+spatial_db: "demo_AndrewsForest30m_model"
+climate_db: "demo_AndrewsForest30m_HydroClimate"
+
+basin_features:
+  area_km2: 62.4  # H.J. Andrews Experimental Forest ~ 62.4 km²
+  elevation_mean: 420.0  # Approximate, will be extracted from DEM
+  slope_mean: 15.0  # Steep forested terrain
+  landuse_distribution:
+    forest: 95.0
+    stream: 5.0
+  climate_zone: "temperate_rainforest"
+  mean_annual_precip: 2300.0  # mm/year, very wet
+  mean_annual_temp: 8.5  # °C
+
+simulation_config:
+  storm:
+    fdir_mtd: 0  # D8
+    lyr_mtd: 1  # DOWNUP
+    timestep: 300  # 5-min
+    simu_stime: "2015-02-04 06:00:00"
+    simu_etime: "2015-02-16 12:00:00"
+    event_duration_hr: 294  # ~12 days
+
+known_issues:
+  - id: "PRECIP_UNIT_INTENSITY"
+    status: "identified"
+    description: "pcp_Intensity_5min.csv contains mm/h intensity values, NOT mm/5min volumes. Preprocessor must NOT apply ×12 conversion."
+    fix: "Filename heuristic in db_import_precipitation.py: skip conversion if 'intensity' in filename."
+    discovered: "2026-04-23"
+  - id: "MISSING_FILE_OUT_SPEC"
+    status: "fixed"
+    description: "MongoDB demo_AndrewsForest30m_model lacked FILE_OUT_SPEC and FILE_IN collections after import."
+    fix: "Copied from youwuzhen database and updated time ranges."
+    discovered: "2026-04-23"
+  - id: "MANNING_ZERO"
+    status: "fixed"
+    description: "param.cali contained 'MANNING,0' which causes numerical instability (infinite velocity)."
+    fix: "Changed to MANNING,0.05 (typical for forested streams)."
+    discovered: "2026-04-23"
+  - id: "MODEL_HANG_NO_OUTPUT"
+    status: "under_investigation"
+    description: "seims_omp starts but hangs with 7000%+ CPU, zero stdout/stderr, no output files generated."
+    possible_causes:
+      - "Database mismatch between spatial raster data and FDIRMTD=0 (D8)"
+      - "Missing or corrupted SPATIAL GridFS data"
+      - "Module initialization deadlock (e.g., CH_DW with invalid reach parameters)"
+    fix: "Pending deep C++ debug or comparison with working youwuzhen setup."
+    discovered: "2026-04-23"
+
+special_requirements:
+  - "User requires using preprocessing/main.py, NOT run_model.py"
+  - "Storm mode uses D8 + DOWNUP (different from youwuzhen's MFDMD)"
+  - "Very long event: 12 days of 5-min data (~115k records)"
+
+precipitation:
+  source: "pcp_Intensity_5min.csv"
+  unit: "mm/h"  # Intensity, NOT cumulative
+  stations: 2
+  max_intensity_mm_h: 170.76
+  total_event_mm: 232.3  # Approximate for 2015-02-04 ~ 02-16
+
+calibrated_params:
+  storm:
+    MANNING: 0.05
+
+physical_notes:
+  - "Temperate rainforest with very high annual precipitation (~2300 mm)"
+  - "Steep terrain requires careful channel routing parameterization"
+  - "12-day storm event is unusually long; may need different module config than short events"
