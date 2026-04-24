@@ -36,7 +36,6 @@ void Logging::setFmt(bool timestamps) {
 }
 
 void Logging::init() {
-    printf("[INIT-LOG] Logging::init start\n"); fflush(stdout);
     el::Loggers::addFlag(el::LoggingFlag::LogDetailedCrashReason);
     el::Loggers::addFlag(el::LoggingFlag::DisableApplicationAbortOnFatalLog);
     el::Loggers::addFlag(el::LoggingFlag::ColoredTerminalOutput);
@@ -56,11 +55,9 @@ void Logging::init() {
 }
 
 void Logging::setLoggingToFile(std::string const& filename) {
-    printf("[INIT-LOG] setLoggingToFile: %s\n", filename.c_str()); fflush(stdout);
     gDefaultConf.setGlobally(el::ConfigurationType::ToFile, "true");
     gDefaultConf.setGlobally(el::ConfigurationType::Filename, filename);
     el::Loggers::reconfigureAllLoggers(gDefaultConf);
-    printf("[INIT-LOG] setLoggingToFile done\n"); fflush(stdout);
 }
 
 el::Level Logging::getLogLevel(std::string const& partition) {
@@ -97,7 +94,6 @@ bool Logging::logTrace(std::string const& partition) {
 //   Info: Not include Trace and Debug
 //   ...
 void Logging::setLogLevel(el::Level level, const char* partition) {
-    printf("[INIT-LOG] setLogLevel\n"); fflush(stdout);
     el::Configurations config = gDefaultConf;
 
     if (level == el::Level::Debug)

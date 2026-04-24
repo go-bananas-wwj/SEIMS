@@ -18,26 +18,18 @@ INITIALIZE_EASYLOGGINGPP
 
 int main(const int argc, const char** argv) {
     setvbuf(stdout, NULL, _IONBF, 0);  // Disable stdout buffering for real-time log
-    printf("HELLO FROM MAIN\n"); fflush(stdout);
     /// Parse input arguments
     InputArgs* input_args = InputArgs::Init(argc, argv);
     if (nullptr == input_args) { exit(EXIT_FAILURE); }
-    printf("[INIT] InputArgs done\n"); fflush(stdout);
 
     /// Initialize easylogging++
     el::Helpers::setArgs(argc, argv);
-    printf("[INIT] START_EASYLOGGINGPP done\n"); fflush(stdout);
     Logging::init();
-    printf("[INIT] Logging::init done\n"); fflush(stdout);
     Logging::setLoggingToFile(input_args->output_path + SEP + input_args->output_scene + ".log");
-    printf("[INIT] setLoggingToFile done\n"); fflush(stdout);
     Logging::setLogLevel(Logging::getLLfromString(input_args->log_level), nullptr);
-    printf("[INIT] setLogLevel done\n"); fflush(stdout);
 
-    printf("[INIT] Before GDALAllRegister...\n"); fflush(stdout);
     /// Register GDAL
     GDALAllRegister();
-    printf("[INIT] After GDALAllRegister...\n"); fflush(stdout);
 
     /// Run model.
     try {
@@ -45,12 +37,10 @@ int main(const int argc, const char** argv) {
         /// Get module path
         string module_path = GetAppPath();
         /// Initialize the MongoDB connection client
-        printf("[INIT] Connecting to MongoDB...\n"); fflush(stdout);
         MongoClient* mongo_client = MongoClient::Init(input_args->host.c_str(), input_args->port);
         if (nullptr == mongo_client) {
             throw ModelException("MongoDBClient", "Constructor", "Failed to connect to MongoDB!");
         }
-        printf("[INIT] MongoDB connected.\n"); fflush(stdout);
         MongoGridFs* spatial_gfs_in = new MongoGridFs(mongo_client->GetGridFs(input_args->model_name, DB_TAB_SPATIAL));
         MongoGridFs* spatial_gfs_out = new MongoGridFs(mongo_client->GetGridFs(input_args->model_name, DB_TAB_OUT_SPATIAL));
         /// Load SettingsInput from file.in. This is the default behavior, that is convenient for running single model.
@@ -88,14 +78,10 @@ int main(const int argc, const char** argv) {
             throw ModelException("ModuleFactory", "Constructor", "Failed in constructing ModuleFactory!");
         }
         /// Create data center according to subbasin number, 0 means the whole basin which is default for omp version.
-        printf("[INIT] Creating DataCenterMongoDB...\n"); fflush(stdout);
         DataCenterMongoDB* data_center = new DataCenterMongoDB(input_args, mongo_client, spatial_gfs_in, spatial_gfs_out,
                                                                simu_settings_input, module_factory, input_args->subbasin_id);
-        printf("[INIT] DataCenterMongoDB created.\n"); fflush(stdout);
         /// Create SEIMS model by dataCenter and moduleFactory
-        printf("[INIT] Creating ModelMain...\n"); fflush(stdout);
         ModelMain* model_main = new ModelMain(data_center, module_factory);
-        printf("[INIT] ModelMain created. Starting execution...\n"); fflush(stdout);
         CLOG(INFO, LOG_TIMESPAN) << "[IO  ][Input] " << std::fixed << setprecision(3) << TimeCounting() - input_t;
         /// Execute model and write outputs
         model_main->Execute();
