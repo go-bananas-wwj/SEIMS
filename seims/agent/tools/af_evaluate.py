@@ -6,6 +6,16 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib import font_manager as fm
+
+# 加载中文字体
+_font_path = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+if os.path.exists(_font_path):
+    _fp = fm.FontProperties(fname=_font_path)
+    plt.rcParams['font.family'] = _fp.get_name()
+else:
+    plt.rcParams['font.sans-serif'] = ['DejaVu Sans']
+plt.rcParams['axes.unicode_minus'] = False  # 解决负号显示问题
 from datetime import datetime
 
 import sys
@@ -90,10 +100,10 @@ def calc_ttp_error(dt_sim, q_sim, dt_obs, q_obs):
 def plot_hydrograph(merged, metrics, out_path):
     fig, axes = plt.subplots(2, 1, figsize=(14, 10), gridspec_kw={"height_ratios": [3, 1]})
     ax = axes[0]
-    ax.plot(merged["datetime"], merged["Q_obs"], "b-", label="Observed", linewidth=1.5)
-    ax.plot(merged["datetime"], merged["Q_sim"], "r--", label="Simulated", linewidth=1.5)
-    ax.set_ylabel("Discharge (m3/s)", fontsize=12)
-    ax.set_title("Andrews Forest Storm Event - Hydrograph Comparison\n2015-02-05 07:00 ~ 2015-02-16 12:00 (300s timestep)", fontsize=14)
+    ax.plot(merged["datetime"], merged["Q_obs"], "b-", label="观测流量", linewidth=1.5)
+    ax.plot(merged["datetime"], merged["Q_sim"], "r--", label="模拟流量", linewidth=1.5)
+    ax.set_ylabel("流量 (m³/s)", fontsize=12)
+    ax.set_title("Andrews Forest 暴雨事件 - 流量过程线对比\n2015-02-01 ~ 2015-02-16 (300s 步长)", fontsize=14)
     ax.legend(fontsize=11)
     ax.grid(True, alpha=0.3)
 
@@ -101,22 +111,22 @@ def plot_hydrograph(merged, metrics, out_path):
     ax2.scatter(merged["Q_obs"], merged["Q_sim"], s=8, alpha=0.5, c="green")
     qmax = max(merged["Q_obs"].max(), merged["Q_sim"].max()) * 1.05
     ax2.plot([0, qmax], [0, qmax], "k--", linewidth=1)
-    ax2.set_xlabel("Observed Q (m3/s)", fontsize=12)
-    ax2.set_ylabel("Simulated Q (m3/s)", fontsize=12)
-    ax2.set_title("Scatter Plot (Sim vs Obs)", fontsize=12)
+    ax2.set_xlabel("观测流量 (m³/s)", fontsize=12)
+    ax2.set_ylabel("模拟流量 (m³/s)", fontsize=12)
+    ax2.set_title("散点图 (模拟 vs 观测)", fontsize=12)
     ax2.set_xlim(0, qmax)
     ax2.set_ylim(0, qmax)
     ax2.grid(True, alpha=0.3)
 
     textstr = (
-        f"NSE = {metrics['NSE']:.4f}\n"
-        f"R2  = {metrics['R2']:.4f}\n"
-        f"RMSE = {metrics['RMSE']:.4f} m3/s\n"
-        f"PBIAS = {metrics['PBIAS']:.2f}%\n"
-        f"RSR = {metrics['RSR']:.4f}\n"
-        f"PeakError = {metrics['PeakError']:.2f}%\n"
-        f"VolumeError = {metrics['VolumeError']:.2f}%\n"
-        f"TTP Error = {metrics['TimeToPeakError']:.2f} h"
+        f"纳什效率 NSE = {metrics['NSE']:.4f}\n"
+        f"决定系数 R² = {metrics['R2']:.4f}\n"
+        f"均方根误差 RMSE = {metrics['RMSE']:.4f} m³/s\n"
+        f"相对偏差 PBIAS = {metrics['PBIAS']:.2f}%\n"
+        f"标准均方根比 RSR = {metrics['RSR']:.4f}\n"
+        f"洪峰误差 = {metrics['PeakError']:.2f}%\n"
+        f"水量误差 = {metrics['VolumeError']:.2f}%\n"
+        f"峰现时间误差 = {metrics['TimeToPeakError']:.2f} h"
     )
     props = dict(boxstyle="round", facecolor="wheat", alpha=0.8)
     ax.text(0.02, 0.98, textstr, transform=ax.transAxes, fontsize=10,
@@ -130,46 +140,46 @@ def plot_hydrograph(merged, metrics, out_path):
 
 def write_report(metrics, sim_peak, obs_peak, aligned_n, out_path):
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    nse_label = "Excellent" if metrics['NSE'] > 0.75 else "Good" if metrics['NSE'] > 0.5 else "Unsatisfactory"
-    pbias_label = "Underestimates" if metrics['PBIAS'] > 0 else "Overestimates"
+    nse_label = "优秀" if metrics['NSE'] > 0.75 else "良好" if metrics['NSE'] > 0.5 else "不满意"
+    pbias_label = "低估" if metrics['PBIAS'] > 0 else "高估"
     md = (
-        "# SEIMS Model Evaluation Report - Andrews Forest Storm\n\n"
-        f"**Generated**: {now}  \n"
-        "**Basin**: Andrews Forest (30m resolution)  \n"
-        "**Simulation Mode**: STORM (timestep = 300s)  \n"
-        "**Period**: 2015-02-05 07:00 ~ 2015-02-16 12:00  \n"
-        "**Outlet StationID**: 1  \n"
-        f"**Aligned Points**: {aligned_n}\n\n"
+        "# SEIMS 模型评估报告 - Andrews Forest 暴雨模拟\n\n"
+        f"**生成时间**: {now}  \n"
+        "**流域**: Andrews Forest (30m 分辨率)  \n"
+        "**模拟模式**: STORM (步长 = 300s)  \n"
+        "**模拟时段**: 2015-02-01 ~ 2015-02-16  \n"
+        "**出口站点ID**: 1  \n"
+        f"**对齐数据点数**: {aligned_n}\n\n"
         "---\n\n"
-        "## 1. Peak Discharge\n\n"
-        "| | Value |\n"
+        "## 1. 洪峰流量\n\n"
+        "| 项目 | 数值 |\n"
         "|---|---|\n"
-        f"| Observed Peak | **{obs_peak:.4f}** m3/s |\n"
-        f"| Simulated Peak | **{sim_peak:.4f}** m3/s |\n"
-        f"| Peak Error | **{metrics['PeakError']:.2f}%** |\n\n"
-        "## 2. Statistical Metrics\n\n"
-        "| Metric | Value | Interpretation |\n"
+        f"| 观测洪峰 | **{obs_peak:.4f}** m³/s |\n"
+        f"| 模拟洪峰 | **{sim_peak:.4f}** m³/s |\n"
+        f"| 洪峰相对误差 | **{metrics['PeakError']:.2f}%** |\n\n"
+        "## 2. 统计指标\n\n"
+        "| 指标 | 数值 | 说明 |\n"
         "|---|---|---|\n"
-        f"| **NSE** | {metrics['NSE']:.4f} | {nse_label} |\n"
-        f"| **R2** | {metrics['R2']:.4f} | Linear correlation |\n"
-        f"| **RMSE** | {metrics['RMSE']:.4f} m3/s | Average error magnitude |\n"
-        f"| **PBIAS** | {metrics['PBIAS']:.2f}% | {pbias_label} |\n"
-        f"| **RSR** | {metrics['RSR']:.4f} | Normalized RMSE |\n"
-        f"| **PeakError** | {metrics['PeakError']:.2f}% | Peak discharge relative error |\n"
-        f"| **VolumeError** | {metrics['VolumeError']:.2f}% | Total volume relative error |\n"
-        f"| **TimeToPeakError** | {metrics['TimeToPeakError']:.2f} h | Time-to-peak difference |\n\n"
-        "## 3. Interpretation\n\n"
-        f"- **NSE ({metrics['NSE']:.4f})**: {nse_label}. "
-        f"NSE > 0.75 is generally considered excellent for hydrological models.\n"
-        f"- **PBIAS ({metrics['PBIAS']:.2f}%)**: The model {pbias_label.lower()} the total discharge. "
-        f"|PBIAS| < 10% is considered very good, < 25% is acceptable.\n"
-        f"- **Peak Error ({metrics['PeakError']:.2f}%)**: "
-        f"{'Good' if abs(metrics['PeakError']) < 20 else 'Moderate' if abs(metrics['PeakError']) < 50 else 'Poor'} match of peak magnitude.\n"
-        f"- **Volume Error ({metrics['VolumeError']:.2f}%)**: "
-        f"{'Good' if abs(metrics['VolumeError']) < 20 else 'Moderate' if abs(metrics['VolumeError']) < 50 else 'Poor'} match of total runoff volume.\n\n"
-        "## 4. Files Generated\n\n"
-        f"- Hydrograph plot: `{PLOT_PATH}`\n"
-        f"- This report: `{REPORT_PATH}`\n\n"
+        f"| **纳什效率系数 (NSE)** | {metrics['NSE']:.4f} | {nse_label} |\n"
+        f"| **决定系数 (R²)** | {metrics['R2']:.4f} | 线性相关性 |\n"
+        f"| **均方根误差 (RMSE)** | {metrics['RMSE']:.4f} m³/s | 平均误差幅值 |\n"
+        f"| **相对偏差 (PBIAS)** | {metrics['PBIAS']:.2f}% | {pbias_label} |\n"
+        f"| **标准均方根比 (RSR)** | {metrics['RSR']:.4f} | 标准化 RMSE |\n"
+        f"| **洪峰误差** | {metrics['PeakError']:.2f}% | 洪峰相对误差 |\n"
+        f"| **水量误差** | {metrics['VolumeError']:.2f}% | 总水量相对误差 |\n"
+        f"| **峰现时间误差** | {metrics['TimeToPeakError']:.2f} h | 峰现时间差 |\n\n"
+        "## 3. 结果解读\n\n"
+        f"- **NSE ({metrics['NSE']:.4f})**: {nse_label}。"
+        f"NSE > 0.75 通常认为模型表现优秀，0.5~0.75 为良好，< 0.5 需改进。\n"
+        f"- **PBIAS ({metrics['PBIAS']:.2f}%)**: 模型总体{pbias_label}了总径流量。"
+        f"|PBIAS| < 10% 为很好，< 25% 为可接受。\n"
+        f"- **洪峰误差 ({metrics['PeakError']:.2f}%)**: "
+        f"{'较好' if abs(metrics['PeakError']) < 20 else '一般' if abs(metrics['PeakError']) < 50 else '较差'}的洪峰模拟。\n"
+        f"- **水量误差 ({metrics['VolumeError']:.2f}%)**: "
+        f"{'较好' if abs(metrics['VolumeError']) < 20 else '一般' if abs(metrics['VolumeError']) < 50 else '较差'}的总水量模拟。\n\n"
+        "## 4. 生成文件\n\n"
+        f"- 流量过程线图: `{PLOT_PATH}`\n"
+        f"- 本报告: `{REPORT_PATH}`\n\n"
     )
     with open(out_path, "w") as f:
         f.write(md)
@@ -177,18 +187,18 @@ def write_report(metrics, sim_peak, obs_peak, aligned_n, out_path):
 
 
 def main():
-    print("[1/5] Reading simulated Q.txt ...")
+    print("[1/5] 读取模拟流量 Q.txt ...")
     sim = read_simulated(SIM_PATH)
-    print("  Sim points: %d, period: %s ~ %s" % (len(sim), sim["datetime"].min(), sim["datetime"].max()))
+    print("  模拟点数: %d, 时段: %s ~ %s" % (len(sim), sim["datetime"].min(), sim["datetime"].max()))
 
-    print("[2/5] Reading observed data (StationID=1) ...")
+    print("[2/5] 读取观测数据 (StationID=1) ...")
     obs = read_observed(OBS_PATH, station_id=STATION_ID)
     start_dt = sim["datetime"].min()
     end_dt = sim["datetime"].max()
     obs_storm = obs[(obs["datetime"] >= start_dt) & (obs["datetime"] <= end_dt)].copy()
-    print("  Obs points in sim period: %d" % len(obs_storm))
+    print("  观测点数 (模拟时段内): %d" % len(obs_storm))
 
-    print("[3/5] Aligning by nearest time (30min tolerance) ...")
+    print("[3/5] 按最近时间对齐 (容忍 30 分钟) ...")
     merged = pd.merge_asof(
         sim.sort_values("datetime"),
         obs_storm.sort_values("datetime"),
@@ -197,17 +207,17 @@ def main():
         tolerance=pd.Timedelta("30min")
     )
     merged = merged.dropna(subset=["Q_sim", "Q_obs"])
-    print("  Aligned points: %d" % len(merged))
+    print("  对齐点数: %d" % len(merged))
 
     if len(merged) == 0:
-        raise ValueError("No aligned points found!")
+        raise ValueError("未找到对齐的数据点!")
 
     q_sim = merged["Q_sim"].values
     q_obs = merged["Q_obs"].values
     dt_sim = merged["datetime"].values
     dt_obs = merged["datetime"].values
 
-    print("[4/5] Computing metrics ...")
+    print("[4/5] 计算评估指标 ...")
     metrics = {
         "NSE": calc_nse(q_sim, q_obs),
         "R2": calc_r2(q_sim, q_obs),
@@ -221,10 +231,10 @@ def main():
     for k, v in metrics.items():
         print("  %s = %.4f" % (k, v))
 
-    print("[5/5] Generating plot and report ...")
+    print("[5/5] 生成图表和报告 ...")
     plot_hydrograph(merged, metrics, PLOT_PATH)
     write_report(metrics, float(np.max(q_sim)), float(np.max(q_obs)), len(merged), REPORT_PATH)
-    print("Done!")
+    print("完成!")
 
 
 if __name__ == "__main__":
