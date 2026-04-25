@@ -254,3 +254,96 @@ fix_gridfs_nodata('0_SOILDEPTH', -9999.0, 0.0)
 2. **PI_MCS 降水单位确认**：当前 PI_MCS 的 STORM 模式 slope correction 代码移除了 `m_hilldt * 0.00027778`，需确认 Andrews Forest 的降水数据库单位是否为 mm/h（强度）还是 mm/timestep（累积量）。
 3. **参数校准**：在消除 NaN 后，Q 峰值 1619 m³/s 远高于观测值 10.5 m³/s，需要校准 Manning、Conductivity、Depression 等参数。
 4. **建立 GridFS 数据校验流程**：在每次预处理后自动检查关键参数的最小值、最大值、NODATA 比例。
+
+---
+
+# SEIMS Storm Model 调整记录 — Andrews Forest
+
+> 项目：demo_AndrewsForest30m_model（storm 模式）
+> 时间：2026-04-25
+> 分支：revise-fxy
+
+---
+
+## AF-1. 0_SLOPE GridFS 数据严重损坏
+
+### 问题描述
+`0_SLOPE` GridFS 数据严重损坏：
+- 平均坡度：0.0011 rad（~0.06°）
+- 中位数：0
+- 99.7% cell < 0.01
+- 与实际平均 15°（~0.26 rad）严重不符
+
+### 影响
+- `IKW_IF` 壤中流流速极低（`s0 = Max(m_s0, 0.01)`，旧数据被截断为 0.01）
+- 峰现时间严重滞后 220 小时
+- `PERCO_DARCY`、`GW_RSVR` 等依赖坡度的模块行为异常
+
+### 修复措施
+1. 从 DEM.tif 用 `gdaldem slope` 重新计算坡度（度→tan(slope)）
+2. 按 `0_SUBBASIN` mask 提取 68406 个有效 cell
+3. 写入 GridFS，确保 `CELLSNUM=68406` 和 `INCLUDE_NODATA: "FALSE"`
+
+### 关键陷阱
+- `MongoGridFs::GetFile()` 按 `metadata.INCLUDE_NODATA` 过滤文件，缺失该字段会导致 `Load 0_SLOPE failed!`
+- `CELLSNUM` 必须等于有效 cell 数（mask 内），不能等于完整栅格尺寸（419×293=122767）
+
+### 验证
+- 修复后 `0_SLOPE` 平均 0.405（tan），对应约 22° 坡度
+- TimeToPeakError 从 220h 降至 65h
+
+---
+
+## AF-2. CH_DW 扩散波数值弥散
+
+### 问题描述
+原河道汇流模块 `CH_DW`（扩散波）在 300s × 30m 网格下产生严重数值弥散，进一步加剧峰现滞后。
+
+### 修复措施
+`config.fig` 中替换为 `IKW_CH`（运动波）。
+
+### 代码修改
+- `IKW_OL.cpp` 和 `IKW_CH.cpp` 中 `sSin` 增加 `Max(slope, 0.001f)` 下限保护，防止 alpha 趋于无穷
+
+---
+
+## AF-3. HJ Andrews 火山灰土壤参数文献支持
+
+### 文献来源
+- andrewsforest.oregonstate.edu/pubs/pdf/pub4972.pdf
+- "Hydrologic Response to Landscape Structures at H.J. Andrews"
+
+### 关键参数
+| 参数 | 文献值 | 旧值 | 新值 |
+|------|--------|------|------|
+| 饱和水力传导度 Ks | >1000 mm/h（表层） | 1.5 mm/h | 15 mm/h（有效剖面值） |
+| 孔隙度 | >65% | — | — |
+| 2 月洪水机制 | rain-on-snow | 无融雪模块 | 仍缺失 SNO_SP |
+| Manning n | 0.05–0.15（森林） | 0.05 | 0.08 |
+
+### 分析
+- 旧 `Conductivity=1.5 mm/h` 严重低估入渗，导致地表径流高估
+- 但 `IKW_IF` 壤中流公式使用垂直 `ks` 近似水平流，对于高 Ks 土壤可能仍偏慢
+- **缺失融雪模块（SNO_SP）** 是 2 月 rain-on-snow 事件的重要遗漏
+
+---
+
+## AF-4. 当前参数与指标
+
+### 参数（2026-04-25）
+```
+MANNING,0.08,VC
+GW0,80,VC
+Kg,0.1,VC
+MOIST_IN,0.85,VC
+Conductivity,15,VC
+```
+
+### 指标（坡度修复后，参数调整前）
+- NSE = -115.43
+- PBIAS = -396.9%（严重高估）
+- PeakError = +942.1%（模拟 108.89 vs 观测 10.45 m³/s）
+- TimeToPeakError = 65.25 h
+
+### 待验证
+- 参数调整后（Conductivity 15, MANNING 0.08, MOIST_IN 0.85, GW0 80）的运行结果
