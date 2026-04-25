@@ -314,7 +314,7 @@ void ImplicitKinematicWave_OL::OverlandFlow(int id) {
             r_j = h * m_flowWidth[id][j] / Perim_j;
         }
 
-        float sSin_j = CalSqrt(sin(m_sRadian[id][j]));
+        float sSin_j = CalSqrt(sin(Max(m_sRadian[id][j], 0.001f)));
         m_alpha[id][j] = (sSin_j > 0) ? CalPow(m_n[id] / sSin_j * CalPow(Perim_j, _2div3), beta):0.f;
 
         ////debug

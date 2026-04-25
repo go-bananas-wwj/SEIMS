@@ -331,7 +331,7 @@ void ImplicitKinematicWave_CH::ChannelFlow(int iReach, int iCell, int id, float 
 
     float Perim = 2.f * m_hCh[iReach][iCell] + m_chWidth[id];
 
-    float sSin = CalSqrt(sin(m_sRadian[id][1]));
+    float sSin = CalSqrt(sin(Max(m_sRadian[id][1], 0.001f)));
     if (sSin < 1e-6f) {
         sSin = 1e-6f;
     }
