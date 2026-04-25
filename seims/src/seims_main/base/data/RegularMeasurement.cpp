@@ -47,14 +47,13 @@ RegularMeasurement::RegularMeasurement(MongoClient* conn, const string& hydroDBN
                                     "}");
 
     // perform query and read measurement data
-    std::unique_ptr<MongoCollection>
-            collection(new MongoCollection(m_conn->GetCollection(hydroDBName, DB_TAB_DATAVALUES)));
+    mongoc_collection_t* raw_collection = m_conn->GetCollection(hydroDBName, DB_TAB_DATAVALUES);
     mongoc_cursor_t* cursor = nullptr;
     printf("[INIT-DB] RegularMeasurement query: %s, sites=%d, records=%d, interval=%ld\n",
            siteType.c_str(), nSites, nRecords, (long)interval); fflush(stdout);
     CLOG(TRACE, LOG_INIT) << "Query Regular measurement data: filter: " << bson_as_json(filter, NULL);
     CLOG(TRACE, LOG_INIT) << "Query Regular measurement data: opts: " << bson_as_json(opts, NULL);
-    cursor = collection->ExecuteQuery(filter, opts);
+    cursor = mongoc_collection_find_with_opts(raw_collection, filter, opts, NULL);
     bson_error_t err;
     if (mongoc_cursor_error(cursor, &err)) {
         StatusMessage(err.message);
@@ -62,6 +61,7 @@ RegularMeasurement::RegularMeasurement(MongoClient* conn, const string& hydroDBN
         bson_destroy(filter);
         bson_destroy(opts);
         mongoc_cursor_destroy(cursor);
+        mongoc_collection_destroy(raw_collection);
         throw ModelException("RegularMeasurement", "Constructor", "Query error! ");
     }
     FLTPT value;
@@ -73,7 +73,7 @@ RegularMeasurement::RegularMeasurement(MongoClient* conn, const string& hydroDBN
     int docCount = 0;
     while (mongoc_cursor_next(cursor, &doc)) {
         docCount++;
-        if (docCount % 50000 == 0) {
+        if (docCount % 5000 == 0) {
             printf("[INIT-DB] RegularMeasurement reading... %d docs processed\n", docCount); fflush(stdout);
         }
         bson_iter_t iter;
@@ -91,8 +91,8 @@ RegularMeasurement::RegularMeasurement(MongoClient* conn, const string& hydroDBN
         }
 
         if (m_siteData.size() < index + 1) {
-            FLTPT* tmpData = nullptr;
-            Initialize1DArray(nSites, tmpData, 0.f);
+            FLTPT* tmpData = new FLTPT[nSites];
+            std::fill(tmpData, tmpData + nSites, static_cast<FLTPT>(0));
             m_siteData.emplace_back(tmpData);
         }
         if (bson_iter_init(&iter, doc) && bson_iter_find(&iter, MONG_HYDRO_DATA_VALUE)) {
@@ -123,6 +123,7 @@ RegularMeasurement::RegularMeasurement(MongoClient* conn, const string& hydroDBN
     bson_destroy(filter);
     bson_destroy(opts);
     mongoc_cursor_destroy(cursor);
+    mongoc_collection_destroy(raw_collection);
 }
 
 RegularMeasurement::~RegularMeasurement() {

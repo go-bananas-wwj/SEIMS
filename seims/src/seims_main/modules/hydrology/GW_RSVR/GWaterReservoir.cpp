@@ -239,8 +239,10 @@ void GWaterReservoir::Get1DData(const char *key, int *n, FLTPT **data) {
     InitOutputs();
     string sk(key);
     if (StringMatch(sk, VAR_SBQG[0])) {
+        *n = m_nReaches + 1;
         *data = m_qg;
     } else if (StringMatch(sk, VAR_SBGS[0])) {
+        *n = m_nCells;
         *data = m_storage;
     } else {
         throw ModelException(M_GW_RSVR[0], "Get1DData",

@@ -137,7 +137,7 @@ def plot_hydrograph(merged, metrics, out_path):
     )
     props = dict(boxstyle="round", facecolor="wheat", alpha=0.8)
     ax.text(0.02, 0.98, textstr, transform=ax.transAxes, fontsize=10,
-            verticalalignment="top", bbox=props, family="monospace")
+            verticalalignment="top", bbox=props)
 
     plt.tight_layout()
     plt.savefig(out_path, dpi=300)

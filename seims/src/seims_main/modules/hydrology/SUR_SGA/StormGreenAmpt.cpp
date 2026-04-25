@@ -146,6 +146,7 @@ bool StormGreenAmpt::CheckInputData() {
 
 int StormGreenAmpt::Execute(void) {
     InitialOutputs();
+    counter++;
 # ifdef _DEBUG
     //string baseOutputPath = "G:\\program\\\seims\\\data\\log\\";
     std::ostringstream infiltOss;
@@ -160,7 +161,6 @@ int StormGreenAmpt::Execute(void) {
     //		cout << "failed to delete infiltration file.  " << endl;
     //	}
     //}
-    counter++;
     if ((counter >= printInfilMinT && counter <= printInfilMaxT) && !infiltFileFptr.is_open()) {
         if (DeleteExistedFile(infiltFile) == 0) {
             cout << "Deleted " << infiltFile << endl;
@@ -293,19 +293,24 @@ int StormGreenAmpt::Execute(void) {
             m_exsPcp[i] = 0.f;
         }
 
-        // debug
-        //int target_cell = 2988;
-        //if (i == target_cell && (hWater > 0 || m_infil[i] > 0)) {
-        //    std::cout << "\n=== Cell " << i << " Step Debug ===" << std::endl;
-        //    std::cout << "  [Inputs] NetPcp: " << m_netPcp[i] << " | DepStore: " << m_deprSto[i] << " | Prev_SurfRf: " << (m_surfRf ? m_surfRf[i] : 0) << std::endl;
-        //    std::cout << "  [State]  hWater (Total Avail): " << hWater << " mm" << std::endl;
-        //    std::cout << "  [Params] Por: " << m_soilPor[i][j] << " | InitMoist: " << m_soilWtrSto[i][j] << " | Suction: " << m_capillarySuction[i] << std::endl;
+        // debug: print summary for first timestep and occasional storm timesteps
+        if ((counter <= 2 && i < 5) || (counter >= 980 && counter <= 990 && i == 1304)) {
+            std::cout << "[DEBUG-SGA] date=" << m_year << "-" << m_month << "-" << m_day
 
-        //    std::cout << "  [Calc]   MatricPot: " << matricPotential << " m | Ks: " << ks << " m/s" << std::endl;
-        //    std::cout << "  [Calc]   InfilRate: " << infilRate * 1000.0f * 3600.0f << " mm/h" << std::endl; // mm/h
-        //    std::cout << "  [Result] Infil: " << m_infil[i] << " mm | Runoff: " << m_surfRf[i] << " mm" << std::endl;
-        //    std::cout << "===============================" << std::endl;
-        //}
+                      << " cell=" << i << " step=" << counter
+                      << " hWater=" << hWater << "mm"
+                      << " ks=" << (ks*1000*3600) << "mm/h"
+                      << " matPot=" << matricPotential << "m"
+                      << " infilRate=" << (infilRate*1000*3600) << "mm/h"
+                      << " infil=" << m_infil[i] << "mm"
+                      << " exsPcp=" << m_exsPcp[i] << "mm"
+                      << " accum=" << m_accumuDepth[i] << "mm"
+                      << " por=" << m_soilPor[i][j]
+                      << " moist=" << m_soilWtrSto[i][j]
+                      << " suction=" << m_capillarySuction[i]
+                      << std::endl;
+            std::cout.flush();
+        }
         // --- DEBUG PRINT ---
         std::vector<int> targetCells = { 1304, 1193, 1192, 1191, 1190,
                                      1189, 1188, 1187, 1186, 1185,
@@ -378,6 +383,8 @@ void StormGreenAmpt::Set1DData(const char *key, const int n, FLTPT *data) {
         m_sd = data;
     } else if (StringMatch(sk, VAR_SURU[0])) {
         m_surfRf = data;
+    } else if (StringMatch(sk, VAR_SNME[0])) {
+        m_snowMelt = data;
     } else if (StringMatch(sk, VAR_MOIST_IN[0])) {
         m_initSoilWtrStoRatio = data;
     } else {

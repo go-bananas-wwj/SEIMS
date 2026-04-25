@@ -8,7 +8,7 @@ ImplicitKinematicWave_CH::ImplicitKinematicWave_CH() :
     m_nCells(-1), m_chNumber(-1), m_dt(-1.0f),
     m_CellWidth(-1.0f), //m_layeringMethod(DOWNUP),
     m_sRadian(nullptr), m_direction(nullptr), m_reachDownStream(nullptr),
-    m_chWidth(nullptr),
+    m_chWidth(nullptr), m_reachN(nullptr),
     m_qs(nullptr), m_hCh(nullptr), m_qCh(nullptr), m_prec(nullptr),
     m_qSubbasin(nullptr), m_qg(nullptr),
     m_flowLen(nullptr), m_qi(nullptr), m_streamLink(nullptr),
@@ -134,11 +134,17 @@ bool ImplicitKinematicWave_CH::CheckInputData(void) {
 }
 
 void ImplicitKinematicWave_CH:: InitialOutputs() {
+    static int initCount = 0;
+    initCount++;
+    
     if (m_nCells <= 0) {
         throw ModelException(M_IKW_CH[0], "InitialOutputs", "The cell number of the input can not be less than zero.");
     }
 
     if (m_hCh == nullptr) {
+        static FILE* dbg3 = fopen("/tmp/ikwch_init.log", "w");
+        fprintf(dbg3, "InitialOutputs called %d times, m_hCh is null\n", initCount);
+        fflush(dbg3);
         // find source cells the reaches
         m_sourceCellIds = new int[m_chNumber + 1];
         //m_qsInput = new float[m_chNumber+1];
@@ -168,8 +174,7 @@ void ImplicitKinematicWave_CH:: InitialOutputs() {
             }
 
             if (isSource) {
-                int reachIndex = m_idToIndex[reachId];
-                m_sourceCellIds[reachIndex] = i;
+                m_sourceCellIds[reachId] = i;
             }
         }
 
@@ -261,7 +266,7 @@ void ImplicitKinematicWave_CH::initialOutputs2() {
         for (int j = 0; j < n; ++j) {
             id = m_reachs[i][j];
             // slope length needs to be corrected by slope angle
-            dx = m_CellWidth / cos(m_sRadian[id]);
+            dx = m_CellWidth / cos(m_sRadian[id][1]);
             int dir = (int) m_direction[id];
             //if ((int) m_diagonal[dir] == 1) {
             if (DiagonalCCW[dir] == 1) {
@@ -273,6 +278,11 @@ void ImplicitKinematicWave_CH::initialOutputs2() {
 }
 
 void ImplicitKinematicWave_CH::ChannelFlow(int iReach, int iCell, int id, float qgEachCell) {
+    static int dryCount = 0;
+    static int wetCount = 0;
+    static FILE* dbg = nullptr;
+    if (dbg == nullptr) dbg = fopen("/tmp/ikwch_stats.log", "w");
+    
     float qUp = 0.f;
 
     if (iReach == 0 && iCell == 0) {
@@ -301,12 +311,17 @@ void ImplicitKinematicWave_CH::ChannelFlow(int iReach, int iCell, int id, float 
     qLat += qgEachCell;
 
     //if (m_qs != nullptr)
-    qLat += m_qs[id];
+    qLat += m_qs[id][0];
     if (m_qi != nullptr) {
         qLat += m_qi[id];
     }
 
     if (qLat < MIN_FLUX && qUp < MIN_FLUX) {
+        dryCount++;
+        if (dryCount <= 5) {
+            fprintf(dbg, "Dry: iReach=%d iCell=%d id=%d qLat=%e qUp=%e\n", iReach, iCell, id, qLat, qUp);
+            fflush(dbg);
+        }
         m_hCh[iReach][iCell] = 0.f;
         m_qCh[iReach][iCell] = 0.f;
         return;
@@ -316,12 +331,30 @@ void ImplicitKinematicWave_CH::ChannelFlow(int iReach, int iCell, int id, float 
 
     float Perim = 2.f * m_hCh[iReach][iCell] + m_chWidth[id];
 
-    float sSin = CalSqrt(sin(m_sRadian[id]));
+    float sSin = CalSqrt(sin(m_sRadian[id][1]));
+    if (sSin < 1e-6f) {
+        sSin = 1e-6f;
+    }
     float alpha = CalPow(m_reachN[iReach] / sSin * CalPow(Perim, _2div3), 0.6f);
 
     float qIn = m_qCh[iReach][iCell];
 
-    m_qCh[iReach][iCell] = GetNewQ(qUp, qIn, 0.f, alpha, m_dt, dx);
+    float qNew = GetNewQ(qUp, qIn, 0.f, alpha, m_dt, dx);
+    wetCount++;
+    if (wetCount <= 5) {
+        fprintf(dbg, "Wet: iReach=%d iCell=%d id=%d qLat=%e qUp=%e alpha=%e qNew=%e\n", iReach, iCell, id, qLat, qUp, alpha, qNew);
+        fflush(dbg);
+    }
+    m_qCh[iReach][iCell] = qNew;
+    
+    // Debug all cells of reach 1 at first time step
+    static int firstExecDbgCount = 0;
+    if (iReach == 1 && firstExecDbgCount < 400) {
+        static FILE* dbgLast = fopen("/tmp/ikwch_lastcell.log", "w");
+        fprintf(dbgLast, "Cell: iReach=%d iCell=%d qNew=%e\n", iReach, iCell, qNew);
+        fflush(dbgLast);
+        firstExecDbgCount++;
+    }
 
     float hTest = m_hCh[iReach][iCell] + (qUp - m_qCh[iReach][iCell]) * m_dt / m_chWidth[id] / dx;
     float hNew = (alpha * CalPow(m_qCh[iReach][iCell], 0.6f)) / m_chWidth[id]; // unit m
@@ -334,6 +367,8 @@ int ImplicitKinematicWave_CH::Execute() {
 
     InitialOutputs();
     initialOutputs2();
+    
+
     //Output1DArray(m_size, m_prec, "f:\\p2.txt");
     //cout << m_reachLayers.size() << "\t" << m_chNumber << endl;
 
@@ -362,8 +397,21 @@ int ImplicitKinematicWave_CH::Execute() {
                 ChannelFlow(reachIndex, iCell, idCell, qgEachCell);
             }
             m_qSubbasin[reachIndex] = m_qCh[reachIndex][n - 1];
+            if (reachIndex == 1) {
+                static FILE* dbg3 = fopen("/tmp/ikwch_subbasin.log", "w");
+                fprintf(dbg3, "reach=1 n=%d m_qCh[1][n-1]=%e m_qSubbasin[1]=%e\n", n, m_qCh[1][n-1], m_qSubbasin[1]);
+                fflush(dbg3);
+            }
         }
     }
+    
+    static FILE* dbg2 = fopen("/tmp/ikwch_execute.log", "w");
+    static int execCount = 0;
+    execCount++;
+    for (int i = 1; i <= m_chNumber; ++i) {
+        fprintf(dbg2, "Exec=%d m_qSubbasin[%d] = %e\n", execCount, i, m_qSubbasin[i]);
+    }
+    fflush(dbg2);
 
     return 0;
 }
@@ -433,26 +481,30 @@ void ImplicitKinematicWave_CH::Set1DData(const char *key, int n, float *data) {
     string sk(key);
 
     if (StringMatch(sk, VAR_SBQG[0])) {
-        CheckInputSize(M_IKW_CH[0], key, n, m_chNumber);
         m_qg = data;
         return;
     }
 
     CheckInputSize(M_IKW_CH[0], key, n, m_nCells);
 
-    if (StringMatch(sk, VAR_RadianSlope[0])) {
-        m_sRadian = data;
-    } else if (StringMatch(sk, VAR_FLOWDIR[0])) {
+    if (StringMatch(sk, VAR_FLOWDIR[0])) {
         m_direction = data;
     } else if (StringMatch(sk, VAR_PCP[0])) {
         m_prec = data;
     } else if (StringMatch(sk, VAR_QSOIL[0])) {
         m_qi = data;
-    } else if (StringMatch(sk, VAR_QOVERLAND[0])) {
-        m_qs = data;
     } else if (StringMatch(sk, VAR_CHWIDTH[0])) {
         m_chWidth = data;
-    } else if (StringMatch(sk, VAR_STREAM_LINK[0])) {
+    } else {
+        throw ModelException(M_IKW_CH[0], "Set1DData",
+                             "Parameter " + sk + " does not exist.");
+    }
+}
+
+void ImplicitKinematicWave_CH::Set1DData(const char* key, int n, int* data) {
+    string sk(key);
+    CheckInputSize(M_IKW_CH[0], key, n, m_nCells);
+    if (StringMatch(sk, VAR_STREAM_LINK[0])) {
         m_streamLink = data;
     } else {
         throw ModelException(M_IKW_CH[0], "Set1DData",
@@ -464,7 +516,7 @@ void ImplicitKinematicWave_CH::Get1DData(const char *key, int *n, float **data) 
     string sk(key);
     *n = m_chNumber + 1;
     // TODO. Check.
-    if (StringMatch(sk, VAR_QRECH[0])) {
+    if (StringMatch(sk, VAR_QSUBBASIN[0])) {
         *data = m_qSubbasin;
     }
     else if (StringMatch(sk, VAR_QRECH[0])) {
@@ -479,9 +531,6 @@ void ImplicitKinematicWave_CH::Get1DData(const char *key, int *n, float **data) 
 }
 
 void ImplicitKinematicWave_CH::Get2DData(const char *key, int *nrows, int *ncols, float ***data) {
-    if (m_hCh == nullptr) { //|| m_qCh == nullptr
-        InitialOutputs();
-    }
     string sk(key);
     *nrows = m_chNumber + 1;
     //if (StringMatch(sk, VAR_QRECH)) {  //TODO QRECH is DT_array1D? LJ
@@ -501,6 +550,11 @@ void ImplicitKinematicWave_CH::Get2DData(const char *key, int *nrows, int *ncols
 
 void ImplicitKinematicWave_CH::Set2DData(const char *key, int nrows, int ncols, FLTPT **data) {
     string sk(key);
+    if (StringMatch(sk, VAR_QOVERLAND[0])) {
+        m_qs = data;
+    } else if (StringMatch(sk, VAR_RadianSlope[0])) {
+        m_sRadian = data;
+    }
     /*if (StringMatch(sk, Tag_FLOWIN_INDEX[0])) {
         m_flowInIdx = data;
     } else {

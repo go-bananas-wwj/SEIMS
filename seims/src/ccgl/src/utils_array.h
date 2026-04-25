@@ -360,9 +360,15 @@ bool Initialize1DArray(const int row, T*& data, const INI_T init_value) {
         return false;
     }
     T init = static_cast<T>(init_value);
+    if (row > 1024) {
 #pragma omp parallel for
-    for (int i = 0; i < row; i++) {
-        data[i] = init;
+        for (int i = 0; i < row; i++) {
+            data[i] = init;
+        }
+    } else {
+        for (int i = 0; i < row; i++) {
+            data[i] = init;
+        }
     }
     return true;
 }
@@ -415,9 +421,16 @@ bool Initialize2DArray(const int row, const int col, T**& data, const INI_T init
     }
     // Initialize the data pool
     T init = static_cast<T>(init_value);
+    int total = row * col;
+    if (total > 1024) {
 #pragma omp parallel for
-    for (int i = 0; i < row * col; i++) {
-        pool[i] = init;
+        for (int i = 0; i < total; i++) {
+            pool[i] = init;
+        }
+    } else {
+        for (int i = 0; i < total; i++) {
+            pool[i] = init;
+        }
     }
     // Now point the row pointers to the appropriate positions in the data pool
     for (int i = 0; i < row; ++i, pool += col) {
@@ -431,10 +444,19 @@ bool Initialize2DArray(const int row, const int col, T**& data,
                        INI_T** const init_data) {
     bool flag = Initialize2DArray(row, col, data, init_data[0][0]);
     if (!flag) { return false; }
+    int total = row * col;
+    if (total > 1024) {
 #pragma omp parallel for
-    for (int i = 0; i < row; i++) {
-        for (int j = 0; j < col; j++) {
-            data[i][j] = static_cast<T>(init_data[i][j]);
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                data[i][j] = static_cast<T>(init_data[i][j]);
+            }
+        }
+    } else {
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                data[i][j] = static_cast<T>(init_data[i][j]);
+            }
         }
     }
     return true;
