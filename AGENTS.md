@@ -52,13 +52,22 @@
 - `0_CLAY` / `0_SAND` with `-9999` → `CalPow(-9999, 2)` overflow in Green-Ampt → `inf` → NaN.
 - If you see **all `-nan` outputs**, check these GridFS fields first and replace nodata with small positive defaults (e.g., Porosity=0.001, Clay/Sand=0.0).
 
-### 5. Peak timing lag is structural, not parametric
-- For Andrews Forest storm event, peak-time error stays ~56 h regardless of MANNING (0.04–0.15), Conductivity (2–8), or GW0 (50–500).
-- Candidate root causes (from literature + code review):
-  - IKW_IF interflow velocity too slow for macropore-dominated volcanic soils.
-  - Missing snowmelt module (SNO_SP) — February Oregon floods are rain-on-snow.
-  - CH_DW diffusive-wave numerical dispersion at 300 s × 30 m grid.
-- Do not burn compute on brute-force parameter sweeps expecting to fix timing.
+### 4b. GridFS `INCLUDE_NODATA` metadata is mandatory for `ReadRasterData`
+- `MongoGridFs::GetFile()` constructs a BSON filter as `{"filename": "...", "metadata.INCLUDE_NODATA": "..."}`.
+- If `opts` passed to `ReadRasterData` contains `HEADER_INC_NODATA: "FALSE"` (which `DataCenterMongoDB::ReadRasterData` always does), the GridFS query requires `metadata.INCLUDE_NODATA: "FALSE"`.
+- **Missing this field causes `Load XXXXX failed!` even when the file exists and the data is perfectly valid.**
+- When writing GridFS files programmatically, always include `INCLUDE_NODATA: "FALSE"` (or `"TRUE"`) in the metadata.
+- `CELLSNUM` must match the actual number of valid cells (e.g., 68406 for Andrews Forest), **not** the full raster size (122767).
+
+### 5. Peak timing lag: partly data corruption, partly structural
+- **2026-04-25 关键发现**: 旧 `0_SLOPE` GridFS 数据严重损坏（平均坡度 0.0011 rad，中位数 0，99.7% cell < 0.01）。已从 DEM 重新计算并修复。
+- 坡度修复后，TimeToPeakError 从 **220 h 改善到约 65 h**，但仍严重滞后。
+- `CH_DW`（扩散波）已替换为 `IKW_CH`（运动波），减少了数值弥散。
+- 剩余滞后的候选原因（文献 + 代码审查）：
+  - `IKW_IF` 壤中流速公式基于达西定律，未考虑 macropore 优势流；HJ Andrews 火山灰土壤的水力传导度 >1000 mm/h，但 `IKW_IF` 使用垂直 `ks` 近似水平流，可能仍然偏慢。
+  - **缺失融雪模块（SNO_SP）** — AF 2 月洪水多为 rain-on-snow，融雪可能贡献 30–50% 径流体积。
+  - 运动波在陡坡、短历时降雨事件中对时间步长敏感；300 s × 30 m 的 CFL 条件需要验证。
+- **不要期望仅靠参数 sweep 修复峰现时间**，但坡度数据损坏是本次滞后问题的首要原因。
 
 ## Task-specific constraints
 
@@ -70,10 +79,19 @@
 
 ### Calibration workflow
 1. Edit `storm/param.cali`.
-2. Import to MongoDB via Python (`ImportCalibratedParameters`).
-3. Run model.
-4. Evaluate with `seims/agent/tools/af_evaluate.py` (auto-detects latest OUTPUT).
-5. If NSE < 0 after benchmark, inspect hydrograph shape before launching NSGA-II — a broken input data issue will not be fixed by calibration.
+2. Import to MongoDB via Python (`ImportCalibratedParameters`) 或直接更新 `PARAMETERS_SPEC` 集合。
+3. **Verify** `PARAMETERS_SPEC` has `VALUE` field (not just `IMPACT`); `VC` mode uses `VALUE` directly in C++ `GetAdjustedValue()`.
+4. Run model.
+5. Evaluate with `seims/agent/tools/af_evaluate.py` (auto-detects latest OUTPUT).
+6. If NSE < 0 after benchmark, inspect hydrograph shape before launching NSGA-II — a broken input data issue will not be fixed by calibration.
+
+### Andrews Forest storm-specific parameters (latest)
+- **MANNING**: 0.08 (forest overland flow, literature range 0.05–0.15)
+- **Conductivity**: 15 mm/h (HJ Andrews volcanic ash soils have Ks >1000 mm/h at surface; 15 is effective profile value)
+- **GW0**: 80 mm (initial groundwater storage)
+- **Kg**: 0.1 (groundwater recession coefficient, 1/day)
+- **MOIST_IN**: 0.85 (initial soil moisture ratio, lowered from 0.95 to reduce baseflow)
+- `0_SLOPE` unit: **tan(slope)** (drop/distance), not degrees or radians. `IKW_CH` receives radian slope via `IKW_OL` output, so `0_SLOPE` is mainly used by `IKW_IF` and `PI_MCS`.
 
 ### Git discipline for module swaps
 - The team requires git-commit before/after every `config.fig` module replacement (e.g., CH_DW → IKW_CH).
