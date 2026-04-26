@@ -543,6 +543,7 @@ CONST_CHARS_LIST VAR_COD_N[] = {"cod_n", "Conversion factor"};
 CONST_CHARS_LIST VAR_COD_K[] = {"cod_k", "Reaction coefficient"};
 CONST_CHARS_LIST VAR_COND_RATE[] = {"Cond_rate", "Rate of decline in stomatal conductance per unit increase in vapor pressure deficit"};
 CONST_CHARS_LIST VAR_CONDUCT[] = {"Conductivity", "saturation hydraulic conductivity"}; //
+CONST_CHARS_LIST VAR_FC_ADJUST[] = {"FC_ADJUST", "Field capacity adjustment factor for percolation"}; //
 CONST_CHARS_LIST VAR_CONV_WT[] = {"conv_wt", "factor which converts kg/kg soil to kg/ha"}; // m_cvtWt
 CONST_CHARS_LIST VAR_CROP_LOOKUP[] = {"CropLookup", "Crop lookup table"}; // m_cropLookup
 CONST_CHARS_LIST VAR_CSWAT[] = {"cswat", "carbon modeling method"}; /// m_cbnModel

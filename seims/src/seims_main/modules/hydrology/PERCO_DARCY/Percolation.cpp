@@ -20,6 +20,7 @@ Percolation_DARCY::Percolation_DARCY(void) {
     m_recharge = NULL;
     m_rootDepth = NULL;
     m_CellWidth = -1.f;
+    m_fcAdjust = 1.f;
 
     m_nSoilLyrs = NULL;
 }
@@ -60,7 +61,7 @@ int Percolation_DARCY::Execute() {
             // record total water percolating downward from the current layer (mm). --Fanxy
             float totalPrec = 0.f;
 
-			if (currentMoisture > m_FieldCapacity[i][j]) {
+			if (currentMoisture > m_FieldCapacity[i][j] * m_fcAdjust) {
 				// the water exceeds the porosity is added to percolation directly
 				if (currentMoisture > m_Porosity[i][j]) {
                     float excess = (currentMoisture - m_Porosity[i][j]) * m_rootDepth[i][j];
@@ -76,7 +77,7 @@ int Percolation_DARCY::Execute() {
 				float rechargeCap =
 					m_Conductivity[i][j] / 3600.f * m_timestep * CalPow(currentMoisture / m_Porosity[i][j], dcIndex); //Campbell, 1974
 				float availableWater = (currentMoisture - m_FieldCapacity
-                    [i][j]) * m_rootDepth[i][j];
+                    [i][j] * m_fcAdjust) * m_rootDepth[i][j];
 
 
 				if (rechargeCap >= availableWater) {
@@ -205,7 +206,8 @@ void Percolation_DARCY::SetValue(const char *key, FLTPT data) {
     string s(key);
     if (StringMatch(s, Tag_CellWidth[0])) {
         m_CellWidth = data;
-        //else if(StringMatch(s,"t_soil"))		this->m_ForzenT = data;
+    } else if (StringMatch(s, VAR_FC_ADJUST[0])) {
+        m_fcAdjust = (float)data;
     } else {
         throw ModelException(M_PERCO_DARCY[0], "SetValue", "Parameter " + s +
             " does not exist in current module. Please contact the module developer.");

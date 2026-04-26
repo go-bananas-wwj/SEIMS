@@ -7,7 +7,7 @@ GWaterReservoir::GWaterReservoir(void) : m_recharge(NULL), m_storage(NULL), m_re
                                          m_recessionExponent(1.f), m_CellWidth(-1.f),
                                          m_deepCoefficient(0.f), m_nCells(-1), m_nReaches(-1), m_qg(NULL),
                                          m_percSubbasin(NULL), m_subbasin(NULL), m_subbasinID(-1),
-                                         m_nCellsSubbasin(NULL), m_initStorage(0.f) {
+                                         m_nCellsSubbasin(NULL), m_initStorage(0.f), m_storageMax(-1.f) {
 }
 
 GWaterReservoir::~GWaterReservoir(void) {
@@ -154,6 +154,10 @@ int GWaterReservoir::Execute(void) {
 
         // water balance (mm)
         m_storage[i] += percolation - outFlowDepth;
+        // 限制地下水储量不超过 GWMAX（如果 GWMAX > 0）
+        if (m_storageMax > 0.f && m_storage[i] > m_storageMax) {
+            m_storage[i] = m_storageMax;
+        }
 
         // debug
         if (false) { // TRACE_CSV disabled

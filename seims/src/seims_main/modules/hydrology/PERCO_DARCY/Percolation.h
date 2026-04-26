@@ -36,6 +36,8 @@ private:
     float **m_Moisture;
     float **m_FieldCapacity;
     float **m_rootDepth;
+    //! Field capacity adjustment factor (default 1.0)
+    float m_fcAdjust;
     //float* m_SoilT;
     //float  m_ForzenT;
 
