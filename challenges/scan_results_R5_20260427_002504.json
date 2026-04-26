@@ -1,0 +1,206 @@
+[
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 25,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.3254,
+    "PBIAS": -2.84,
+    "PeakError": -41.87,
+    "VolumeError": 2.84,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 30,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.3061,
+    "PBIAS": -2.64,
+    "PeakError": -41.92,
+    "VolumeError": 2.64,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 60,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.3016,
+    "PBIAS": -0.84,
+    "PeakError": -42.3,
+    "VolumeError": 0.84,
+    "TimeToPeakError": 69.92
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 50,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2999,
+    "PBIAS": -1.22,
+    "PeakError": -42.28,
+    "VolumeError": 1.22,
+    "TimeToPeakError": 69.92
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 40,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2987,
+    "PBIAS": -1.83,
+    "PeakError": -42.22,
+    "VolumeError": 1.83,
+    "TimeToPeakError": 69.0
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.58,
+      "CONDUCTIVITY": 20,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.1211,
+    "PBIAS": 14.59,
+    "PeakError": -52.61,
+    "VolumeError": -14.59,
+    "TimeToPeakError": 5.33
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.58,
+      "CONDUCTIVITY": 25,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.1086,
+    "PBIAS": 14.08,
+    "PeakError": -51.39,
+    "VolumeError": -14.08,
+    "TimeToPeakError": 5.33
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.58,
+      "CONDUCTIVITY": 30,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.0912,
+    "PBIAS": 14.22,
+    "PeakError": -49.87,
+    "VolumeError": -14.22,
+    "TimeToPeakError": -56.0
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.58,
+      "CONDUCTIVITY": 40,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.0752,
+    "PBIAS": 14.82,
+    "PeakError": -48.85,
+    "VolumeError": -14.82,
+    "TimeToPeakError": -56.0
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.58,
+      "CONDUCTIVITY": 50,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.0703,
+    "PBIAS": 15.24,
+    "PeakError": -48.73,
+    "VolumeError": -15.24,
+    "TimeToPeakError": -56.0
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.58,
+      "CONDUCTIVITY": 60,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.0681,
+    "PBIAS": 15.46,
+    "PeakError": -48.89,
+    "VolumeError": -15.46,
+    "TimeToPeakError": -56.0
+  },
+  {
+    "name": "FC_ADJUST",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 40,
+      "KG": 0.1,
+      "MOIST_IN": 0.58,
+      "CONDUCTIVITY": 15,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.0296,
+    "PBIAS": 17.13,
+    "PeakError": -55.29,
+    "VolumeError": -17.13,
+    "TimeToPeakError": 66.75
+  }
+]

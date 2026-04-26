@@ -1,0 +1,338 @@
+
+============================================================
+开始 R1_MOISTxCOND: 64 组参数
+============================================================
+[准备] 复制 16 个工作目录...
+[准备] 完成，共 16 个工作目录
+[R1_MOISTxCOND_run001] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.4, 'CONDUCTIVITY': 3, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run001] 完成: NSE=-1.6683, PBIAS=51.08%, TTP=67.92h, 耗时=353.0s
+[R1_MOISTxCOND_run017] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.5, 'CONDUCTIVITY': 3, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run017] 完成: NSE=-1.2037, PBIAS=42.33%, TTP=67.83h, 耗时=390.7s
+[R1_MOISTxCOND_run032] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 2, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run032] 完成: NSE=-9.2708, PBIAS=1.79%, TTP=66.33h, 耗时=422.6s
+[R1_MOISTxCOND_run048] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.7, 'CONDUCTIVITY': 2, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run048] 完成: NSE=-10.9325, PBIAS=-55.02%, TTP=66.33h, 耗时=457.9s
+[R1_MOISTxCOND_run006] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.4, 'CONDUCTIVITY': 15, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run006] 完成: NSE=-2.0255, PBIAS=61.33%, TTP=-56.00h, 耗时=382.7s
+[R1_MOISTxCOND_run021] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.5, 'CONDUCTIVITY': 10, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run021] 完成: NSE=-0.7887, PBIAS=40.27%, TTP=4.08h, 耗时=382.3s
+[R1_MOISTxCOND_run037] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 10, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run037] 完成: NSE=0.2060, PBIAS=1.75%, TTP=68.25h, 耗时=421.3s
+[R1_MOISTxCOND_run053] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.7, 'CONDUCTIVITY': 10, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run053] 完成: NSE=-5.5524, PBIAS=-103.66%, TTP=68.25h, 耗时=439.3s
+[R1_MOISTxCOND_run000] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.4, 'CONDUCTIVITY': 2, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run000] 完成: NSE=-9.5921, PBIAS=19.48%, TTP=66.42h, 耗时=352.1s
+[R1_MOISTxCOND_run016] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.5, 'CONDUCTIVITY': 2, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run016] 完成: NSE=-9.4755, PBIAS=13.55%, TTP=66.33h, 耗时=398.3s
+[R1_MOISTxCOND_run034] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 4, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run034] 完成: NSE=-0.2988, PBIAS=27.22%, TTP=71.67h, 耗时=420.9s
+[R1_MOISTxCOND_run050] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.7, 'CONDUCTIVITY': 4, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run050] 完成: NSE=-2.1670, PBIAS=-65.07%, TTP=70.08h, 耗时=437.2s
+[R1_MOISTxCOND_run007] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.4, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run007] 完成: NSE=-1.9828, PBIAS=60.76%, TTP=-56.00h, 耗时=390.9s
+[R1_MOISTxCOND_run023] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.5, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run023] 完成: NSE=-0.6230, PBIAS=36.26%, TTP=-56.00h, 耗时=389.1s
+[R1_MOISTxCOND_run038] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 15, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run038] 完成: NSE=0.2530, PBIAS=-6.54%, TTP=68.25h, 耗时=413.4s
+[R1_MOISTxCOND_run054] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.7, 'CONDUCTIVITY': 15, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run054] 完成: NSE=-6.6128, PBIAS=-112.38%, TTP=68.25h, 耗时=431.8s
+[R1_MOISTxCOND_run003] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.4, 'CONDUCTIVITY': 5, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run003] 完成: NSE=-2.1883, PBIAS=63.55%, TTP=-56.00h, 耗时=373.1s
+[R1_MOISTxCOND_run019] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.5, 'CONDUCTIVITY': 5, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run019] 完成: NSE=-1.2928, PBIAS=49.74%, TTP=5.33h, 耗时=377.1s
+[R1_MOISTxCOND_run033] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 3, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run033] 完成: NSE=-0.5192, PBIAS=23.55%, TTP=67.83h, 耗时=420.1s
+[R1_MOISTxCOND_run049] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.7, 'CONDUCTIVITY': 3, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run049] 完成: NSE=-2.0390, PBIAS=-55.22%, TTP=67.58h, 耗时=440.5s
+[R1_MOISTxCOND_run011] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.45, 'CONDUCTIVITY': 5, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run011] 完成: NSE=-1.6283, PBIAS=55.52%, TTP=-56.00h, 耗时=437.2s
+[R1_MOISTxCOND_run027] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.55, 'CONDUCTIVITY': 5, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run027] 完成: NSE=-0.9189, PBIAS=42.57%, TTP=5.33h, 耗时=397.5s
+[R1_MOISTxCOND_run043] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.65, 'CONDUCTIVITY': 5, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run043] 完成: NSE=0.0509, PBIAS=-18.28%, TTP=65.50h, 耗时=425.4s
+[R1_MOISTxCOND_run057] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.75, 'CONDUCTIVITY': 3, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run057] 完成: NSE=-7.5888, PBIAS=-112.90%, TTP=67.42h, 耗时=434.4s
+[R1_MOISTxCOND_run004] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.4, 'CONDUCTIVITY': 7, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run004] 完成: NSE=-2.1428, PBIAS=62.90%, TTP=-56.00h, 耗时=376.7s
+[R1_MOISTxCOND_run020] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.5, 'CONDUCTIVITY': 7, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run020] 完成: NSE=-1.0432, PBIAS=45.16%, TTP=5.33h, 耗时=383.5s
+[R1_MOISTxCOND_run035] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 5, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run035] 完成: NSE=-0.1684, PBIAS=21.53%, TTP=66.08h, 耗时=415.8s
+[R1_MOISTxCOND_run051] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.7, 'CONDUCTIVITY': 5, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run051] 完成: NSE=-3.0432, PBIAS=-77.72%, TTP=89.67h, 耗时=453.4s
+[R1_MOISTxCOND_run002] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.4, 'CONDUCTIVITY': 4, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run002] 完成: NSE=-2.0930, PBIAS=62.97%, TTP=72.75h, 耗时=363.7s
+[R1_MOISTxCOND_run018] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.5, 'CONDUCTIVITY': 4, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run018] 完成: NSE=-1.3456, PBIAS=51.55%, TTP=72.33h, 耗时=399.0s
+[R1_MOISTxCOND_run036] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 7, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run036] 完成: NSE=0.0709, PBIAS=11.64%, TTP=66.75h, 耗时=416.1s
+[R1_MOISTxCOND_run052] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.7, 'CONDUCTIVITY': 7, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run052] 完成: NSE=-4.3708, PBIAS=-92.62%, TTP=82.83h, 耗时=452.9s
+[R1_MOISTxCOND_run013] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.45, 'CONDUCTIVITY': 10, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run013] 完成: NSE=-1.4366, PBIAS=52.02%, TTP=-56.00h, 耗时=442.7s
+[R1_MOISTxCOND_run028] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.55, 'CONDUCTIVITY': 7, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run028] 完成: NSE=-0.6120, PBIAS=35.88%, TTP=4.08h, 耗时=414.5s
+[R1_MOISTxCOND_run044] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.65, 'CONDUCTIVITY': 7, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run044] 完成: NSE=-0.1879, PBIAS=-29.61%, TTP=66.75h, 耗时=428.3s
+[R1_MOISTxCOND_run060] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.75, 'CONDUCTIVITY': 7, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run060] 完成: NSE=-16.1752, PBIAS=-172.60%, TTP=81.83h, 耗时=421.6s
+[R1_MOISTxCOND_run008] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.45, 'CONDUCTIVITY': 2, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run008] 完成: NSE=-9.5141, PBIAS=15.79%, TTP=66.33h, 耗时=429.1s
+[R1_MOISTxCOND_run025] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.55, 'CONDUCTIVITY': 3, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run025] 完成: NSE=-0.9934, PBIAS=37.69%, TTP=67.83h, 耗时=390.4s
+[R1_MOISTxCOND_run040] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.65, 'CONDUCTIVITY': 2, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run040] 完成: NSE=-9.8107, PBIAS=-28.45%, TTP=66.33h, 耗时=444.1s
+[R1_MOISTxCOND_run058] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.75, 'CONDUCTIVITY': 4, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run058] 完成: NSE=-9.7720, PBIAS=-132.55%, TTP=69.50h, 耗时=433.2s
+[R1_MOISTxCOND_run005] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.4, 'CONDUCTIVITY': 10, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run005] 完成: NSE=-2.0855, PBIAS=62.12%, TTP=-56.00h, 耗时=387.7s
+[R1_MOISTxCOND_run022] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.5, 'CONDUCTIVITY': 15, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run022] 完成: NSE=-0.6432, PBIAS=37.13%, TTP=-17.00h, 耗时=399.9s
+[R1_MOISTxCOND_run039] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run039] 完成: NSE=0.2768, PBIAS=-9.59%, TTP=68.25h, 耗时=414.7s
+[R1_MOISTxCOND_run055] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.7, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run055] 完成: NSE=-7.0085, PBIAS=-115.17%, TTP=68.25h, 耗时=443.7s
+[R1_MOISTxCOND_run009] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.45, 'CONDUCTIVITY': 3, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run009] 完成: NSE=-1.3717, PBIAS=45.71%, TTP=67.92h, 耗时=423.7s
+[R1_MOISTxCOND_run024] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.55, 'CONDUCTIVITY': 2, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run024] 完成: NSE=-9.4254, PBIAS=10.46%, TTP=66.33h, 耗时=400.7s
+[R1_MOISTxCOND_run042] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.65, 'CONDUCTIVITY': 4, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run042] 完成: NSE=0.1729, PBIAS=-11.41%, TTP=70.83h, 耗时=440.9s
+[R1_MOISTxCOND_run059] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.75, 'CONDUCTIVITY': 5, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run059] 完成: NSE=-12.5714, PBIAS=-151.53%, TTP=90.58h, 耗时=443.0s
+[R1_MOISTxCOND_run012] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.45, 'CONDUCTIVITY': 7, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run012] 完成: NSE=-1.5112, PBIAS=53.63%, TTP=-56.00h, 耗时=451.1s
+[R1_MOISTxCOND_run029] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.55, 'CONDUCTIVITY': 10, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run029] 完成: NSE=-0.3328, PBIAS=28.73%, TTP=4.08h, 耗时=411.7s
+[R1_MOISTxCOND_run045] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.65, 'CONDUCTIVITY': 10, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run045] 完成: NSE=-0.5669, PBIAS=-40.64%, TTP=68.25h, 耗时=425.9s
+[R1_MOISTxCOND_run061] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.75, 'CONDUCTIVITY': 10, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run061] 完成: NSE=-18.7003, PBIAS=-184.70%, TTP=75.25h, 耗时=423.2s
+[R1_MOISTxCOND_run010] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.45, 'CONDUCTIVITY': 4, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run010] 完成: NSE=-1.6202, PBIAS=56.11%, TTP=72.50h, 耗时=434.8s
+[R1_MOISTxCOND_run026] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.55, 'CONDUCTIVITY': 4, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run026] 完成: NSE=-1.0183, PBIAS=45.58%, TTP=72.17h, 耗时=387.7s
+[R1_MOISTxCOND_run041] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.65, 'CONDUCTIVITY': 3, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run041] 完成: NSE=-0.2768, PBIAS=-12.82%, TTP=67.67h, 耗时=427.9s
+[R1_MOISTxCOND_run056] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.75, 'CONDUCTIVITY': 2, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run056] 完成: NSE=-15.2109, PBIAS=-101.80%, TTP=66.25h, 耗时=462.5s
+[R1_MOISTxCOND_run014] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.45, 'CONDUCTIVITY': 15, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run014] 完成: NSE=-1.3587, PBIAS=50.77%, TTP=-56.00h, 耗时=457.4s
+[R1_MOISTxCOND_run030] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.55, 'CONDUCTIVITY': 15, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run030] 完成: NSE=-0.1042, PBIAS=22.53%, TTP=4.08h, 耗时=410.4s
+[R1_MOISTxCOND_run047] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.65, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run047] 完成: NSE=-1.2505, PBIAS=-54.10%, TTP=68.25h, 耗时=421.1s
+[R1_MOISTxCOND_run062] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.75, 'CONDUCTIVITY': 15, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R1_MOISTxCOND_run062] 完成: NSE=-20.2653, PBIAS=-191.56%, TTP=70.42h, 耗时=429.7s
+
+============================================================
+汇总结果
+============================================================
+名称                             NSE      PBIAS    PeakErr      TTP
+------------------------------------------------------------
+R1_MOISTxCOND_run039        0.2768     -9.59%    -38.91%   68.25h
+R1_MOISTxCOND_run038        0.2530     -6.54%    -41.61%   68.25h
+R1_MOISTxCOND_run037        0.2060      1.75%    -46.99%   68.25h
+R1_MOISTxCOND_run042        0.1729    -11.41%    -28.98%   70.83h
+R1_MOISTxCOND_run036        0.0709     11.64%    -53.27%   66.75h
+R1_MOISTxCOND_run043        0.0509    -18.28%    -37.67%   65.50h
+R1_MOISTxCOND_run031       -0.0443     20.40%    -53.43%    4.08h
+R1_MOISTxCOND_run030       -0.1042     22.53%    -55.89%    4.08h
+R1_MOISTxCOND_run035       -0.1684     21.53%    -58.88%   66.08h
+R1_MOISTxCOND_run044       -0.1879    -29.61%    -31.32%   66.75h
+R1_MOISTxCOND_run041       -0.2768    -12.82%    144.39%   67.67h
+R1_MOISTxCOND_run034       -0.2988     27.22%    -50.76%   71.67h
+R1_MOISTxCOND_run029       -0.3328     28.73%    -60.08%    4.08h
+R1_MOISTxCOND_run033       -0.5192     23.55%    121.45%   67.83h
+R1_MOISTxCOND_run045       -0.5669    -40.64%    -24.72%   68.25h
+
+完整结果已保存: /workspace/SEIMS/challenges/scan_results_20260426_232106.json
+
+[最佳第一轮] R1_MOISTxCOND_run039: MOIST_IN=0.6, COND=20, NSE=0.2768
+
+============================================================
+开始 R2_KIxMANNING: 36 组参数
+============================================================
+[准备] 复制 16 个工作目录...
+[准备] 完成，共 16 个工作目录
+[R2_KIxMANNING_run004] 开始: {'MANNING': 0.15, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run004] 完成: NSE=0.2915, PBIAS=-8.69%, TTP=68.25h, 耗时=423.5s
+[R2_KIxMANNING_run020] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run020] 完成: NSE=0.2768, PBIAS=-9.59%, TTP=68.25h, 耗时=410.8s
+[R2_KIxMANNING_run007] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.01, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run007] 完成: NSE=0.2898, PBIAS=-8.77%, TTP=68.25h, 耗时=445.7s
+[R2_KIxMANNING_run022] 开始: {'MANNING': 0.15, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run022] 完成: NSE=0.2768, PBIAS=-9.59%, TTP=68.25h, 耗时=414.9s
+[R2_KIxMANNING_run006] 开始: {'MANNING': 0.06, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.01, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run006] 完成: NSE=0.2898, PBIAS=-8.77%, TTP=68.25h, 耗时=459.6s
+[R2_KIxMANNING_run023] 开始: {'MANNING': 0.2, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run023] 完成: NSE=0.2768, PBIAS=-9.59%, TTP=68.25h, 耗时=404.0s
+[R2_KIxMANNING_run009] 开始: {'MANNING': 0.12, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.01, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run009] 完成: NSE=0.2898, PBIAS=-8.77%, TTP=68.25h, 耗时=466.8s
+[R2_KIxMANNING_run024] 开始: {'MANNING': 0.06, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.1, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run024] 完成: NSE=0.2472, PBIAS=-11.40%, TTP=68.25h, 耗时=401.2s
+[R2_KIxMANNING_run005] 开始: {'MANNING': 0.2, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run005] 完成: NSE=0.2915, PBIAS=-8.69%, TTP=68.25h, 耗时=433.7s
+[R2_KIxMANNING_run021] 开始: {'MANNING': 0.12, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.05, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run021] 完成: NSE=0.2768, PBIAS=-9.59%, TTP=68.25h, 耗时=431.1s
+[R2_KIxMANNING_run010] 开始: {'MANNING': 0.15, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.01, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run010] 完成: NSE=0.2898, PBIAS=-8.77%, TTP=68.25h, 耗时=485.0s
+[R2_KIxMANNING_run027] 开始: {'MANNING': 0.12, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.1, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run027] 完成: NSE=0.2472, PBIAS=-11.40%, TTP=68.25h, 耗时=398.8s
+[R2_KIxMANNING_run008] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.01, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run008] 完成: NSE=0.2898, PBIAS=-8.77%, TTP=68.25h, 耗时=472.0s
+[R2_KIxMANNING_run025] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.1, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run025] 完成: NSE=0.2472, PBIAS=-11.40%, TTP=68.25h, 耗时=414.6s
+[R2_KIxMANNING_run011] 开始: {'MANNING': 0.2, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.01, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run011] 完成: NSE=0.2898, PBIAS=-8.77%, TTP=68.25h, 耗时=473.8s
+[R2_KIxMANNING_run026] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.1, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run026] 完成: NSE=0.2472, PBIAS=-11.40%, TTP=68.25h, 耗时=423.4s
+[R2_KIxMANNING_run014] 开始: {'MANNING': 0.1, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.02, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run014] 完成: NSE=0.2866, PBIAS=-8.95%, TTP=68.25h, 耗时=516.7s
+[R2_KIxMANNING_run030] 开始: {'MANNING': 0.06, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.2, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run030] 完成: NSE=0.1367, PBIAS=-17.09%, TTP=68.25h, 耗时=400.8s
+[R2_KIxMANNING_run013] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.02, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run013] 完成: NSE=0.2866, PBIAS=-8.95%, TTP=68.25h, 耗时=505.9s
+[R2_KIxMANNING_run028] 开始: {'MANNING': 0.15, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.1, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run028] 完成: NSE=0.2472, PBIAS=-11.40%, TTP=68.25h, 耗时=417.8s
+[R2_KIxMANNING_run015] 开始: {'MANNING': 0.12, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.02, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run015] 完成: NSE=0.2866, PBIAS=-8.95%, TTP=68.25h, 耗时=518.3s
+[R2_KIxMANNING_run031] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.2, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run031] 完成: NSE=0.1367, PBIAS=-17.09%, TTP=68.25h, 耗时=429.9s
+[R2_KIxMANNING_run012] 开始: {'MANNING': 0.06, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.02, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run012] 完成: NSE=0.2866, PBIAS=-8.95%, TTP=68.25h, 耗时=507.1s
+[R2_KIxMANNING_run029] 开始: {'MANNING': 0.2, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.1, 'FC_ADJUST': 1.3}
+[R2_KIxMANNING_run029] 完成: NSE=0.2472, PBIAS=-11.40%, TTP=68.25h, 耗时=425.3s
+
+============================================================
+汇总结果
+============================================================
+名称                             NSE      PBIAS    PeakErr      TTP
+------------------------------------------------------------
+R2_KIxMANNING_run001        0.2915     -8.69%    -38.77%   68.25h
+R2_KIxMANNING_run002        0.2915     -8.69%    -38.77%   68.25h
+R2_KIxMANNING_run003        0.2915     -8.69%    -38.77%   68.25h
+R2_KIxMANNING_run004        0.2915     -8.69%    -38.77%   68.25h
+R2_KIxMANNING_run005        0.2915     -8.69%    -38.77%   68.25h
+R2_KIxMANNING_run006        0.2898     -8.77%    -38.79%   68.25h
+R2_KIxMANNING_run007        0.2898     -8.77%    -38.79%   68.25h
+R2_KIxMANNING_run008        0.2898     -8.77%    -38.79%   68.25h
+R2_KIxMANNING_run009        0.2898     -8.77%    -38.79%   68.25h
+R2_KIxMANNING_run010        0.2898     -8.77%    -38.79%   68.25h
+R2_KIxMANNING_run011        0.2898     -8.77%    -38.79%   68.25h
+R2_KIxMANNING_run012        0.2866     -8.95%    -38.84%   68.25h
+R2_KIxMANNING_run013        0.2866     -8.95%    -38.84%   68.25h
+R2_KIxMANNING_run014        0.2866     -8.95%    -38.84%   68.25h
+R2_KIxMANNING_run015        0.2866     -8.95%    -38.84%   68.25h
+
+完整结果已保存: /workspace/SEIMS/challenges/scan_results_20260426_234126.json
+
+[最佳第二轮] R2_KIxMANNING_run001: KI=0.005, MANNING=0.08, NSE=0.2915
+
+============================================================
+开始 R3_GW0xKG: 36 组参数
+============================================================
+[准备] 复制 16 个工作目录...
+[准备] 完成，共 16 个工作目录
+[R3_GW0xKG_run007] 开始: {'MANNING': 0.08, 'GW0': 30, 'KG': 0.05, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run007] 完成: NSE=-0.5257, PBIAS=34.34%, TTP=68.25h, 耗时=443.5s
+[R3_GW0xKG_run023] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.2, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run023] 完成: NSE=0.2915, PBIAS=-8.69%, TTP=68.25h, 耗时=404.9s
+[R3_GW0xKG_run005] 开始: {'MANNING': 0.08, 'GW0': 20, 'KG': 0.2, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run005] 完成: NSE=0.2418, PBIAS=10.83%, TTP=69.00h, 耗时=425.0s
+[R3_GW0xKG_run020] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.08, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run020] 完成: NSE=0.2826, PBIAS=1.12%, TTP=68.25h, 耗时=424.8s
+[R3_GW0xKG_run006] 开始: {'MANNING': 0.08, 'GW0': 30, 'KG': 0.03, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run006] 完成: NSE=-1.6027, PBIAS=54.55%, TTP=68.25h, 耗时=436.0s
+[R3_GW0xKG_run021] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run021] 完成: NSE=0.2915, PBIAS=-8.69%, TTP=68.25h, 耗时=410.6s
+[R3_GW0xKG_run004] 开始: {'MANNING': 0.08, 'GW0': 20, 'KG': 0.15, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run004] 完成: NSE=0.2418, PBIAS=10.83%, TTP=69.00h, 耗时=441.5s
+[R3_GW0xKG_run022] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.15, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run022] 完成: NSE=0.2915, PBIAS=-8.69%, TTP=68.25h, 耗时=413.9s
+[R3_GW0xKG_run008] 开始: {'MANNING': 0.08, 'GW0': 30, 'KG': 0.08, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run008] 完成: NSE=0.1529, PBIAS=13.56%, TTP=68.25h, 耗时=448.9s
+[R3_GW0xKG_run024] 开始: {'MANNING': 0.08, 'GW0': 80, 'KG': 0.03, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run024] 完成: NSE=-0.6211, PBIAS=35.93%, TTP=66.75h, 耗时=409.7s
+[R3_GW0xKG_run009] 开始: {'MANNING': 0.08, 'GW0': 30, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run009] 完成: NSE=0.3115, PBIAS=4.31%, TTP=68.25h, 耗时=459.5s
+[R3_GW0xKG_run025] 开始: {'MANNING': 0.08, 'GW0': 80, 'KG': 0.05, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run025] 完成: NSE=0.1535, PBIAS=8.71%, TTP=68.25h, 耗时=425.7s
+[R3_GW0xKG_run014] 开始: {'MANNING': 0.08, 'GW0': 40, 'KG': 0.08, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run014] 完成: NSE=0.2412, PBIAS=7.34%, TTP=68.25h, 耗时=502.5s
+[R3_GW0xKG_run029] 开始: {'MANNING': 0.08, 'GW0': 80, 'KG': 0.2, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run029] 完成: NSE=-0.1344, PBIAS=-28.15%, TTP=68.25h, 耗时=398.8s
+[R3_GW0xKG_run010] 开始: {'MANNING': 0.08, 'GW0': 30, 'KG': 0.15, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run010] 完成: NSE=0.3115, PBIAS=4.31%, TTP=68.25h, 耗时=489.6s
+[R3_GW0xKG_run028] 开始: {'MANNING': 0.08, 'GW0': 80, 'KG': 0.15, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run028] 完成: NSE=-0.1344, PBIAS=-28.15%, TTP=68.25h, 耗时=412.0s
+[R3_GW0xKG_run011] 开始: {'MANNING': 0.08, 'GW0': 30, 'KG': 0.2, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run011] 完成: NSE=0.3115, PBIAS=4.31%, TTP=68.25h, 耗时=487.9s
+[R3_GW0xKG_run027] 开始: {'MANNING': 0.08, 'GW0': 80, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run027] 完成: NSE=-0.1344, PBIAS=-28.15%, TTP=68.25h, 耗时=421.6s
+[R3_GW0xKG_run012] 开始: {'MANNING': 0.08, 'GW0': 40, 'KG': 0.03, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run012] 完成: NSE=-1.3744, PBIAS=50.82%, TTP=68.25h, 耗时=483.3s
+[R3_GW0xKG_run026] 开始: {'MANNING': 0.08, 'GW0': 80, 'KG': 0.08, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run026] 完成: NSE=0.1263, PBIAS=-17.51%, TTP=68.25h, 耗时=424.8s
+[R3_GW0xKG_run015] 开始: {'MANNING': 0.08, 'GW0': 40, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run015] 完成: NSE=0.3280, PBIAS=-2.19%, TTP=68.25h, 耗时=526.3s
+[R3_GW0xKG_run031] 开始: {'MANNING': 0.08, 'GW0': 100, 'KG': 0.05, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run031] 完成: NSE=0.2114, PBIAS=-1.52%, TTP=68.25h, 耗时=396.5s
+[R3_GW0xKG_run013] 开始: {'MANNING': 0.08, 'GW0': 40, 'KG': 0.05, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run013] 完成: NSE=-0.3285, PBIAS=29.21%, TTP=68.25h, 耗时=510.2s
+[R3_GW0xKG_run030] 开始: {'MANNING': 0.08, 'GW0': 100, 'KG': 0.03, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run030] 完成: NSE=-0.3396, PBIAS=28.50%, TTP=66.75h, 耗时=419.3s
+[R3_GW0xKG_run000] 开始: {'MANNING': 0.08, 'GW0': 20, 'KG': 0.03, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run000] 完成: NSE=-1.8472, PBIAS=58.28%, TTP=68.25h, 耗时=386.3s
+[R3_GW0xKG_run016] 开始: {'MANNING': 0.08, 'GW0': 40, 'KG': 0.15, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run016] 完成: NSE=0.3280, PBIAS=-2.19%, TTP=68.25h, 耗时=397.3s
+[R3_GW0xKG_run032] 开始: {'MANNING': 0.08, 'GW0': 100, 'KG': 0.08, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run032] 完成: NSE=-0.2106, PBIAS=-29.92%, TTP=68.25h, 耗时=409.3s
+[R3_GW0xKG_run003] 开始: {'MANNING': 0.08, 'GW0': 20, 'KG': 0.1, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run003] 完成: NSE=0.2418, PBIAS=10.83%, TTP=69.00h, 耗时=411.3s
+[R3_GW0xKG_run018] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.03, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run018] 完成: NSE=-1.1621, PBIAS=47.09%, TTP=67.42h, 耗时=400.9s
+[R3_GW0xKG_run034] 开始: {'MANNING': 0.08, 'GW0': 100, 'KG': 0.15, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run034] 完成: NSE=-0.6810, PBIAS=-41.10%, TTP=-56.00h, 耗时=381.3s
+[R3_GW0xKG_run002] 开始: {'MANNING': 0.08, 'GW0': 20, 'KG': 0.08, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run002] 完成: NSE=0.0176, PBIAS=19.80%, TTP=68.25h, 耗时=422.8s
+[R3_GW0xKG_run019] 开始: {'MANNING': 0.08, 'GW0': 50, 'KG': 0.05, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run019] 完成: NSE=-0.1621, PBIAS=24.08%, TTP=68.25h, 耗时=402.9s
+[R3_GW0xKG_run035] 开始: {'MANNING': 0.08, 'GW0': 100, 'KG': 0.2, 'MOIST_IN': 0.6, 'CONDUCTIVITY': 20, 'KI': 0.005, 'FC_ADJUST': 1.3}
+[R3_GW0xKG_run035] 完成: NSE=-0.6810, PBIAS=-41.10%, TTP=-56.00h, 耗时=380.6s
+
+============================================================
+汇总结果
+============================================================
+名称                             NSE      PBIAS    PeakErr      TTP
+------------------------------------------------------------
+R3_GW0xKG_run015            0.3280     -2.19%    -41.90%   68.25h
+R3_GW0xKG_run016            0.3280     -2.19%    -41.90%   68.25h
+R3_GW0xKG_run017            0.3280     -2.19%    -41.90%   68.25h
+R3_GW0xKG_run009            0.3115      4.31%    -45.04%   68.25h
+R3_GW0xKG_run010            0.3115      4.31%    -45.04%   68.25h
+R3_GW0xKG_run011            0.3115      4.31%    -45.04%   68.25h
+R3_GW0xKG_run021            0.2915     -8.69%    -38.77%   68.25h
+R3_GW0xKG_run022            0.2915     -8.69%    -38.77%   68.25h
+R3_GW0xKG_run023            0.2915     -8.69%    -38.77%   68.25h
+R3_GW0xKG_run020            0.2826      1.12%    -44.82%   68.25h
+R3_GW0xKG_run003            0.2418     10.83%    -48.18%   69.00h
+R3_GW0xKG_run004            0.2418     10.83%    -48.18%   69.00h
+R3_GW0xKG_run005            0.2418     10.83%    -48.18%   69.00h
+R3_GW0xKG_run014            0.2412      7.34%    -47.84%   68.25h
+R3_GW0xKG_run031            0.2114     -1.52%    -45.49%   68.25h
+
+完整结果已保存: /workspace/SEIMS/challenges/scan_results_20260427_000138.json
+
+============================================================
+最终最佳参数组合:
+============================================================
+  CONDUCTIVITY: 20
+  FC_ADJUST: 1.3
+  GW0: 40
+  KG: 0.1
+  KI: 0.005
+  MANNING: 0.08
+  MOIST_IN: 0.6
+
+指标: NSE=0.3280, PBIAS=-2.19%, PeakError=-41.90%, TTP=68.25h
