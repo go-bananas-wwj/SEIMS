@@ -180,7 +180,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // Note: qUp_layers is in m3/s, so multiply by dt to get volume
         // For macropore-rich soils (HJ Andrews), a fraction of upstream flow bypasses
         // the soil matrix via preferential pathways and passes through quickly.
-        float fast_ratio = 0.5f; // 50% of upstream interflow bypasses soil storage (increased for faster response)
+        float fast_ratio = 0.3f; // 30% of upstream interflow bypasses soil storage
         m_soilWtrSto[id][j] += qUp[j] * (1.f - fast_ratio) * m_dt / soilVolumn;
 
 
@@ -213,7 +213,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
         // Horizontal Ks can be 10-100x vertical Ks due to macropore preferential flow
         // Reference: Andrews Forest soils have 60-70% porosity, >50% macropore space
-        k *= 50.0f; // Increased anisotropy for macropore-rich volcanic ash soils (HJ Andrews)
+        k *= 10.0f; // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
         
         // calculate interflow (m3/s)
 		float layer_q = m_landuseFactor * m_rootDepth[id][j] / 1000.f * s0 * k * m_CellWidth;

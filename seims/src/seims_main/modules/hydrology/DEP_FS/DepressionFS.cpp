@@ -211,6 +211,11 @@ void DepressionFS::Set1DData(const char* key, int n, float* data) {
 			{
 				m_depCap[i] = 0.f;
 			}
+			// Cap extreme values to prevent 356,542mm outliers from trapping all water
+			if (m_depCap[i] > 20.f)
+			{
+				m_depCap[i] = 20.f;
+			}
 		}
     }
 	else if (!m_stormMode && StringMatch(sk, VAR_PET[0])) {
