@@ -166,6 +166,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
     }
 
     m_qi[id] = 0.0f;
+    m_hReturnFlow[id] = 0.f; // Clear return flow accumulator for this cell/time step
     float total_qi = 0.0f; // To sum up total interflow for this cell
     float total_h_vol = 0.0f; // To sum up total volume (for depth calculation)
 
@@ -185,7 +186,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 
 		// the water exceeds the porosity is added to storage (return flow)
 		if (m_soilWtrSto[id][j] > m_porosity[id][j]) {
-			m_hReturnFlow[id] = (m_soilWtrSto[id][j] - m_porosity[id][j]) * m_rootDepth[id][j];
+			m_hReturnFlow[id] += (m_soilWtrSto[id][j] - m_porosity[id][j]) * m_rootDepth[id][j];
 			m_sr[id] += m_hReturnFlow[id]; // Add to surface runoff
 			m_soilWtrSto[id][j] = m_porosity[id][j]; // Cap at porosity
 		}
@@ -205,7 +206,9 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         //float anisotropy_ratio = 10.0f; //
         // Fix: Use correct Campbell exponent (3 + 2/lambda) instead of lambda directly
         // Assuming m_poreIndex stores lambda (pore size distribution index) as used in Percolation module
-        float campbell_exponent = 3.0f + 2.0f / m_poreIndex[id][j];
+        float poreIndex = m_poreIndex[id][j];
+        if (poreIndex < 1e-6f) poreIndex = 1e-6f;
+        float campbell_exponent = 3.0f + 2.0f / poreIndex;
         float k = m_ks[id][j] / 1000.f / 3600.f * CalPow(m_soilWtrSto[id][j] / m_porosity[id][j], campbell_exponent);
         // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
         // Horizontal Ks can be 10-100x vertical Ks due to macropore preferential flow

@@ -26,7 +26,7 @@ Percolation_DARCY::Percolation_DARCY(void) {
 }
 
 Percolation_DARCY::~Percolation_DARCY(void) {
-    if (m_recharge == NULL) Release1DArray(m_recharge);
+    if (m_recharge != NULL) Release1DArray(m_recharge);
 }
 
 
@@ -72,7 +72,9 @@ int Percolation_DARCY::Execute() {
 
                 // Darcy Flow Calculation
 				// recharge capacity (mm)
-				float dcIndex = 3.f + 2.f / m_Poreindex[i][j]; // pore disconnectedness index
+				float poreIdx = m_Poreindex[i][j];
+				if (poreIdx < 1e-6f) poreIdx = 1e-6f;
+				float dcIndex = 3.f + 2.f / poreIdx; // pore disconnectedness index
 				//float rechargeCap = m_Conductivity[i] / 3600.f * m_timestep * CalPow((moisture - m_Residual[i])/temp, dcIndex);
 				float rechargeCap =
 					m_Conductivity[i][j] / 3600.f * m_timestep * CalPow(currentMoisture / m_Porosity[i][j], dcIndex); //Campbell, 1974

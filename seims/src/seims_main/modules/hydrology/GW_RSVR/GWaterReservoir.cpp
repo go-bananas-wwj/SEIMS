@@ -154,9 +154,13 @@ int GWaterReservoir::Execute(void) {
 
         // water balance (mm)
         m_storage[i] += percolation - outFlowDepth;
-        // 限制地下水储量不超过 GWMAX（如果 GWMAX > 0）
+        // Enforce GWMAX: excess water is forced out as baseflow (mass conservation)
         if (m_storageMax > 0.f && m_storage[i] > m_storageMax) {
+            float excess = m_storage[i] - m_storageMax;
+            outFlowDepth += excess;
             m_storage[i] = m_storageMax;
+            // Update groundwater outflow to reflect the forced release
+            m_qg[i] = outFlowDepth / 1000.f * m_nCellsSubbasin[i] * m_CellWidth * m_CellWidth / m_dt;
         }
 
         // debug
@@ -246,7 +250,7 @@ void GWaterReservoir::Get1DData(const char *key, int *n, FLTPT **data) {
         *n = m_nReaches + 1;
         *data = m_qg;
     } else if (StringMatch(sk, VAR_SBGS[0])) {
-        *n = m_nCells;
+        *n = m_nReaches + 1;
         *data = m_storage;
     } else {
         throw ModelException(M_GW_RSVR[0], "Get1DData",

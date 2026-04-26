@@ -58,6 +58,49 @@
   - `0_MANNING`、`0_CONDUCTIVITY` 等现有文件均含此字段；新写入的文件必须显式添加。
 - **状态**: ✅ 已记录至 AGENTS.md
 
+## Finding-007: rain-on-snow 是 HJ Andrews 2 月洪水的核心机制
+- **日期**: 2026-04-26
+- **来源**:
+  - Jones, J.A. & Perkins, R.M. (2010). *Extreme flood sensitivity to snow and forest harvest, western Cascades, Oregon*. WRR 46, W12512. DOI: 10.1029/2009WR008632
+  - Jennings, K. & Jones, J.A. *Precipitation-snowmelt timing and snowmelt augmentation of large peak flow events, western Cascades, Oregon* (pub4911)
+  - Mazurkiewicz, A.B. et al. (2008). *Assessing the controls of the snow energy balance and water available for runoff in a rain-on-snow environment*. J. Hydrology 354, 1-14.
+- **关键结论**:
+  1. rain-on-snow 事件比纯降雨事件多输送 **75% 的水到土壤** (Jones & Perkins 2010)。
+  2. 在大型流域，>10 年一遇的 rain-on-snow 洪峰几乎是纯降雨洪峰的 **两倍**。
+  3. 洪峰大小**与降水速率无关**，而与 10 天累计降水 + 净雪层出流有关 (Jennings & Jones)。
+  4. Andrews Forest 所有大型洪水均发生在 **11 月底至 2 月底**，且几乎全部为 rain-on-snow 事件。
+  5. 尽管 rain-on-snow 融雪只占年融雪的 10-20%，但每次事件的瞬时贡献可非常巨大。
+- **对模型的影响**:
+  - 当前 storm 配置**缺失融雪模块 (SNO_SP)**，无法模拟 rain-on-snow 过程。
+  - 2015-02-07 的洪水事件（观测峰值 10.45 m³/s）几乎肯定是 rain-on-snow 事件。
+  - 缺失融雪意味着模型缺少一个潜在的巨大水量来源，但当前 PBIAS=-64%（水量高估）表明地下水退水过快/过多是更直接的问题。
+- **状态**: ⚠️ 结构性限制已识别
+
+## Finding-008: 单 CPU 与多线程结果完全一致
+- **日期**: 2026-04-26
+- **细节**: 修复代码 bug 后，使用 `OMP_NUM_THREADS=1` 运行基准参数（C=10, GW0=80, KG=0.1），结果与之前多线程运行完全一致（NSE=-1.99, TTP=+5.58h）。
+- **结论**: OpenMP 多线程未引入非确定性误差，之前所有调参结论可靠。
+- **状态**: ✅ 已验证
+
+## Finding-009: GW0=80 是维持 TTP 的必要条件
+- **日期**: 2026-04-26
+- **细节**:
+  - GW0=80, KG=0.1 → TTP = +5.58h
+  - GW0=60, KG=0.15 → TTP = +66.75h
+  - 降低 GW0 或提高 KG 会严重破坏 fast_ratio 改善的峰现时间。
+- **推论**: fast_ratio 的快速响应机制依赖较高的地下水初始储量来"垫高"基流水平。
+- **状态**: ✅ 已验证
+
+## Finding-010: 代码审查发现 4 个 Critical bug
+- **日期**: 2026-04-26
+- **细节**:
+  1. **GW_RSVR 水质量不守恒**: `m_storageMax` 截断导致超出水量凭空消失。已修复为强制溢出基流。
+  2. **GW_RSVR 数组越界**: `VAR_SBGS` 输出 `*n = m_nCells` 但 `m_storage` 大小为 `m_nReaches+1`。已修复。
+  3. **IKW_IF poreIndex 除零**: `m_poreIndex=0` 时 `CalPow(..., inf)` 产生 NaN。已添加保护。
+  4. **PERCO_DARCY poreIndex 除零 + 内存泄漏**: 同上除零问题；析构函数 `== NULL` 条件写反导致内存泄漏。均已修复。
+- **状态**: ✅ 已修复并重新编译
+
 ---
 *更新记录*
+- 2026-04-26: 添加 Finding-007~010；完成文献调研、代码审查、单 CPU 验证。
 - 2026-04-25: 添加 Finding-004、005、006；更新 Finding-003 状态为过时。
