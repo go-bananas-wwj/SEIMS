@@ -177,7 +177,10 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 
         // Add upstream inflow to the current layer's soil moisture
         // Note: qUp_layers is in m3/s, so multiply by dt to get volume
-        m_soilWtrSto[id][j] += qUp[j] * m_dt / soilVolumn;
+        // For macropore-rich soils (HJ Andrews), a fraction of upstream flow bypasses
+        // the soil matrix via preferential pathways and passes through quickly.
+        float fast_ratio = 0.3f; // 30% of upstream interflow bypasses soil storage
+        m_soilWtrSto[id][j] += qUp[j] * (1.f - fast_ratio) * m_dt / soilVolumn;
 
 
 		// the water exceeds the porosity is added to storage (return flow)
@@ -187,10 +190,12 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 			m_soilWtrSto[id][j] = m_porosity[id][j]; // Cap at porosity
 		}
 
-		// if soil moisture is below the field capacity, no interflow will be generated
+		// if soil moisture is below the field capacity, no matrix interflow will be generated
+		// but the fast bypass component from upstream still passes through
 		if (m_soilWtrSto[id][j] < m_fieldCapacity[id][j]) {
-            m_subSurfQ[id][j] = 0.0f; // No flow generated
-
+            m_subSurfQ[id][j] = qUp[j] * fast_ratio; // Only fast bypass flow
+            total_qi += m_subSurfQ[id][j];
+            total_h_vol += qUp[j] * fast_ratio * m_dt;
             continue; //--fanxy
 			//return;
 		}
@@ -223,13 +228,15 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
             potentialFlowVol = availableWater;
 		}
 
-        m_subSurfQ[id][j] = layer_q;
+        // Add the fast bypass component of upstream flow directly to outflow
+        float fast_flow = qUp[j] * fast_ratio;
+        m_subSurfQ[id][j] = layer_q + fast_flow;
         
 
 		// adjust soil moisture
 		m_soilWtrSto[id][j] -= potentialFlowVol / soilVolumn;
 
-        total_h_vol += potentialFlowVol;
+        total_h_vol += potentialFlowVol + fast_flow * m_dt;
         total_qi += m_subSurfQ[id][j];
 	}
 
