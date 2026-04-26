@@ -202,6 +202,10 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // Assuming m_poreIndex stores lambda (pore size distribution index) as used in Percolation module
         float campbell_exponent = 3.0f + 2.0f / m_poreIndex[id][j];
         float k = m_ks[id][j] / 1000.f / 3600.f * CalPow(m_soilWtrSto[id][j] / m_porosity[id][j], campbell_exponent);
+        // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
+        // Horizontal Ks can be 10-100x vertical Ks due to macropore preferential flow
+        // Reference: Andrews Forest soils have 60-70% porosity, >50% macropore space
+        k *= 10.0f;
         
         // calculate interflow (m3/s)
 		float layer_q = m_landuseFactor * m_rootDepth[id][j] / 1000.f * s0 * k * m_CellWidth;
