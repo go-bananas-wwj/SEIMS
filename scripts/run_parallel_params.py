@@ -281,10 +281,10 @@ def print_summary(results):
     return valid_results
 
 def main():
-    # 第一轮：MOIST_IN × Conductivity
+    # 第一轮：MOIST_IN × Conductivity（基于TEST2洞察扩展范围）
     round1_params = []
-    for moist in [0.65, 0.7, 0.75, 0.8, 0.85]:
-        for cond in [3, 4, 5, 6, 7, 8]:
+    for moist in [0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75]:
+        for cond in [2, 3, 4, 5, 7, 10, 15, 20]:
             round1_params.append({
                 "MANNING": 0.10,
                 "GW0": 50,
@@ -302,15 +302,22 @@ def main():
         print("第一轮无有效结果，终止")
         return
     
-    # 取 Top 1 作为第二轮固定参数
     best1 = valid1[0]
+    best1_nse = best1.get('NSE', -999)
     print(f"\n[最佳第一轮] {best1['name']}: MOIST_IN={best1['params']['MOIST_IN']}, "
-          f"COND={best1['params']['CONDUCTIVITY']}")
+          f"COND={best1['params']['CONDUCTIVITY']}, NSE={best1_nse:.4f}")
+    
+    # 如果 R1 已经很好，提前终止
+    if best1_nse > 0.5:
+        print(f"\n{'='*60}")
+        print("R1 已发现优秀参数 (NSE>0.5)，提前终止！")
+        print(f"{'='*60}")
+        return
     
     # 第二轮：KI × Manning
     round2_params = []
-    for ki in [0.01, 0.02, 0.03, 0.05, 0.08, 0.1]:
-        for manning in [0.08, 0.09, 0.10, 0.12, 0.15]:
+    for ki in [0.005, 0.01, 0.02, 0.05, 0.1, 0.2]:
+        for manning in [0.06, 0.08, 0.10, 0.12, 0.15, 0.20]:
             p = dict(best1['params'])
             p['KI'] = ki
             p['MANNING'] = manning
@@ -324,13 +331,20 @@ def main():
         return
     
     best2 = valid2[0]
+    best2_nse = best2.get('NSE', -999)
     print(f"\n[最佳第二轮] {best2['name']}: KI={best2['params']['KI']}, "
-          f"MANNING={best2['params']['MANNING']}")
+          f"MANNING={best2['params']['MANNING']}, NSE={best2_nse:.4f}")
+    
+    if best2_nse > 0.5:
+        print(f"\n{'='*60}")
+        print("R2 已发现优秀参数 (NSE>0.5)，提前终止！")
+        print(f"{'='*60}")
+        return
     
     # 第三轮：GW0 × KG
     round3_params = []
-    for gw0 in [30, 40, 50, 60, 80]:
-        for kg in [0.05, 0.08, 0.1, 0.12, 0.15]:
+    for gw0 in [20, 30, 40, 50, 80, 100]:
+        for kg in [0.03, 0.05, 0.08, 0.1, 0.15, 0.2]:
             p = dict(best2['params'])
             p['GW0'] = gw0
             p['KG'] = kg
