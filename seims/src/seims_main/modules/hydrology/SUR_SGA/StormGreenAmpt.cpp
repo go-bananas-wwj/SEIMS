@@ -54,7 +54,7 @@ void StormGreenAmpt:: InitialOutputs() {
                 m_soilWtrSto[i][j] = m_initSoilWtrStoRatio[i] * m_soilPor[i][j];
             }
         }
-        std::cout << "\n[DEBUG] StormGreenAmpt Initialization Check:" << std::endl;
+        // std::cout << "\n[DEBUG] StormGreenAmpt Initialization Check:" << std::endl;
 
         // debug
         /*int debug_count = 0;
@@ -294,9 +294,9 @@ int StormGreenAmpt::Execute(void) {
         }
 
         // debug: print summary for first timestep and occasional storm timesteps
+        /*
         if ((counter <= 2 && i < 5) || (counter >= 980 && counter <= 990 && i == 1304)) {
             std::cout << "[DEBUG-SGA] date=" << m_year << "-" << m_month << "-" << m_day
-
                       << " cell=" << i << " step=" << counter
                       << " hWater=" << hWater << "mm"
                       << " ks=" << (ks*1000*3600) << "mm/h"
@@ -311,6 +311,7 @@ int StormGreenAmpt::Execute(void) {
                       << std::endl;
             std::cout.flush();
         }
+        */
         // --- DEBUG PRINT ---
         std::vector<int> targetCells = { 1304, 1193, 1192, 1191, 1190,
                                      1189, 1188, 1187, 1186, 1185,
