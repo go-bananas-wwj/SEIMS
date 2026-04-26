@@ -180,7 +180,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // Note: qUp_layers is in m3/s, so multiply by dt to get volume
         // For macropore-rich soils (HJ Andrews), a fraction of upstream flow bypasses
         // the soil matrix via preferential pathways and passes through quickly.
-        float fast_ratio = 0.3f; // 30% of upstream interflow bypasses soil storage
+        float fast_ratio = 0.4f; // INCREASED: 40% of upstream interflow bypasses soil storage
         m_soilWtrSto[id][j] += qUp[j] * (1.f - fast_ratio) * m_dt / soilVolumn;
 
 
