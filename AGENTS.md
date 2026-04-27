@@ -127,3 +127,4 @@
   - **PeakError**（洪峰误差）：目标 < 20%
   - **TimeToPeakError**（峰现时间误差）：目标 < 12h（AF 流域物理响应约 16h）
 - 评估脚本：`seims/agent/tools/af_evaluate.py`
+- **成功结果的可视化必须保存到 `/workspace/SEIMS/challenges/` 目录下**：包含 `Q.txt`、`evaluation_report.md`、`hydrograph_comparison.png` 和 `param.cali`，命名格式为 `BEST_<参数描述>/`（例如 `BEST_SCAN_M0.60_F0.3_A15/`）。这确保了重要实验结果不会因后续运行被覆盖而丢失。
