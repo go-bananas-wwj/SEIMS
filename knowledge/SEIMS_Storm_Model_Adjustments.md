@@ -390,3 +390,115 @@ Conductivity,15,VC
 
 ### 待验证
 - 参数调整后（Conductivity 15, MANNING 0.08, MOIST_IN 0.85, GW0 80）的运行结果
+
+
+---
+
+## AF-5. 并行参数调参全记录（2026-04-25 ~ 2026-04-26）
+
+### 方法
+
+使用 `scripts/run_parallel_params.py`（353 行），基于 `multiprocessing.Pool(16)` + MongoDB `threading.Lock` 保护参数导入，实现每轮"导入参数 → 运行模型 → 评估"的自动化扫描。
+
+**扫描轮次**：
+| 轮次 | 扫描参数 | 网格点数 | 关键发现 |
+|------|----------|----------|----------|
+| R1 | MOIST_IN × Conductivity | 64 | MOIST_IN 主导峰现时间；C=20 最优；NSE=0.277 |
+| R2 | KI × Manning | 36 | **Manning∈[0.06,0.20] 零影响**（bit-identical）；KI 影响极小 |
+| R3 | GW0 × KG | 36 | GW0=40, KG=0.1 时 NSE 提升至 **0.328** |
+| R4 | MOIST_IN 精细扫描 | 11 | **尖锐阈值在 MOIST_IN≈0.585**：低于则 TTP 骤降至~5h |
+| R5 | High Conductivity (up to 60) | 12 | C=20 确认为最优，更高反而下降 |
+| R6 | FC_ADJUST | 16 | FC=1.3 最优 |
+| 代码实验 | fast_ratio, anisotropy | 4 | **均零影响**，已 revert |
+| 超精细 | MOIST 0.585/0.587/0.589 | 3 | 确认无妥协解，阈值行为不可调和 |
+
+### 关键发现
+
+#### (a) MOIST_IN 尖锐阈值现象
+
+| MOIST_IN | NSE | TTP (h) | 物理含义 |
+|----------|-----|---------|----------|
+| 0.55 | -0.044 | 4.08 | 土壤极干，大量入渗，峰现过早 |
+| 0.58 | 0.12 | ~5 | 接近临界点 |
+| **0.585** | **0.12** | **~5** | **阈值边界** |
+| **0.587** | **0.328** | **68.25** | **阈值之上，峰现严重滞后** |
+| 0.6 | 0.328 | 68.25 | 当前最优 |
+| 0.85 | — | — | 原始值，严重高估 |
+
+**结论**：在 0.585~0.587 之间存在一个非线性突变，下方 TTP≈5h（过快），上方 TTP≈68h（过慢），**无中间状态**。这表明当前模型结构（无融雪模块）无法正确模拟 2 月 rain-on-snow 事件的快速响应。
+
+#### (b) Manning 参数失效
+
+- MongoDB 中 MANNING=0.08 存储正确
+- 但 Manning∈[0.06, 0.20] 产生 **bit-identical** 结果
+- **推断**：当前 storm 模块配置中，MANNING 未被任何激活的模块消费。`IKW_OL` 和 `IKW_CH` 使用运动波公式中的 `Manning_n`，但可能从其他地方读取（如硬编码或 GridFS）。
+
+#### (c) IKW_IF 代码实验零效果
+
+- `fast_ratio` 0.3→0.4：零效果（revert）
+- `anisotropy` 10→20：零效果（revert）
+- **推断**：`m_qi`（壤中流出流）在当前参数条件下对总径流贡献极小，或公式中某些项被 dominate。
+
+### 历史最佳参数与指标
+
+```
+MANNING,0.08,VC
+GW0,40,VC
+Kg,0.1,VC
+MOIST_IN,0.6,VC
+Conductivity,20,VC
+KI,0.005,VC
+FC_ADJUST,1.3,VC
+```
+
+| 指标 | 值 | 目标 | 差距 |
+|------|-----|------|------|
+| NSE | **0.328** | > 0.5 | ❌ 未达标 |
+| PBIAS | **-2.19%** | \|PBIAS\| < 15% | ✅ 达标 |
+| PeakError | **-41.9%** | < 20% | ❌ 严重峰低 |
+| TimeToPeakError | **68.25 h** | < 12 h | ❌ 严重滞后 |
+
+### 结论
+
+参数调参已触及**结构性 ceiling（NSE≈0.33）**。无论 MOIST_IN、Conductivity、GW0、KG、KI、Manning、FC_ADJUST 如何组合：
+- **无法产生第二个洪峰**（rain-on-snow 的典型双峰特征）
+- **峰现时间始终滞后约 68 小时**（观测响应约 16 小时）
+- **洪峰低估约 42%**
+
+**必须引入融雪模块（SNO_SP）才能突破 ceiling。**
+
+---
+
+## AF-6. 添加 SNO_SP 融雪模块计划（2026-04-26）
+
+### 核心问题
+
+SNO_SP 直接从 SWAT snom.f 移植，设计为**日尺度**模块。用于 storm 模式（300s timestep）存在两个致命缺陷：
+1. **融雪量无 dt 缩放**：`cmelt` 单位为 mm/°C·day，每 300s 调用一次 Execute() → 一天计算 288 次 → 严重过融雪
+2. **雪包温度更新无 dt 感知**：`packT = packT*(1-lag) + Tmean*lag` 在日尺度正确，sub-daily 下过快响应
+
+### 解决方案
+
+修改 SNO_SP C++ 代码：
+- 添加 `m_dt` 参数接收
+- 融雪量乘以 `dt / 86400.0`
+- packT 更新使用 `lagEff = 1 - (1-lag)^(dt/86400)` 保持物理一致性
+
+### 模块配置
+
+```
+config.fig 顺序：TSD_RD → ITP → PI_MCS → SNO_SP → SUR_SGA → DEP_FS → IKW_OL → IKW_IF → PERCO_DARCY → GW_RSVR → IKW_CH
+```
+
+### 初始参数（PNW 针叶林）
+
+| 参数 | 值 | 说明 |
+|------|-----|------|
+| T0 | 0.5 | 融雪阈值温度 |
+| T_snow | 0.0 | 雨/雪分界温度 |
+| K_blow | 1.0 | 低温降水全部转为雪 |
+| lag_snow | 0.3 | 森林雪包热惯性 |
+| c_snow6 | 3.0 | 夏季最大融雪率（森林冠层降低辐射） |
+| c_snow12 | 1.0 | 冬季最小融雪率 |
+| SNOCOVMX | 20.0 | 100% 积雪覆盖所需 SWE |
+| SNO50COV | 0.5 | 50% 覆盖比例 |
