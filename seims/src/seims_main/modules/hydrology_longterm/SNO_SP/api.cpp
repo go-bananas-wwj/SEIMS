@@ -32,6 +32,8 @@ extern "C" SEIMS_MODULE_API const char* MetadataInformation() {
     mdi.AddParameter(VAR_C_SNOW12[0], UNIT_MELT_FACTOR, VAR_C_SNOW12[1], Source_ParameterDB, DT_Single);
     mdi.AddParameter(VAR_SNOCOVMX[0], UNIT_DEPTH_MM, VAR_SNOCOVMX[1], Source_ParameterDB, DT_Single);
     mdi.AddParameter(VAR_SNO50COV[0], UNIT_NON_DIM, VAR_SNO50COV[1], Source_ParameterDB, DT_Single);
+    /// Time step for sub-daily simulation scaling
+    mdi.AddParameter(Tag_HillSlopeTimeStep[0], UNIT_SECOND, Tag_HillSlopeTimeStep[1], File_Input, DT_SingleInt);
     // Net precipitation is updated after snow accumulation.
     mdi.AddInput(VAR_NEPR[0], UNIT_DEPTH_MM, VAR_NEPR[1], Source_Module, DT_Raster1D); // from interception module
     //TODO: SNAC is used as unknown variable in the execute() funtion, so why it here as Input, otherwise in Output? By LJ

@@ -9,7 +9,7 @@ SNO_SP::SNO_SP() :
     m_nCells(-1), m_t0(NODATA_VALUE), m_kblow(NODATA_VALUE), m_snowTemp(NODATA_VALUE),
     m_lagSnow(NODATA_VALUE), m_csnow6(NODATA_VALUE), m_csnow12(NODATA_VALUE),
     m_snowCoverMax(NODATA_VALUE), m_snowCover50(NODATA_VALUE),
-    m_snowCoverCoef1(NODATA_VALUE), m_snowCoverCoef2(NODATA_VALUE),
+    m_snowCoverCoef1(NODATA_VALUE), m_snowCoverCoef2(NODATA_VALUE), m_dt(-1.0),
     m_meanTemp(nullptr), m_maxTemp(nullptr), m_netPcp(nullptr),
     m_snowAccum(nullptr), m_SE(nullptr), m_packT(nullptr), m_snowMelt(nullptr), m_SA(nullptr) {
 }
@@ -64,10 +64,15 @@ int SNO_SP::Execute() {
     // which only need to computed once.
     FLTPT sinv = CVT_FLT(sin(2. * PI / 365. * (m_dayOfYear - 81.)));
     FLTPT cmelt = (m_csnow6 + m_csnow12) * 0.5 + (m_csnow6 - m_csnow12) * 0.5 * sinv;
+    /// Scale daily melt factor to current time step for sub-daily simulation
+    FLTPT dtFactor = m_dt / 86400.0;
+    /// Effective lag for snow pack temperature update at sub-daily time step
+    /// Derived from continuous-time exponential decay: lagEff = 1 - (1-lag)^(dt/86400)
+    FLTPT lagEff = 1.0 - pow(1.0 - m_lagSnow, m_dt / 86400.0);
 #pragma omp parallel for
     for (int rw = 0; rw < m_nCells; rw++) {
-        /// estimate snow pack temperature
-        m_packT[rw] = m_packT[rw] * (1. - m_lagSnow) + m_meanTemp[rw] * m_lagSnow;
+        /// estimate snow pack temperature with sub-daily time step correction
+        m_packT[rw] = m_packT[rw] * (1.0 - lagEff) + m_meanTemp[rw] * lagEff;
         /// calculate snow fall
         m_SA[rw] += m_snowAccum[rw] - m_SE[rw];
         if (m_meanTemp[rw] < m_snowTemp) {
@@ -83,8 +88,8 @@ int SNO_SP::Execute() {
             if (dt < 0) {
                 m_snowMelt[rw] = 0.; //if temperature is lower than t0, the snowmelt is 0.
             } else {
-                //calculate using eq. 1:2.5.2 SWAT p58
-                m_snowMelt[rw] = cmelt * ((m_packT[rw] + m_maxTemp[rw]) * 0.5 - m_t0);
+                //calculate using eq. 1:2.5.2 SWAT p58, scaled by dtFactor for sub-daily
+                m_snowMelt[rw] = cmelt * ((m_packT[rw] + m_maxTemp[rw]) * 0.5 - m_t0) * dtFactor;
                 // adjust for areal extent of snow cover
                 FLTPT snowCoverFrac = 0.; //fraction of HRU area covered with snow
                 if (m_SA[rw] < m_snowCoverMax) {
@@ -115,6 +120,15 @@ void SNO_SP::SetValue(const char* key, const FLTPT value) {
     else if (StringMatch(s, VAR_C_SNOW12[0])) m_csnow12 = value;
     else if (StringMatch(s, VAR_SNOCOVMX[0])) m_snowCoverMax = value;
     else if (StringMatch(s, VAR_SNO50COV[0])) m_snowCover50 = value;
+    else {
+        throw ModelException(M_SNO_SP[0], "SetValue",
+                             "Parameter " + s + " does not exist.");
+    }
+}
+
+void SNO_SP::SetValue(const char* key, const int value) {
+    string s(key);
+    if (StringMatch(s, Tag_HillSlopeTimeStep[0])) m_dt = CVT_FLT(value);
     else {
         throw ModelException(M_SNO_SP[0], "SetValue",
                              "Parameter " + s + " does not exist.");

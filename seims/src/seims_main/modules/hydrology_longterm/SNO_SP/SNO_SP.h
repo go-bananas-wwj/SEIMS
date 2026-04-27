@@ -41,6 +41,8 @@ public:
 
     void SetValue(const char* key, FLTPT data) OVERRIDE;
 
+    void SetValue(const char* key, int data) OVERRIDE;
+
     void Set1DData(const char* key, int n, FLTPT* data) OVERRIDE;
 
     bool CheckInputData() OVERRIDE;
@@ -82,6 +84,9 @@ private:
     FLTPT m_snowCoverCoef1;
     //! 2nd shape parameter for snow cover equation
     FLTPT m_snowCoverCoef2;
+
+    //! Time step in seconds, added for sub-daily simulation support
+    FLTPT m_dt;
 
     //! average snow accumulation of the watershed
     //float m_swe;
