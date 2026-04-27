@@ -57,9 +57,10 @@ def import_param_spec(model_dir, cfg_name, task_name, mongo_host='127.0.0.1', mo
         value = float(item[1].strip())
         change = item[2].strip().upper()
 
+        # SEIMS使用IMPACT字段存储校准值（对于VC模式，GetAdjustedValue使用Impact）
         param_spec_coll.insert_one({
             ModelParamFields.name: name,
-            ModelParamFields.value: value,
+            ModelParamFields.impact: value,
             ModelParamFields.change: change,
             ModelCfgFields.configname: cfg_name,
             ModelCfgFields.taskname: task_name

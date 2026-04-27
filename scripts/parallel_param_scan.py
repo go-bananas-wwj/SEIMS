@@ -7,11 +7,18 @@ import time
 import shutil
 import subprocess
 import tempfile
-from multiprocessing import Pool, Manager
+from multiprocessing import Pool, Manager, Lock
 from itertools import product
 
 sys.path.insert(0, '/workspace/SEIMS/seims')
 from utility.io_plain_text import read_data_items_from_txt
+
+# Global lock for param.cali access (initialized in worker)
+_param_cali_lock = None
+
+def init_worker(lock):
+    global _param_cali_lock
+    _param_cali_lock = lock
 
 # 模型配置
 MODEL_DIR = '/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model'
@@ -22,8 +29,8 @@ NTHREAD = 4
 
 # 参数扫描范围
 PARAM_RANGES = {
-    'MOIST_IN': [0.60, 0.65, 0.70, 0.75],
-    'FAST_RATIO': [0.3, 0.4, 0.5, 0.6],
+    'MOIST_IN': [0.60, 0.65, 0.70],
+    'FAST_RATIO': [0.3, 0.4, 0.5],
     'ANISOTROPY': [15, 25, 35],
 }
 # 固定参数
@@ -145,13 +152,23 @@ def run_single_combination(args):
     params['FAST_RATIO'] = fast_ratio
     params['ANISOTROPY'] = anisotropy
 
-    # 写入param.cali
-    cali_path = os.path.join(MODEL_DIR, CFG_NAME, 'param.cali')
-    write_param_cali(params, cali_path)
+    # 使用锁保护param.cali的写入和导入（避免多进程竞争）
+    global _param_cali_lock
+    if _param_cali_lock is not None:
+        _param_cali_lock.acquire()
+    try:
+        # 写入param.cali
+        cali_path = os.path.join(MODEL_DIR, CFG_NAME, 'param.cali')
+        write_param_cali(params, cali_path)
 
-    # 导入到MongoDB
-    if not import_param_spec(task_name):
-        return {'task': task_name, 'status': 'import_failed'}
+        # 导入到MongoDB
+        if not import_param_spec(task_name):
+            if _param_cali_lock is not None:
+                _param_cali_lock.release()
+            return {'task': task_name, 'status': 'import_failed'}
+    finally:
+        if _param_cali_lock is not None:
+            _param_cali_lock.release()
 
     # 运行模型
     start_time = time.time()
@@ -206,7 +223,8 @@ def main():
     print(f"Using {n_workers} workers...")
 
     results = []
-    with Pool(n_workers) as pool:
+    lock = Lock()
+    with Pool(n_workers, initializer=init_worker, initargs=(lock,)) as pool:
         results = pool.map(run_single_combination, tasks)
 
     # 保存结果
