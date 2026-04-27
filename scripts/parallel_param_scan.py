@@ -79,10 +79,10 @@ def run_model(task_name):
         SEIMS_BIN,
         '-wp', MODEL_DIR,
         '-cfg', CFG_NAME,
-        '-simu_mode', '1',
-        '-fdir_mtd', '0',
-        '-lyr_mtd', '1',
-        '-nthread', str(NTHREAD),
+        '-mode', '1',
+        '-fdir', '0',
+        '-lyr', '1',
+        '-thread', str(NTHREAD),
         '-task', task_name,
     ]
     result = subprocess.run(cmd, capture_output=True, text=True, cwd=MODEL_DIR)
