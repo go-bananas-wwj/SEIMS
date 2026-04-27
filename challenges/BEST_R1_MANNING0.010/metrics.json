@@ -1,0 +1,9 @@
+{
+  "NSE": 0.3516,
+  "R2": 0.4933,
+  "RMSE": 1.6665,
+  "PBIAS": -4.12,
+  "PeakError": -39.82,
+  "VolumeError": 4.12,
+  "TimeToPeakError": 69.0
+}
