@@ -214,14 +214,13 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // Anisotropy factor for macropore-rich volcanic ash soils
         base_k *= m_anisotropy;
         
-        // Macropore preferential flow: activates when saturation > 0.6
+        // Macropore preferential flow: GLOBAL enhancement for all saturations
         // HJ Andrews volcanic ash soils have extensive macropore networks
-        float macropore_k = 0.0f;
-        if (saturation > 0.6f && m_macroporeFactor > 0.0f) {
-            float macropore_sat = (saturation - 0.6f) / 0.4f; // 0-1 range
-            macropore_k = m_ks[id][j] / 1000.f / 3600.f * m_macroporeFactor * macropore_sat * macropore_sat;
+        // m_macroporeFactor acts as a global multiplier on interflow flux
+        float k = base_k;
+        if (m_macroporeFactor > 0.0f) {
+            k *= m_macroporeFactor;
         }
-        float k = base_k + macropore_k;
         
         // calculate interflow (m3/s)
 		float layer_q = m_landuseFactor * m_rootDepth[id][j] / 1000.f * s0 * k * m_CellWidth;

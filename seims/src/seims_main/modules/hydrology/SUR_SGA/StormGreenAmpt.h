@@ -34,6 +34,8 @@ public:
 
     void SetValue(const char* key, int value) OVERRIDE;
 
+    void SetValue(const char* key, FLTPT value) OVERRIDE;
+
     void Set1DData(const char* key, int n, FLTPT* data) OVERRIDE;
 
     void Set1DData(const char* key, int n, int* data) OVERRIDE;
@@ -77,6 +79,7 @@ private:
     int m_nCells;           ///< valid cells number
     float m_tSnow;          ///< snow fall temperature
     float m_t0;             ///< snow melt threshold temperature
+    float m_infilFactor;    ///< infiltration reduction factor (0-1, default 1.0)
     int m_maxSoilLyrs;      ///< maximum soil layers, mlyr in SWAT
     int* m_nSoilLyrs;     ///< soil layers
     float** m_soilDepth;    ///< root depth

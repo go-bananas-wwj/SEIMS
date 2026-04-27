@@ -3,7 +3,7 @@
 #include "text.h"
 
 StormGreenAmpt::StormGreenAmpt() :
-    m_dt(-1), m_nCells(-1), m_tSnow(0.0f), m_t0(1.0f),
+    m_dt(-1), m_nCells(-1), m_tSnow(0.0f), m_t0(1.0f), m_infilFactor(1.0f),
     m_maxSoilLyrs(-1), m_nSoilLyrs(nullptr),
     m_soilDepth(nullptr), m_soilPor(nullptr),
     m_soilClay(nullptr), m_soilSand(nullptr), m_ks(nullptr),
@@ -251,6 +251,8 @@ int StormGreenAmpt::Execute(void) {
             }
             else {
                 m_infil[i] = Min(infilRate * dt * 1000.f, infilCap); // mm
+                // Apply infiltration reduction factor to increase surface runoff
+                m_infil[i] *= m_infilFactor;
 
                 //cout << m_infil[i] << endl;
                 //check if the infiltration potential exceeds the available water
@@ -371,6 +373,16 @@ void StormGreenAmpt::SetValue(const char *key, const int value) {
                              "Parameter " + sk + " does not exist.");
     }
 
+}
+
+void StormGreenAmpt::SetValue(const char *key, const FLTPT value) {
+    string sk(key);
+    if (StringMatch(sk, "INFIL_FACTOR")) {
+        m_infilFactor = (float)value;
+    } else {
+        throw ModelException(M_SUR_SGA[0], "SetValue",
+                             "Parameter " + sk + " does not exist.");
+    }
 }
 
 void StormGreenAmpt::Set1DData(const char *key, const int n, FLTPT *data) {
