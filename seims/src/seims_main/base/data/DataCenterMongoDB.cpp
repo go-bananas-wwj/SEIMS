@@ -554,6 +554,7 @@ bool DataCenterMongoDB::ReadParametersInDB() {
                 LOG(WARNING) << "Load parameter: " << name << " failed! We will ignore it!";
                 continue;
             }
+            LOG(INFO) << "Loaded parameter: " << name << " value=" << value << " impact=" << impact << " change=" << change;
             /// Special handling code for soil water capcity parameters
             /// e.g., SOL_AWC, SOL_UL, WILTINGPOINT. By ljzhu, 2018-1-11
             if (StringMatch(name, VAR_SW_CAP[0])) {
