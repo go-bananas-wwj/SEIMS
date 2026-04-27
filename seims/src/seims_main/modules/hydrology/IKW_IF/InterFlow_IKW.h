@@ -86,6 +86,10 @@ private:
     float **m_ks;
     /// scaling factor depending on land use (Ki)
     float m_landuseFactor;
+    /// fast ratio for macropore preferential flow (0-1)
+    float m_fastRatio;
+    /// anisotropy factor for horizontal Ks vs vertical Ks
+    float m_anisotropy;
 
     float **m_soilWtrSto;
     //float* m_residual;

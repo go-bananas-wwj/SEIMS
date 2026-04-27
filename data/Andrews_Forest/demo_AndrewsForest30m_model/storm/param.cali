@@ -1,10 +1,13 @@
 MANNING,0.08,VC
-GW0,40,VC
+CH_N,0.05,VC
+GW0,30,VC
 Kg,0.1,VC
-MOIST_IN,0.6,VC
-Conductivity,20,VC
+MOIST_IN,0.55,VC
+Conductivity,50,VC
 KI,0.005,VC
 FC_ADJUST,1.3,VC
+fast_ratio,0.5,VC
+anisotropy,25,VC
 T0,0.5,VC
 T_snow,0.0,VC
 K_blow,1.0,VC

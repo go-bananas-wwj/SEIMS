@@ -6,6 +6,7 @@
 InterFlow_IKW::InterFlow_IKW() :
     m_nCells(-1), m_dt(-1.0f), m_CellWidth(-1.0f), m_chWidth(nullptr),
     m_s0(nullptr), m_rootDepth(nullptr), m_ks(nullptr), m_landuseFactor(1.f),
+    m_fastRatio(0.3f), m_anisotropy(10.0f),
     m_soilWtrSto(nullptr), m_porosity(nullptr), m_poreIndex(nullptr), m_fieldCapacity(nullptr),
     m_flowInIndex(nullptr), m_routingLayers(nullptr), m_nLayers(-1),m_nSoilLyrs(nullptr),
     m_qi(nullptr), m_h(nullptr), m_sr(nullptr), m_streamLink(nullptr), m_hReturnFlow(nullptr),
@@ -180,23 +181,21 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // Note: qUp_layers is in m3/s, so multiply by dt to get volume
         // For macropore-rich soils (HJ Andrews), a fraction of upstream flow bypasses
         // the soil matrix via preferential pathways and passes through quickly.
-        float fast_ratio = 0.3f; // 30% of upstream interflow bypasses soil storage
-        m_soilWtrSto[id][j] += qUp[j] * (1.f - fast_ratio) * m_dt / soilVolumn;
+        m_soilWtrSto[id][j] += qUp[j] * (1.f - m_fastRatio) * m_dt / soilVolumn;
 
 
 		// the water exceeds the porosity is added to storage (return flow)
 		if (m_soilWtrSto[id][j] > m_porosity[id][j]) {
 			m_hReturnFlow[id] += (m_soilWtrSto[id][j] - m_porosity[id][j]) * m_rootDepth[id][j];
-			m_sr[id] += m_hReturnFlow[id]; // Add to surface runoff
 			m_soilWtrSto[id][j] = m_porosity[id][j]; // Cap at porosity
 		}
 
 		// if soil moisture is below the field capacity, no matrix interflow will be generated
 		// but the fast bypass component from upstream still passes through
 		if (m_soilWtrSto[id][j] < m_fieldCapacity[id][j]) {
-            m_subSurfQ[id][j] = qUp[j] * fast_ratio; // Only fast bypass flow
+            m_subSurfQ[id][j] = qUp[j] * m_fastRatio; // Only fast bypass flow
             total_qi += m_subSurfQ[id][j];
-            total_h_vol += qUp[j] * fast_ratio * m_dt;
+            total_h_vol += qUp[j] * m_fastRatio * m_dt;
             continue; //--fanxy
 			//return;
 		}
@@ -213,7 +212,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
         // Horizontal Ks can be 10-100x vertical Ks due to macropore preferential flow
         // Reference: Andrews Forest soils have 60-70% porosity, >50% macropore space
-        k *= 10.0f; // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
+        k *= m_anisotropy; // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
         
         // calculate interflow (m3/s)
 		float layer_q = m_landuseFactor * m_rootDepth[id][j] / 1000.f * s0 * k * m_CellWidth;
@@ -232,7 +231,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 		}
 
         // Add the fast bypass component of upstream flow directly to outflow
-        float fast_flow = qUp[j] * fast_ratio;
+        float fast_flow = qUp[j] * m_fastRatio;
         m_subSurfQ[id][j] = layer_q + fast_flow;
         
 
@@ -242,6 +241,9 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         total_h_vol += potentialFlowVol + fast_flow * m_dt;
         total_qi += m_subSurfQ[id][j];
 	}
+
+    // Add total return flow to surface runoff once, after all layers processed
+    m_sr[id] += m_hReturnFlow[id];
 
     m_qi[id] = total_qi;
     m_h[id] = 1000 * total_h_vol / (m_CellWidth * m_CellWidth);
@@ -322,6 +324,12 @@ void InterFlow_IKW::SetValue(const char *key, FLTPT data) {
     }
     else if (StringMatch(sk, VAR_KI[0])) {
         m_landuseFactor = data;
+    }
+    else if (StringMatch(sk, VAR_FAST_RATIO[0])) {
+        m_fastRatio = data;
+    }
+    else if (StringMatch(sk, VAR_ANISOTROPY[0])) {
+        m_anisotropy = data;
     } else {
         throw ModelException(M_IKW_IF[0], "SetSingleData", "Parameter " + sk
                              + " does not exist.");
