@@ -1,0 +1,15 @@
+MANNING,0.08,VC
+GW0,40,VC
+Kg,0.1,VC
+MOIST_IN,0.6,VC
+Conductivity,20,VC
+KI,0.005,VC
+FC_ADJUST,1.3,VC
+T0,0.5,VC
+T_snow,0.0,VC
+K_blow,1.0,VC
+lag_snow,0.3,VC
+c_snow6,3.0,VC
+c_snow12,1.0,VC
+SNOCOVMX,20.0,VC
+SNO50COV,0.5,VC
