@@ -333,6 +333,33 @@ bool DataCenterMongoDB::GetSelectedFileOutVector() {
         mongoc_cursor_destroy(cursor);
         return false;
     }
+    // Try to peek at the first document to check if there are any results
+    const bson_t* peek_bson;
+    bool has_results = mongoc_cursor_next(cursor, &peek_bson);
+    mongoc_cursor_destroy(cursor);
+    bson_destroy(b);
+    // Fallback to "SingleRun" if no results for current task and task is not "SingleRun"
+    if (!has_results && !StringMatch(task_name_, "SingleRun")) {
+        LOG(WARNING) << "FILE_OUT_SPEC not found for TASK=" << task_name_ 
+                     << ", falling back to TASK=SingleRun";
+        b = BCON_NEW("SUB_MODEL", BCON_UTF8(model_cfgname_.c_str()),
+                     "TASK", BCON_UTF8("SingleRun"));
+        cursor = collection->ExecuteQuery(b);
+        if (mongoc_cursor_error(cursor, &err)) {
+            LOG(ERROR) << "Nothing found in FILE_OUT_SPEC for SingleRun either.";
+            bson_destroy(b);
+            mongoc_cursor_destroy(cursor);
+            return false;
+        }
+    } else {
+        // Re-create cursor for the original task since we consumed the first doc for peeking
+        cursor = collection->ExecuteQuery(b);
+        if (mongoc_cursor_error(cursor, &err)) {
+            bson_destroy(b);
+            mongoc_cursor_destroy(cursor);
+            return false;
+        }
+    }
     bson_iter_t itertor;
     const bson_t* bson_table;
     while (mongoc_cursor_more(cursor) && mongoc_cursor_next(cursor, &bson_table)) {
