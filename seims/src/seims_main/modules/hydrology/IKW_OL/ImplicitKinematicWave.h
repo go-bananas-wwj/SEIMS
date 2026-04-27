@@ -73,6 +73,8 @@ private:
     float **m_s0;
     /// manning's roughness
     float *m_n;
+    /// speed factor to adjust effective manning (effective_n = m_n / speedFactor)
+    float m_speedFactor;
     /// channel width (zero for non-channel cells)
     float *m_chWidth;
 

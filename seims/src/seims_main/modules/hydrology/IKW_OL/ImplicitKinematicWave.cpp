@@ -5,7 +5,7 @@
 // using namespace std;  // Avoid this statement! by lj.
 
 ImplicitKinematicWave_OL::ImplicitKinematicWave_OL(void) : m_nCells(-1), m_CellWidth(-1.0f),
-                                                           m_s0(NULL), m_n(NULL), m_flowInIndex(NULL), m_flowInFrac(NULL),
+                                                           m_s0(NULL), m_n(NULL), m_speedFactor(1.0f), m_flowInIndex(NULL), m_flowInFrac(NULL),
                                                            m_flowOutIdx(NULL),m_flowOutFrac(NULL), m_direction(NULL),
                                                            m_routingLayers(NULL), m_nLayers(-1),
                                                            m_qs(NULL), m_sr(NULL), m_flowWidth(NULL), m_flowLen(NULL),
@@ -315,7 +315,12 @@ void ImplicitKinematicWave_OL::OverlandFlow(int id) {
         }
 
         float sSin_j = CalSqrt(sin(Max(m_sRadian[id][j], 0.001f)));
-        m_alpha[id][j] = (sSin_j > 0) ? CalPow(m_n[id] / sSin_j * CalPow(Perim_j, _2div3), beta):0.f;
+        float effective_n = m_n[id];
+        if (effective_n <= 0 || effective_n > 10.f) {
+            effective_n = 0.05f; // fallback default for forested watershed
+        }
+        effective_n /= m_speedFactor;
+        m_alpha[id][j] = (sSin_j > 0) ? CalPow(effective_n / sSin_j * CalPow(Perim_j, _2div3), beta):0.f;
 
         ////debug
         //if (isDebugCell) {
@@ -661,9 +666,11 @@ bool ImplicitKinematicWave_OL::CheckInputSize(const char *key, int n) {
 
 void ImplicitKinematicWave_OL::SetValue(const char *key, FLTPT data) {
     string sk(key);
-    if  (StringMatch(sk, Tag_CellWidth[0])) {
+    if (StringMatch(sk, Tag_CellWidth[0])) {
         m_CellWidth = data;
-    }else {
+    } else if (StringMatch(sk, "OL_SPEED_FACTOR")) {
+        m_speedFactor = data;
+    } else {
         throw ModelException(M_IKW_OL[0], "SetSingleData", "Parameter " + sk
                              + " does not exist.");
     }

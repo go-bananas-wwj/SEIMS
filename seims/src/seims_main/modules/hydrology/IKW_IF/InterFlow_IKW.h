@@ -90,6 +90,8 @@ private:
     float m_fastRatio;
     /// anisotropy factor for horizontal Ks vs vertical Ks
     float m_anisotropy;
+    /// macropore flow enhancement factor (0 = no enhancement, >0 = additional macropore conductivity)
+    float m_macroporeFactor;
 
     float **m_soilWtrSto;
     //float* m_residual;

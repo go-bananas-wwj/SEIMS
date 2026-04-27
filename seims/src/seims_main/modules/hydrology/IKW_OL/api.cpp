@@ -35,6 +35,7 @@ extern "C" SEIMS_MODULE_API const char *MetadataInformation() {
     mdi.AddParameter(VAR_DEM[0], UNIT_LEN_M, VAR_DEM[1], Source_ParameterDB, DT_Raster1D);
     mdi.AddParameter(VAR_STREAM_LINK[0], UNIT_NON_DIM, VAR_STREAM_LINK[1], Source_ParameterDB, DT_Raster1DInt);
     mdi.AddParameter(VAR_MANNING[0], UNIT_NON_DIM, VAR_MANNING[1], Source_ParameterDB, DT_Raster1D);
+    mdi.AddParameter("OL_SPEED_FACTOR", UNIT_NON_DIM, "Overland flow speed factor (effective_n = n / factor)", Source_ParameterDB, DT_Single);
     mdi.AddParameter(VAR_FLOWOUT_DIRADJ[0], UNIT_NON_DIM, VAR_FLOWOUT_DIRADJ[1], Source_ParameterDB, DT_Array2DInt);
     mdi.AddParameter(Tag_FLOWIN_INDEX[0], UNIT_NON_DIM, Tag_FLOWIN_INDEX[1], Source_ParameterDB, DT_Array2DInt);
     mdi.AddParameter(Tag_FLOWIN_FRACTION[0], UNIT_NON_DIM, Tag_FLOWIN_FRACTION[1], Source_ParameterDB, DT_Array2D);

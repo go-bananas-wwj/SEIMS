@@ -6,7 +6,7 @@
 InterFlow_IKW::InterFlow_IKW() :
     m_nCells(-1), m_dt(-1.0f), m_CellWidth(-1.0f), m_chWidth(nullptr),
     m_s0(nullptr), m_rootDepth(nullptr), m_ks(nullptr), m_landuseFactor(1.f),
-    m_fastRatio(0.3f), m_anisotropy(10.0f),
+    m_fastRatio(0.3f), m_anisotropy(10.0f), m_macroporeFactor(0.0f),
     m_soilWtrSto(nullptr), m_porosity(nullptr), m_poreIndex(nullptr), m_fieldCapacity(nullptr),
     m_flowInIndex(nullptr), m_routingLayers(nullptr), m_nLayers(-1),m_nSoilLyrs(nullptr),
     m_qi(nullptr), m_h(nullptr), m_sr(nullptr), m_streamLink(nullptr), m_hReturnFlow(nullptr),
@@ -208,11 +208,20 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         float poreIndex = m_poreIndex[id][j];
         if (poreIndex < 1e-6f) poreIndex = 1e-6f;
         float campbell_exponent = 3.0f + 2.0f / poreIndex;
-        float k = m_ks[id][j] / 1000.f / 3600.f * CalPow(m_soilWtrSto[id][j] / m_porosity[id][j], campbell_exponent);
-        // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
-        // Horizontal Ks can be 10-100x vertical Ks due to macropore preferential flow
-        // Reference: Andrews Forest soils have 60-70% porosity, >50% macropore space
-        k *= m_anisotropy; // Anisotropy factor for macropore-rich volcanic ash soils (HJ Andrews)
+        float saturation = m_soilWtrSto[id][j] / m_porosity[id][j];
+        // Base Darcy flow (matrix flow)
+        float base_k = m_ks[id][j] / 1000.f / 3600.f * CalPow(saturation, campbell_exponent);
+        // Anisotropy factor for macropore-rich volcanic ash soils
+        base_k *= m_anisotropy;
+        
+        // Macropore preferential flow: activates when saturation > 0.6
+        // HJ Andrews volcanic ash soils have extensive macropore networks
+        float macropore_k = 0.0f;
+        if (saturation > 0.6f && m_macroporeFactor > 0.0f) {
+            float macropore_sat = (saturation - 0.6f) / 0.4f; // 0-1 range
+            macropore_k = m_ks[id][j] / 1000.f / 3600.f * m_macroporeFactor * macropore_sat * macropore_sat;
+        }
+        float k = base_k + macropore_k;
         
         // calculate interflow (m3/s)
 		float layer_q = m_landuseFactor * m_rootDepth[id][j] / 1000.f * s0 * k * m_CellWidth;
@@ -330,6 +339,9 @@ void InterFlow_IKW::SetValue(const char *key, FLTPT data) {
     }
     else if (StringMatch(sk, VAR_ANISOTROPY[0])) {
         m_anisotropy = data;
+    }
+    else if (StringMatch(sk, "MACROPORE_FACTOR")) {
+        m_macroporeFactor = data;
     } else {
         throw ModelException(M_IKW_IF[0], "SetSingleData", "Parameter " + sk
                              + " does not exist.");

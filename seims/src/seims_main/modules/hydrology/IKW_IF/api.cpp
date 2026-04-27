@@ -44,6 +44,7 @@ extern "C" SEIMS_MODULE_API const char *MetadataInformation() {
     mdi.AddParameter(VAR_KI[0], UNIT_NON_DIM, VAR_KI[1], Source_ParameterDB, DT_Single);
     mdi.AddParameter(VAR_FAST_RATIO[0], UNIT_NON_DIM, VAR_FAST_RATIO[1], Source_ParameterDB, DT_Single);
     mdi.AddParameter(VAR_ANISOTROPY[0], UNIT_NON_DIM, VAR_ANISOTROPY[1], Source_ParameterDB, DT_Single);
+    mdi.AddParameter("MACROPORE_FACTOR", UNIT_NON_DIM, "Macropore flow enhancement factor for saturation > 0.6", Source_ParameterDB, DT_Single);
 
     mdi.AddInput(VAR_SOL_ST[0], UNIT_DEPTH_MM, VAR_SOL_ST[1], Source_Module, DT_Raster2D);
     mdi.AddInput(VAR_SURU[0], UNIT_DEPTH_MM, VAR_SURU[1], Source_Module, DT_Raster1D);
