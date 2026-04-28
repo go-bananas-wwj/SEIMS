@@ -5,7 +5,7 @@
 //using namespace std;  // Avoid this statement! by lj.
 
 ImplicitKinematicWave_CH::ImplicitKinematicWave_CH() :
-    m_nCells(-1), m_chNumber(-1), m_dt(-1.0f), m_substeps(5),
+    m_nCells(-1), m_chNumber(-1), m_dt(-1.0f), m_substeps(2),
     m_CellWidth(-1.0f), //m_layeringMethod(DOWNUP),
     m_sRadian(nullptr), m_direction(nullptr), m_reachDownStream(nullptr),
     m_chWidth(nullptr), m_reachN(nullptr),
