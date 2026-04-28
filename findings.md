@@ -57,3 +57,14 @@ TTP≈68h 的结构性滞后需要根本修改，中等参数调整无效：
 2. **添加融雪模块（SNO_SP）** — AF 2 月洪水多为 rain-on-snow，融雪贡献 30-50% 径流体积
 3. **验证 CFL 条件** — 300s × 30m 的稳定性需要验证
 4. **考虑 macropore 优先流机制** — 当前 IKW_IF 使用达西定律，未考虑火山灰土壤的 macropore 优势流
+
+### 7. -task 参数陷阱（2026-04-28 新发现）
+模型运行时 `-task <name>` 必须与 `PARAMETERS_SPEC` 中的 `TASK` 字段完全匹配，
+否则 `ReadCalibrateParametersInDB()` 查询不到任何记录，所有 VC 参数失效。
+
+**危险操作**：使用 `-task ikw_macropore_0` 等自定义标签时，必须先将参数导入到对应 TASK：
+```bash
+python scripts/import_param_spec.py <model_dir> <cfg_name> <task_name>
+```
+
+**安全做法**：不指定 `-task`（默认 "SingleRun"），确保 PARAMETERS_SPEC 中有 TASK="SingleRun" 的记录。

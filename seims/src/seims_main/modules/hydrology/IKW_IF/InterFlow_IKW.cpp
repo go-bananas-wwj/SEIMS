@@ -227,7 +227,17 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 
 
 		// available water
-		float availableWater = (m_soilWtrSto[id][j] - m_fieldCapacity[id][j]) * soilVolumn;
+		// For macropore-rich soils (e.g., HJ Andrews volcanic ash soils),
+		// macropores allow water to drain below normal field capacity.
+		// Reduce effective FC based on macroporeFactor.
+		float effectiveFC = m_fieldCapacity[id][j];
+		if (m_macroporeFactor > 1.0f) {
+			// Logarithmic scaling: factor=10 -> FC*0.83, factor=100 -> FC*0.67, factor=1000 -> FC*0.5
+			float fc_reduction = 1.0f - 0.5f * log10(m_macroporeFactor) / 3.0f;
+			if (fc_reduction < 0.3f) fc_reduction = 0.3f; // Cap at 30% of FC
+			effectiveFC *= fc_reduction;
+		}
+		float availableWater = (m_soilWtrSto[id][j] - effectiveFC) * soilVolumn;
         if (availableWater < 0.0f) {
             availableWater = 0.0f;
         }
