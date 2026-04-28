@@ -669,7 +669,9 @@ void ImplicitKinematicWave_OL::SetValue(const char *key, FLTPT data) {
     if (StringMatch(sk, Tag_CellWidth[0])) {
         m_CellWidth = data;
     } else if (StringMatch(sk, "OL_SPEED_FACTOR")) {
-        m_speedFactor = data;
+        m_speedFactor = (float)data;
+        printf("[IKW_OL_SETVALUE] OL_SPEED_FACTOR set to %.4f\n", m_speedFactor);
+        fflush(stdout);
     } else {
         throw ModelException(M_IKW_OL[0], "SetSingleData", "Parameter " + sk
                              + " does not exist.");
