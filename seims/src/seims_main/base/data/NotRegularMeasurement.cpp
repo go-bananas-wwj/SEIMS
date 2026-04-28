@@ -75,7 +75,7 @@ NotRegularMeasurement::NotRegularMeasurement(MongoClient* conn, const string& hy
         const bson_t* doc;
         vector<time_t> m_times;
         vector<FLTPT> m_values;
-        while (mongoc_cursor_more(cursor) && mongoc_cursor_next(cursor, &doc)) {
+        while (mongoc_cursor_next(cursor, &doc)) {
             hasData = true;
             bson_iter_t iter;
             if (bson_iter_init(&iter, doc) && bson_iter_find(&iter, MONG_HYDRO_DATA_VALUE)) {

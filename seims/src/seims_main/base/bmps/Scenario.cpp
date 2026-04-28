@@ -84,7 +84,7 @@ void Scenario::loadBMPs() {
                              "There are no record with scenario ID: " + ValueToString(m_sceneID));
     }
     const bson_t* info;
-    while (mongoc_cursor_more(cursor) && mongoc_cursor_next(cursor, &info)) {
+    while (mongoc_cursor_next(cursor, &info)) {
         //cout<<bson_as_json(info,0)<<endl;
         bson_iter_t iter;
         int BMPID = -1;
@@ -135,7 +135,7 @@ void Scenario::loadBMPs() {
                                  "There are no record with BMP ID: " + ValueToString(BMPID));
         }
         const bson_t* info2;
-        while (mongoc_cursor_more(cursor2) && mongoc_cursor_next(cursor2, &info2)) {
+        while (mongoc_cursor_next(cursor2, &info2)) {
             bson_iter_t sub_iter;
             if (bson_iter_init_find(&sub_iter, info2, FLD_BMP_TYPE)) {
                 GetNumericFromBsonIterator(&sub_iter, BMPType);
