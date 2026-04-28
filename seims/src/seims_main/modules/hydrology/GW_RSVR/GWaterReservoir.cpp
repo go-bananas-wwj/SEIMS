@@ -154,9 +154,12 @@ int GWaterReservoir::Execute(void) {
 
         // water balance (mm)
         m_storage[i] += percolation - outFlowDepth;
-        // 原始截断：超出的水直接消失（不强制转为基流）
+        // 修复：超出 GWMAX 的水强制转为基流，保证质量守恒
         if (m_storageMax > 0.f && m_storage[i] > m_storageMax) {
+            float excess = m_storage[i] - m_storageMax;
+            outFlowDepth += excess;
             m_storage[i] = m_storageMax;
+            m_qg[i] = outFlowDepth / 1000.f * m_nCellsSubbasin[i] * m_CellWidth * m_CellWidth / m_dt;
         }
 
         // debug

@@ -5,7 +5,7 @@
 //using namespace std;  // Avoid this statement! by lj.
 
 ImplicitKinematicWave_CH::ImplicitKinematicWave_CH() :
-    m_nCells(-1), m_chNumber(-1), m_dt(-1.0f),
+    m_nCells(-1), m_chNumber(-1), m_dt(-1.0f), m_substeps(5),
     m_CellWidth(-1.0f), //m_layeringMethod(DOWNUP),
     m_sRadian(nullptr), m_direction(nullptr), m_reachDownStream(nullptr),
     m_chWidth(nullptr), m_reachN(nullptr),
@@ -307,13 +307,13 @@ void ImplicitKinematicWave_CH::ChannelFlow(int iReach, int iCell, int id, float 
 
     float dx = m_flowLen[iReach][iCell];
 
-    float qLat = m_prec[id] / 1000.f * m_chWidth[id] * dx / m_dt;
+    float qLat = (m_prec[id] / m_substeps) / 1000.f * m_chWidth[id] * dx / m_dt;
     qLat += qgEachCell;
 
     //if (m_qs != nullptr)
-    qLat += m_qs[id][0];
+    qLat += m_qs[id][0] / m_substeps;
     if (m_qi != nullptr) {
-        qLat += m_qi[id];
+        qLat += m_qi[id] / m_substeps;
     }
 
     if (qLat < MIN_FLUX && qUp < MIN_FLUX) {
@@ -372,46 +372,39 @@ int ImplicitKinematicWave_CH::Execute() {
     //Output1DArray(m_size, m_prec, "f:\\p2.txt");
     //cout << m_reachLayers.size() << "\t" << m_chNumber << endl;
 
-    for (auto it = m_reachLayers.begin(); it != m_reachLayers.end(); it++) {
-        // There are not any flow relationship within each routing layer.
-        // So parallelization can be done here.
-        int nReaches = it->second.size();
-        //cout << "Number of reaches: " << nReaches << endl;
-        // the size of m_reachLayers (map) is equal to the maximum stream order
-#pragma omp parallel for
-        for (int i = 0; i < nReaches; ++i) {
-            int reachIndex = it->second[i]; // index in the array, from 0
-            //m_qsInput[reachIndex+1] = 0.f;
+    float dtOriginal = m_dt;
+    m_dt = dtOriginal / m_substeps;
 
-            vector<int> &vecCells = m_reachs[reachIndex];
-            int n = vecCells.size();
-            //cout << "\tNumber of cells in reach " << reachIndex << ": " << n << endl;
-            float qgEachCell = 0.f;
-            if (m_qg != nullptr) {
-                qgEachCell = m_qg[i + 1] / n;
-            }
-            //cout << "\tGroundwater: " << qgEachCell << endl;
-            for (int iCell = 0; iCell < n; ++iCell) {
-                int idCell = vecCells[iCell];
-                //m_qsInput[reachIndex+1] += m_qs[idCell];
-                ChannelFlow(reachIndex, iCell, idCell, qgEachCell);
-            }
-            m_qSubbasin[reachIndex] = m_qCh[reachIndex][n - 1];
-            if (reachIndex == 1) {
-                static FILE* dbg3 = fopen("/tmp/ikwch_subbasin.log", "w");
-                fprintf(dbg3, "reach=1 n=%d m_qCh[1][n-1]=%e m_qSubbasin[1]=%e\n", n, m_qCh[1][n-1], m_qSubbasin[1]);
-                fflush(dbg3);
+    for (int sub = 0; sub < m_substeps; sub++) {
+        for (auto it = m_reachLayers.begin(); it != m_reachLayers.end(); it++) {
+            // There are not any flow relationship within each routing layer.
+            // So parallelization can be done here.
+            int nReaches = it->second.size();
+            //cout << "Number of reaches: " << nReaches << endl;
+            // the size of m_reachLayers (map) is equal to the maximum stream order
+#pragma omp parallel for
+            for (int i = 0; i < nReaches; ++i) {
+                int reachIndex = it->second[i]; // index in the array, from 0
+                //m_qsInput[reachIndex+1] = 0.f;
+
+                vector<int> &vecCells = m_reachs[reachIndex];
+                int n = vecCells.size();
+                //cout << "\tNumber of cells in reach " << reachIndex << ": " << n << endl;
+                float qgEachCell = 0.f;
+                if (m_qg != nullptr) {
+                    qgEachCell = m_qg[i + 1] / n / m_substeps;
+                }
+                //cout << "\tGroundwater: " << qgEachCell << endl;
+                for (int iCell = 0; iCell < n; ++iCell) {
+                    int idCell = vecCells[iCell];
+                    //m_qsInput[reachIndex+1] += m_qs[idCell];
+                    ChannelFlow(reachIndex, iCell, idCell, qgEachCell);
+                }
+                m_qSubbasin[reachIndex] = m_qCh[reachIndex][n - 1];
             }
         }
     }
-    
-    static FILE* dbg2 = fopen("/tmp/ikwch_execute.log", "w");
-    static int execCount = 0;
-    execCount++;
-    for (int i = 1; i <= m_chNumber; ++i) {
-        fprintf(dbg2, "Exec=%d m_qSubbasin[%d] = %e\n", execCount, i, m_qSubbasin[i]);
-    }
-    fflush(dbg2);
+    m_dt = dtOriginal;
 
     return 0;
 }

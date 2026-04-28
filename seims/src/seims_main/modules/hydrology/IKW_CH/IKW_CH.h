@@ -82,6 +82,8 @@ private:
     //LayeringMethod m_layeringMethod;
     /// time step (second)
     float m_dt;
+    /// number of substeps for numerical stability (default 1)
+    int m_substeps;
 
     /// slope (radian)
     float **m_sRadian;

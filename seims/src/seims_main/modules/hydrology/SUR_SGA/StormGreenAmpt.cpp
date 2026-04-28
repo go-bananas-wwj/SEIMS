@@ -206,8 +206,8 @@ int StormGreenAmpt::Execute(void) {
             hWater = 0.0f;
         }
         else if (m_meanTmp[i] > m_tSnow && m_meanTmp[i] <= m_t0 && snowAcc > hWater) {
-            // rain on snow, no snow melt
-            hWater = 0.0f;
+            // rain on snow, no snow melt, but rainfall is still liquid water
+            hWater = m_netPcp[i] + m_sd[i];
         }
         else {
             //the old depression water has been added.(m_deprSto)
