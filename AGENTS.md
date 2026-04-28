@@ -119,7 +119,8 @@
   - **PBIAS**：目标 |PBIAS| < 15%
   - **PeakError**：目标 < 20%
   - **TimeToPeakError**：目标 < 12h（AF 流域物理响应约 16h）
-- **成功结果必须保存到 `/workspace/SEIMS/challenges/BEST_<参数描述>/`**：包含 `Q.txt`、`evaluation_report.md`、`hydrograph_comparison.png`、`param.cali`。
+- **模型运行时间**：完整模型运行约 5–7 分钟（子时间步=2）或更久，**前台 300 秒限制不适用**。请使用 `run_in_background=true` + `timeout=7200` 后台运行，等待完成后再评估。
+- **每次实验结果必须保存到 `/workspace/SEIMS/challenges/<描述>/`**（无论成败）：包含 `Q.txt`、`evaluation_report.md`、`hydrograph_comparison.png`、`param.cali`。命名示例：`challenges/SUBSTEP2_KG03_GW10/`。
 
 ## Research strategy
 - 以下情况**优先使用网络搜索**：
