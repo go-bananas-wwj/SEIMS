@@ -507,7 +507,7 @@ bool DataCenterMongoDB::ReadParametersInDB() {
         mongoc_cursor_destroy(cursor);
         return false;
     }
-    while (mongoc_cursor_more(cursor) && mongoc_cursor_next(cursor, &info)) {
+    while (mongoc_cursor_next(cursor, &info)) {
         //ParamInfo<FLTPT>* p = new ParamInfo<FLTPT>();
         bson_iter_t iter;
         string name = "";
@@ -621,11 +621,14 @@ bool DataCenterMongoDB::ReadCalibrateParametersInDB() {
     }
     bson_iter_t itertor;
     const bson_t* info;
-    while (mongoc_cursor_more(cursor) && mongoc_cursor_next(cursor, &info)) {
+    int cali_count = 0;
+    while (mongoc_cursor_next(cursor, &info)) {
+        cali_count++;
         string cur_paramname = "";
         if (bson_iter_init_find(&itertor, info, PARAM_FLD_NAME)) {
             cur_paramname = GetUpper(GetStringFromBsonIterator(&itertor));
         }
+        printf("[CALI] param=%s\n", cur_paramname.c_str());
         if (cur_paramname.empty()) {
             continue;
         }
@@ -691,8 +694,11 @@ bool DataCenterMongoDB::ReadCalibrateParametersInDB() {
             if (use_cali_values) {
                 p->Impact = cur_impact;
             }
+            printf("[CALI-DONE] %s: Value=%.4f Impact=%.4f Change=%s\n", 
+                   cur_paramname.c_str(), p->Value, p->Impact, p->Change.c_str());
         }
     }
+    printf("[CALI-SUMMARY] Total calibrated params: %d\n", cali_count);
     return true;
 }
 
