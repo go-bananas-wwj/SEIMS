@@ -214,39 +214,36 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // Anisotropy factor for macropore-rich volcanic ash soils
         base_k *= m_anisotropy;
         
-        // Macropore preferential flow: GLOBAL enhancement for all saturations
-        // HJ Andrews volcanic ash soils have extensive macropore networks
-        // m_macroporeFactor acts as a global multiplier on interflow flux
-        float k = base_k;
-        if (m_macroporeFactor > 0.0f) {
-            k *= m_macroporeFactor;
+        // Split flow into matrix flow and macropore flow
+        // Matrix flow: Darcy flow through soil matrix, limited by normal FC
+        // Macropore flow: rapid drainage through macropore networks, can drain below FC
+        float matrix_k = base_k;
+        float macropore_k = 0.f;
+        if (m_macroporeFactor > 1.0f) {
+            macropore_k = base_k * (m_macroporeFactor - 1.0f);
         }
         
-        // calculate interflow (m3/s)
-		float layer_q = m_landuseFactor * m_rootDepth[id][j] / 1000.f * s0 * k * m_CellWidth;
-
-
-		// available water
-		// For macropore-rich soils (e.g., HJ Andrews volcanic ash soils),
-		// macropores allow water to drain below normal field capacity.
-		// Reduce effective FC based on macroporeFactor.
-		float effectiveFC = m_fieldCapacity[id][j];
-		if (m_macroporeFactor > 1.0f) {
-			// Logarithmic scaling: factor=10 -> FC*0.83, factor=100 -> FC*0.67, factor=1000 -> FC*0.5
-			float fc_reduction = 1.0f - 0.5f * log10(m_macroporeFactor) / 3.0f;
-			if (fc_reduction < 0.3f) fc_reduction = 0.3f; // Cap at 30% of FC
-			effectiveFC *= fc_reduction;
-		}
-		float availableWater = (m_soilWtrSto[id][j] - effectiveFC) * soilVolumn;
-        if (availableWater < 0.0f) {
-            availableWater = 0.0f;
+        // Matrix interflow (m3/s): limited by available water above field capacity
+        float matrix_q = m_landuseFactor * m_rootDepth[id][j] / 1000.f * s0 * matrix_k * m_CellWidth;
+        float matrix_available = (m_soilWtrSto[id][j] - m_fieldCapacity[id][j]) * soilVolumn;
+        if (matrix_available < 0.0f) matrix_available = 0.0f;
+        float matrix_potential = matrix_q * (int)m_dt;
+        if (matrix_potential > matrix_available) {
+            matrix_q = matrix_available / (int)m_dt;
         }
-
-		float potentialFlowVol = layer_q * (int)m_dt; // m3
-		if (potentialFlowVol > availableWater) {
-            layer_q = availableWater / (int)m_dt;
-            potentialFlowVol = availableWater;
-		}
+        
+        // Macropore interflow (m3/s): can drain water down to 20% of FC
+        // This represents rapid preferential flow through macropore networks
+        float macropore_q = m_landuseFactor * m_rootDepth[id][j] / 1000.f * s0 * macropore_k * m_CellWidth;
+        float macropore_drain_limit = (m_soilWtrSto[id][j] - 0.2f * m_fieldCapacity[id][j]) * soilVolumn;
+        if (macropore_drain_limit < 0.0f) macropore_drain_limit = 0.0f;
+        float macropore_potential = macropore_q * (int)m_dt;
+        if (macropore_potential > macropore_drain_limit) {
+            macropore_q = macropore_drain_limit / (int)m_dt;
+        }
+        
+        float layer_q = matrix_q + macropore_q;
+        float potentialFlowVol = layer_q * (int)m_dt;
 
         // Add the fast bypass component of upstream flow directly to outflow
         float fast_flow = qUp[j] * m_fastRatio;
