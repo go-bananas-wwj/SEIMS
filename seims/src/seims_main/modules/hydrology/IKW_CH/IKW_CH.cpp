@@ -14,7 +14,7 @@ ImplicitKinematicWave_CH::ImplicitKinematicWave_CH() :
     m_flowLen(nullptr), m_qi(nullptr), m_streamLink(nullptr),
     m_sourceCellIds(nullptr),
     m_idUpReach(-1), m_qUpReach(0.f),
-    m_qgDeep(100.f),
+    m_qgDeep(0.f),
     m_idOutlet(-1)//, m_qsInput(nullptr)
 {
 }
