@@ -113,7 +113,9 @@ void ImplicitKinematicWave_OL:: InitialOutputs() {
             m_vel[i] = new float[numOutflows + 1];
             m_s0[i] = new float[numOutflows + 1];
 
-            //m_qs[i] = 0.0f;
+            for (int j = 0; j <= numOutflows; ++j) {
+                m_qs[i][j] = 0.f;
+            }
             m_reInfil[i] = 0.f;
 
             // flow width
