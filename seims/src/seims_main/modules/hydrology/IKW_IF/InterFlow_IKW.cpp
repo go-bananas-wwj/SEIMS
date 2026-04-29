@@ -177,11 +177,20 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 		float soilVolumn = m_rootDepth[id][j] / 1000 * m_CellWidth * flowWidth / cos(atan(s0)); //m3
         if (soilVolumn <= 1e-6) soilVolumn = 1e-6; // Avoid division by zero
 
+        // Determine effective bypass ratio based on current moisture state
+        // When soil is dry (< FC), bypass is reduced quadratically to allow more
+        // water to enter soil storage. When soil is at/above FC, bypass = FAST_RATIO.
+        float moistureRatio = m_soilWtrSto[id][j] / m_fieldCapacity[id][j];
+        if (moistureRatio > 1.f) moistureRatio = 1.f;
+        float effectiveBypass = m_fastRatio * moistureRatio; // linear scaling
+        if (effectiveBypass > 1.f) effectiveBypass = 1.f;
+
         // Add upstream inflow to the current layer's soil moisture
+        // (1 - effectiveBypass) enters soil, effectiveBypass bypasses as fast flow
         // Note: qUp_layers is in m3/s, so multiply by dt to get volume
         // For macropore-rich soils (HJ Andrews), a fraction of upstream flow bypasses
         // the soil matrix via preferential pathways and passes through quickly.
-        m_soilWtrSto[id][j] += qUp[j] * (1.f - m_fastRatio) * m_dt / soilVolumn;
+        m_soilWtrSto[id][j] += qUp[j] * (1.f - effectiveBypass) * m_dt / soilVolumn;
 
 
 		// the water exceeds the porosity is added to storage (return flow)
@@ -192,10 +201,8 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 
 		// if soil moisture is below the field capacity, no matrix interflow will be generated
 		// but the fast bypass component from upstream still passes through
-		// Modified: bypass flow scales quadratically with soil moisture ratio
+		// (effectiveBypass already accounts for moisture scaling above)
 		if (m_soilWtrSto[id][j] < m_fieldCapacity[id][j]) {
-            float moistureRatio = m_soilWtrSto[id][j] / m_fieldCapacity[id][j];
-            float effectiveBypass = m_fastRatio * moistureRatio * moistureRatio; // quadratic scaling
             m_subSurfQ[id][j] = qUp[j] * effectiveBypass;
             total_qi += m_subSurfQ[id][j];
             total_h_vol += qUp[j] * effectiveBypass * m_dt;
