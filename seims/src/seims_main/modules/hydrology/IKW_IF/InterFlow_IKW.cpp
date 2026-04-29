@@ -192,10 +192,13 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 
 		// if soil moisture is below the field capacity, no matrix interflow will be generated
 		// but the fast bypass component from upstream still passes through
+		// Modified: bypass flow scales quadratically with soil moisture ratio
 		if (m_soilWtrSto[id][j] < m_fieldCapacity[id][j]) {
-            m_subSurfQ[id][j] = qUp[j] * m_fastRatio; // Only fast bypass flow
+            float moistureRatio = m_soilWtrSto[id][j] / m_fieldCapacity[id][j];
+            float effectiveBypass = m_fastRatio * moistureRatio * moistureRatio; // quadratic scaling
+            m_subSurfQ[id][j] = qUp[j] * effectiveBypass;
             total_qi += m_subSurfQ[id][j];
-            total_h_vol += qUp[j] * m_fastRatio * m_dt;
+            total_h_vol += qUp[j] * effectiveBypass * m_dt;
             continue; //--fanxy
 			//return;
 		}
