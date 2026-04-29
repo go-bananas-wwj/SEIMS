@@ -80,6 +80,7 @@ private:
     float m_tSnow;          ///< snow fall temperature
     float m_t0;             ///< snow melt threshold temperature
     float m_infilFactor;    ///< infiltration reduction factor (0-1, default 1.0)
+    float m_deepPercRate;   ///< deep percolation rate (mm/h), water lost to deep groundwater
     int m_maxSoilLyrs;      ///< maximum soil layers, mlyr in SWAT
     int* m_nSoilLyrs;     ///< soil layers
     float** m_soilDepth;    ///< root depth

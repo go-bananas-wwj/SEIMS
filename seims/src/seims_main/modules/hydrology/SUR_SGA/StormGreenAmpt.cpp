@@ -3,7 +3,7 @@
 #include "text.h"
 
 StormGreenAmpt::StormGreenAmpt() :
-    m_dt(-1), m_nCells(-1), m_tSnow(0.0f), m_t0(1.0f), m_infilFactor(1.0f),
+    m_dt(-1), m_nCells(-1), m_tSnow(0.0f), m_t0(1.0f), m_infilFactor(1.0f), m_deepPercRate(0.0f),
     m_maxSoilLyrs(-1), m_nSoilLyrs(nullptr),
     m_soilDepth(nullptr), m_soilPor(nullptr),
     m_soilClay(nullptr), m_soilSand(nullptr), m_ks(nullptr),
@@ -280,6 +280,26 @@ int StormGreenAmpt::Execute(void) {
                             m_soilWtrSto[i][k] += fill / m_soilDepth[i][k];
                             remainInfil -= fill;
                             if (remainInfil <= 0.f) break;
+                        }
+                    }
+                    // Deep percolation: water lost from bottom soil layer to deep groundwater
+                    // Scaled by saturation ratio to ensure percolation occurs even before FC
+                    {
+                        float deepPercRate = 1.2f; // mm/h
+                        if (m_nSoilLyrs != nullptr && m_nSoilLyrs[i] > 0 && m_nSoilLyrs[i] <= m_maxSoilLyrs) {
+                            int lastLayer = CVT_INT(m_nSoilLyrs[i]) - 1;
+                            if (lastLayer >= 0 && m_soilPor != nullptr && m_soilPor[i] != nullptr &&
+                                m_soilWtrSto != nullptr && m_soilWtrSto[i] != nullptr &&
+                                m_soilDepth != nullptr && m_soilDepth[i] != nullptr &&
+                                m_soilPor[i][lastLayer] > 0.001f && m_soilDepth[i][lastLayer] > 0.001f) {
+                                float satRatio = m_soilWtrSto[i][lastLayer] / m_soilPor[i][lastLayer];
+                                if (satRatio > 0.01f) {
+                                    float deepPerc = deepPercRate * satRatio * m_dt / 3600.f;
+                                    float maxLoss = m_soilWtrSto[i][lastLayer] * m_soilDepth[i][lastLayer];
+                                    deepPerc = Min(deepPerc, maxLoss);
+                                    m_soilWtrSto[i][lastLayer] -= deepPerc / m_soilDepth[i][lastLayer];
+                                }
+                            }
                         }
                     }
                 }
