@@ -135,3 +135,47 @@ python scripts/import_param_spec.py <model_dir> <cfg_name> <task_name>
 ### 解决方向
 1. **参数组合优化**：MOIST_IN≈0.635（临界点）+ 提高GW0 + 降低Kg，补偿基流不足
 2. **产流模块修改**：让Green-Ampt在接近饱和时更敏感，或改用蓄满产流机制
+
+## 2026-04-29 宏孔隙流参数优化实验
+
+### 实验背景
+在深层渗漏（deepPercRate=1.2mm/h, rain-aware）基础上，发现 PeakError≈-36% 是主要瓶颈。
+诊断显示：土壤渗透能力极强（所有降雨入渗），INFIL_FACTOR 无效；地表汇流参数（MANNING, OL_SPEED_FACTOR）无效。
+核心问题：快速径流（QS+QI）总量不足。
+
+### 关键发现：MACROPORE_FACTOR 是唯一有效杠杆
+- MACROPORE_FACTOR=0: NSE=0.302, PeakError=-36.2%, VolumeError=9.8%
+- MACROPORE_FACTOR=2: NSE=0.320, PeakError=-34.4%
+- MACROPORE_FACTOR=4: NSE=0.342, PeakError=-31.2%
+- MACROPORE_FACTOR=6: NSE=0.359, PeakError=-28.2%
+- MACROPORE_FACTOR=8: NSE=0.371, PeakError=-25.1%
+- MACROPORE_FACTOR=10: NSE=0.377, PeakError=-21.9%
+- MACROPORE_FACTOR=12: NSE=0.380, PeakError=-18.8% **(NSE最优)**
+- MACROPORE_FACTOR=15: NSE=0.375, PeakError=-14.0% (NSE下降)
+
+每增加2单位，PeakError改善约3%，但VolumeError增加约0.5%。NSE在12时达到峰值。
+
+### 地下水参数微调
+- GW0=0.5, KG=1.0: 对NSE提升有限（0.380→0.391），主要改善退水段和初始基流匹配
+- ANISOTROPY=15 最优（10时NSE降至0.381，20时降至0.385）
+
+### 最终最优参数
+```
+MOIST_IN=0.597, CONDUCTIVITY=100, KI=0.01, MACROPORE_FACTOR=12
+ANISOTROPY=15, GW0=0.5, KG=1.0, FAST_RATIO=0.9
+DEEP_PERC_RATE=1.2mm/h (硬编码), rainFactor=0.0
+```
+
+### 最终指标
+- NSE = 0.391 (目标>0.5，差距0.11)
+- PeakError = -19.2% (目标<20%，已达标)
+- VolumeError = 11.8% (目标<15%，已达标)
+- TTP = 5.7h (目标<12h，已达标)
+
+### 剩余瓶颈
+1. **初始基流偏高**：2月5-6日模拟~6.3 m³/s，观测仅~2.4 m³/s。与MOIST_IN=0.597 + 预热期降雨有关。
+2. **退水偏慢**：2月11日后模拟持续高于观测。KG调整效果有限。
+3. **NSE提升困难**：上述结构性偏差难以通过现有参数解决，可能需要代码层面修改（如IKW_IF初始条件、增加表层快速径流机制）。
+
+### 物理意义
+HJ Andrews火山灰土壤（Andisols）具有极高的孔隙度和宏孔隙密度。MACROPORE_FACTOR=12表示macropore_k = base_k * 11，即宏孔隙水力传导度是基质流的11倍。这与文献中记录的Andisols macropore-dominated flow行为一致。
