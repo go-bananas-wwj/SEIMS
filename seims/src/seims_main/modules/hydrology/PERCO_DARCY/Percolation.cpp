@@ -125,6 +125,21 @@ int Percolation_DARCY::Execute() {
         }
 	}
 
+    // Debug: print summary for first few steps (disabled)
+    // if (stepCount <= 3) {
+    //     double sumRecharge = 0.0;
+    //     float maxRecharge = 0.f;
+    //     int countRecharge = 0;
+    //     for (int i = 0; i < m_nCells; i++) {
+    //         if (m_recharge[i] > 0.f) {
+    //             sumRecharge += m_recharge[i];
+    //             if (m_recharge[i] > maxRecharge) maxRecharge = m_recharge[i];
+    //             countRecharge++;
+    //         }
+    //     }
+    //     printf("[DEBUG-PERCO] Step=%d, nCells=%d, avgRecharge=%.4f, maxRecharge=%.4f, count>0=%d, timestep=%d\n",
+    //            stepCount, m_nCells, sumRecharge/m_nCells, maxRecharge, countRecharge, m_timestep);
+    // }
     return true;
 }
 

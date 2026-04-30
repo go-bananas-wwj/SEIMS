@@ -173,7 +173,17 @@ int GWaterReservoir::Execute(void) {
                 << std::endl;
         }
     }
-    //m_qg[0] = sum;
+    // Debug print for first few steps (disabled)
+    // if (stepCount <= 3) {
+    //     for (int i = 1; i <= m_nReaches; i++) {
+    //         FLTPT percolation = m_percSubbasin[i] * (1.f - m_deepCoefficient) / m_nCellsSubbasin[i];
+    //         float dt_days = m_dt / 86400.f;
+    //         FLTPT outFlowDepth = m_storage[i] * (1.f - CalExp(-m_recessionCoefficient * dt_days));
+    //         printf("[DEBUG-GW] Step=%d, Subbasin=%d, nCells=%d, CellWidth=%.2f, dt=%d, GW0=%.4f, KG=%.6f, perc=%.4f, outFlow=%.6f, storage=%.4f, qg=%.6f\n",
+    //                stepCount, i, m_nCellsSubbasin[i], m_CellWidth, m_dt, m_initStorage, m_recessionCoefficient,
+    //                percolation, outFlowDepth, m_storage[i], m_qg[i]);
+    //     }
+    // }
 
     return 0;
 }

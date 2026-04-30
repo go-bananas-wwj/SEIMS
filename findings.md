@@ -236,3 +236,26 @@ KG=1.0, GW0=1.0, MANNING=0.08, CH_N=0.055
 2. **修改 moisture-scaling 公式**：尝试 event 依赖的 scaling 或 threshold 机制
 3. **增加 event 间土壤干燥**：修改 PERCO_DARCY 使渗漏在 soilWtrSto < FC 时也发生少量
 4. **调整空间参数**：直接从 SPATIAL/REACHES 修改 MANNING/CH_N/CONDUCTIVITY 栅格数据
+
+## 2026-04-30: KG 参数 VC 模式截断根因
+
+**问题**：PARAMETERS_SPEC 中 TASK='SingleRun' 的 KG IMPACT=0.5，但 GW_RSVR 中 m_recessionCoefficient=0.1。
+
+**根因**：PARAMETERS 表中 `Kg` 记录有 `MAX: 0.1`。SEIMS 的 `GetAdjustedValue()` 在 VC 模式下先取 `Impact`，再受 `Maximum` 截断：
+```cpp
+if (StringMatch(Change, PARAM_CHANGE_VC) && !FloatEqual(Impact, NODATA_VALUE)) {
+    res = Impact;  // res = 0.5
+}
+if (!FloatEqual(Maximum, NODATA_VALUE) && res > Maximum) res = Maximum;  // 0.5 > 0.1 -> res = 0.1
+```
+
+**验证**：
+- 修改前：DataCenter::SetValue debug 打印 `adjustedValue=0.1, init_params Impact=0.5`
+- 修改 PARAMETERS.Kg.MAX 从 0.1 -> 1.0 后：debug 打印 `adjustedValue=0.5`
+
+**教训**：
+1. PARAMETERS 表的 MAX/MIN 对 VC 模式同样生效，不是仅限制 RC/AC 模式。
+2. 设置 PARAMETERS_SPEC.IMPACT 前，必须检查 PARAMETERS 表对应记录的 MAX/MIN 范围。
+3. 当前 PARAMETERS 表中 `Kg` MAX=0.1 偏保守，已更新为 1.0。
+
+**后续**：KG=0.5 运行结果 NSE=-2.98（基流过大），需将 SingleRun KG 调回 0.1 并继续优化其他参数。
