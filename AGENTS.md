@@ -24,6 +24,7 @@
     -cfgname storm -simu_mode 1 -fdir_mtd 0 -lyr_mtd 1 -nthread 4
   ```
 - 输出目录：`storm/OUTPUT_D8_<LYRMTD>--/`（自动命名）。`af_evaluate.py` 自动识别最新输出。
+- **运行时间**：完整模型运行通常需要 **5–10 分钟**（Storm 模式，单线程），后台任务默认 60 秒超时不够。必须使用 `run_in_background=true` 并配合足够长的 `timeout`（如 7200 秒），且必须等待任务完成后再评估，不可中途截断。
 
 ### Python environment
 - 始终使用 `pyseims` conda 环境（已激活于 `/opt/conda/envs/pyseims`）。
@@ -82,9 +83,14 @@
 1. 编辑 `storm/param.cali`。
 2. 导入到 MongoDB（`ImportCalibratedParameters` 或更新 `PARAMETERS_SPEC`）。
 3. **验证** `PARAMETERS_SPEC` 含 `VALUE` 字段（非仅 `IMPACT`）；VC 模式下 C++ `GetAdjustedValue()` 直接读取 `VALUE`。
-4. 运行模型。
-5. 用 `seims/agent/tools/af_evaluate.py` 评估（自动识别最新 OUTPUT）。
-6. 若 benchmark NSE < 0，先检查水文过程线形态与输入数据完整性 — **数据损坏无法通过 NSGA-II 修复**。
+4. **运行模型前必须确认数据正确性**：
+   - `PARAMETERS_SPEC.TASK` 必须与模型运行时的 task name 一致（默认 `SingleRun`）。
+   - 检查 GridFS 关键字段无异常值：`0_POROSITY` 无 0 或负数、`0_FIELDCAP` 无 0、`0_SOILDEPTH` 无 0、`0_CLAY`/`0_SAND` 无 -9999。
+   - 检查 `SOILLOOKUP` 集合是否为当前流域的正确数据（Andrews Forest 应为 SSURGO MUKEYs，而非 youwuzhen 的 231xxxxx 编码）。
+   - 若刚修复过土壤/地形数据，确认已重新编译 C++ 模型（`make seims_omp`）。
+5. 运行模型（见上方【运行时间】警告，务必后台运行并等待完成）。
+6. 用 `seims/agent/tools/af_evaluate.py` 评估（自动识别最新 OUTPUT）。
+7. 若 benchmark NSE < 0，先检查水文过程线形态与输入数据完整性 — **数据损坏无法通过 NSGA-II 修复**。
 
 ### Andrews Forest storm-specific parameters（latest）
 | 参数 | 推荐值 | 说明 |
