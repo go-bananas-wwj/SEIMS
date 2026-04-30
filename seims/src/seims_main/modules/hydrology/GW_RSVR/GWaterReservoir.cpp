@@ -188,6 +188,12 @@ void GWaterReservoir::SetValue(const char *key, FLTPT value) {
         m_recessionExponent = value;
     } else if (StringMatch(sk, VAR_GW0[0])) {
         m_initStorage = value;
+        // Fix: also update already-allocated m_storage so GW0 changes take effect
+        if (m_storage != NULL && m_nReaches >= 0) {
+            for (int i = 0; i <= m_nReaches; i++) {
+                m_storage[i] = value;
+            }
+        }
     } else if (StringMatch(sk, VAR_GWMAX[0])) {
         m_storageMax = value;
     } else {

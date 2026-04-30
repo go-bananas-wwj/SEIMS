@@ -51,7 +51,13 @@ void StormGreenAmpt:: InitialOutputs() {
                     m_soilFC[i][j] < 0.f) {
                     continue;
                 }
-                m_soilWtrSto[i][j] = m_initSoilWtrStoRatio[i] * m_soilPor[i][j];
+                // Depth-decay: deeper layers have lower initial moisture
+                // Layer 0 = 100%, Layer 1 = 85%, Layer 2 = 70%, ... min 30%
+                float depthFactor = 1.0f;
+                if (j > 0) {
+                    depthFactor = max(0.3f, 1.0f - 0.15f * j);
+                }
+                m_soilWtrSto[i][j] = m_initSoilWtrStoRatio[i] * m_soilPor[i][j] * depthFactor;
             }
         }
         // std::cout << "\n[DEBUG] StormGreenAmpt Initialization Check:" << std::endl;
