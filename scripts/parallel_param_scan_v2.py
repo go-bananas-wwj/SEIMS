@@ -23,6 +23,7 @@ import subprocess
 import time
 import multiprocessing
 
+sys.path.insert(0, '/workspace/SEIMS')
 sys.path.insert(0, '/workspace/SEIMS/seims')
 
 # 模型配置
@@ -36,19 +37,19 @@ NTHREAD_PER_MODEL = 1
 # 修改此处以定义扫描空间
 BASE_PARAMS = {
     'ANISOTROPY': 15,
-    'CH_N': 0.12,
-    'CONDUCTIVITY': 100,
-    'FAST_RATIO': 0.8,
+    'CH_N': 0.18,
+    'CONDUCTIVITY': 68,
+    'FAST_RATIO': 0.89,
     'FC_ADJUST': 1,
-    'GW0': 1.0,
+    'GW0': 0.5,
     'KG': 0.1,
-    'KI': 0.01,
+    'KI': 0.007,
     'K_BLOW': 1,
     'LAG_SNOW': 0.3,
-    'MACROPORE_FACTOR': 12,
-    'MANNING': 0.08,
-    'MOIST_IN': 0.75,
-    'OL_SPEED_FACTOR': 1,
+    'MACROPORE_FACTOR': 22,
+    'MANNING': 0.03,
+    'MOIST_IN': 0.61,
+    'OL_SPEED_FACTOR': 0.5,
     'SNO50COV': 0.5,
     'SNOCOVMX': 20,
     'T0': 0.5,
@@ -146,12 +147,14 @@ def evaluate_output(task_name):
 def build_param_grid():
     """定义参数扫描网格。修改此处以自定义扫描空间。"""
     grid = []
-    # 示例：扫描 CH_N × FAST_RATIO
-    for ch_n in [0.12, 0.15, 0.18, 0.20]:
-        for fr in [0.75, 0.80, 0.85, 0.90]:
+    # 第十四轮：CONDUCTIVITY × MACROPORE_FACTOR 超细化（16组）
+    cond_vals = [64, 66, 68, 70]
+    macro_vals = [21, 22, 23, 24]
+    for cond in cond_vals:
+        for macro in macro_vals:
             p = dict(BASE_PARAMS)
-            p['CH_N'] = ch_n
-            p['FAST_RATIO'] = fr
+            p['CONDUCTIVITY'] = cond
+            p['MACROPORE_FACTOR'] = macro
             grid.append(p)
     return grid
 
@@ -190,17 +193,29 @@ def main():
         if metrics:
             all_metrics[task_name] = metrics
 
-    # 步骤4：排序并输出结果
+    # 步骤4：计算综合评分并排序
+    # 综合评分 = NSE - 0.008*|TTP| - 0.002*|PeakError| （TTP>12h 或 PeakError>25% 时额外惩罚）
+    for task_name, metrics in all_metrics.items():
+        nse = metrics['NSE']
+        ttp = abs(metrics['TimeToPeakError'])
+        peak_err = abs(metrics['PeakError'])
+        score = nse - 0.008 * ttp - 0.002 * peak_err
+        if ttp > 12:
+            score -= 0.02 * (ttp - 12)
+        if peak_err > 25:
+            score -= 0.01 * (peak_err - 25)
+        metrics['SCORE'] = score
+
     print("\n========== RESULTS ==========")
-    print(f"{'Task':<10} {'NSE':<8} {'PBIAS':<10} {'PeakErr':<10} {'TTP':<10} {'Params'}")
-    print('-' * 100)
-    sorted_results = sorted(all_metrics.items(), key=lambda x: x[1]['NSE'], reverse=True)
+    print(f"{'Task':<10} {'SCORE':<8} {'NSE':<8} {'PBIAS':<10} {'PeakErr':<10} {'TTP':<10} {'Params'}")
+    print('-' * 110)
+    sorted_results = sorted(all_metrics.items(), key=lambda x: x[1]['SCORE'], reverse=True)
     for task_name, metrics in sorted_results[:10]:
         idx = int(task_name.split('_')[1])
         params = param_grid[idx]
         # 只显示变化的参数
         delta = {k: v for k, v in params.items() if k not in BASE_PARAMS or BASE_PARAMS[k] != v}
-        print(f"{task_name:<10} {metrics['NSE']:<8.4f} {metrics['PBIAS']:<10.2f} "
+        print(f"{task_name:<10} {metrics['SCORE']:<8.4f} {metrics['NSE']:<8.4f} {metrics['PBIAS']:<10.2f} "
               f"{metrics['PeakError']:<10.2f} {metrics['TimeToPeakError']:<10.2f} {delta}")
 
     # 保存最佳参数到 SingleRun
@@ -208,7 +223,7 @@ def main():
         best_task, best_metrics = sorted_results[0]
         best_idx = int(best_task.split('_')[1])
         best_params = param_grid[best_idx]
-        print(f"\n[BEST] {best_task} with NSE={best_metrics['NSE']:.4f}")
+        print(f"\n[BEST] {best_task} with SCORE={best_metrics['SCORE']:.4f}, NSE={best_metrics['NSE']:.4f}")
         print(f"[BEST] Full params: {best_params}")
         insert_param_spec('SingleRun', best_params)
         print("[INFO] Best parameters copied to SingleRun.")
