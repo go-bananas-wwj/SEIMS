@@ -55,7 +55,8 @@ void StormGreenAmpt:: InitialOutputs() {
                 // Layer 0 = 100%, Layer 1 = 85%, Layer 2 = 70%, ... min 30%
                 float depthFactor = 1.0f;
                 if (j > 0) {
-                    depthFactor = max(0.3f, 1.0f - 0.15f * j);
+                    depthFactor = 1.0f - 0.15f * j;
+                    if (depthFactor < 0.3f) depthFactor = 0.3f;
                 }
                 m_soilWtrSto[i][j] = m_initSoilWtrStoRatio[i] * m_soilPor[i][j] * depthFactor;
             }
