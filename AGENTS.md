@@ -136,3 +136,29 @@
   - 流域水文特征需文献支持（如 Andrews Forest rain-on-snow 机制）
   - 代码行为与预期不符，且无法从现有代码推断
 - 搜索后关键结论写入 `findings.md`，引用来源记入 `knowledge/SEIMS_Storm_Model_Adjustments.md`。
+
+## Parallel parameter scanning
+
+本机有 **80 核**，支持大规模并行参数扫描。正确使用可将扫描效率提升 10–50 倍。
+
+### 核心原理
+- 每个模型实例使用 `-thread 1`（避免模块内部 OpenMP 竞争）
+- 每个实例使用独立的 `-task <name>`，输出到独立的 `OUTPUT_D8_DOWNUP-<name>--/` 目录
+- 在 MongoDB `PARAMETERS_SPEC` 中为每个 task 预先插入完整的参数记录
+- 使用 `multiprocessing.Pool` 并行启动
+
+### 关键约束
+1. **必须包含完整参数**：`PARAMETERS_SPEC` 的 task 记录必须包含**所有**被覆盖的参数。缺失的参数将回退到 `PARAMETERS` 表默认值，导致与 `SingleRun` 基准不一致。
+2. **输出目录独立**：`-task` 非 `SingleRun` 时，目录名为 `OUTPUT_D8_DOWNUP-<task>--/`；`SingleRun` 时不含 task 名。同时运行多个 `SingleRun` 会互相覆盖。
+3. **MongoDB 并发安全**：多个进程同时读取 `PARAMETERS_SPEC` 和气象数据是安全的（只读）。写入（插入参数记录）需在启动模型前完成。
+
+### 使用示例
+```bash
+cd /workspace/SEIMS
+PYTHONPATH=seims python3 scripts/parallel_param_scan_v2.py
+```
+
+脚本默认扫描 `CH_N × FAST_RATIO` 的 16 组组合，使用 16 个工作进程，约 **6 分钟**完成。修改 `build_param_grid()` 可自定义扫描空间。
+
+### 历史教训
+- **2026-04-30**：首次验证并行扫描可行，但 `base_params` 遗漏 `ANISOTROPY` 等参数，导致并行结果与串行基准不一致（NSE 差 0.05+）。修复：在脚本中显式包含所有 `SingleRun` 覆盖参数。
