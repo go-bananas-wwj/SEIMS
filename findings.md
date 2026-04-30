@@ -259,3 +259,94 @@ if (!FloatEqual(Maximum, NODATA_VALUE) && res > Maximum) res = Maximum;  // 0.5 
 3. 当前 PARAMETERS 表中 `Kg` MAX=0.1 偏保守，已更新为 1.0。
 
 **后续**：KG=0.5 运行结果 NSE=-2.98（基流过大），需将 SingleRun KG 调回 0.1 并继续优化其他参数。
+
+## 2026-04-30~05-01: 14轮并行参数扫描系统优化
+
+### 扫描基础设施
+创建了 `scripts/parallel_param_scan_v2.py`，利用 16 核并行运行 SEIMS 模型：
+- 每个模型 `-thread 1`（避免内部 OpenMP 竞争）
+- 每个模型独立 `-task <name>`，输出到独立目录
+- MongoDB `PARAMETERS_SPEC` 预先插入完整参数记录
+- 使用 `multiprocessing.Pool` 并行启动，16 组约 5 分钟完成
+
+### 14轮扫描结果汇总
+
+| 轮次 | 扫描参数 | 最佳 NSE | 关键发现 |
+|------|----------|----------|----------|
+| 1 | MANNING × CH_N | 0.4185 | 影响极小，MANNING=0.03 略好 |
+| 2 | FAST_RATIO × KI | 0.4253 | FR=0.9 + KI=0.005 最佳 |
+| 3 | FAST_RATIO × KI 细化 | 0.4256 | FR=0.88, KI=0.007 更优 |
+| 4 | GW0 × KG | 0.4256 | KG=0.1 必须保持，GW0 影响小 |
+| 5 | MOIST_IN × CONDUCTIVITY | 0.4419 | C=30+M=0.6 NSE高但TTP=71h |
+| 6 | C × M 细化 | 0.4312 | C=80+M=0.65 平衡(NSE=0.43,TTP=7h) |
+| 7 | MACROPORE × FC_ADJUST | 0.4463 | MF=18 最佳，FC_ADJUST=1.0 必须 |
+| 8 | ANISOTROPY × OL_SPEED | 0.4474 | OL_SPEED=0.5 略好，ANISOTROPY=15 最佳 |
+| 9 | FAST_RATIO × KI 超细化 | 0.4479 | FR=0.89 略好，提升进入平台期 |
+| 10 | C × M 更低区域 | 0.4521 | C=70+M=0.62 突破 |
+| 11 | C × M 超细化 | 0.4625 | C=72+M=0.61 再次突破 |
+| 12 | MACROPORE × C | 0.4662 | MF=20 NSE最高但TTP=72h |
+| 13 | MF 扩展 × C | 0.4654 | MF=22, C=68, NSE最高且TTP=8.6h |
+| 14 | C × MF 超细化 | 0.4626 | C=66, MF=21, 综合评分最佳 |
+
+**总计：224 组参数组合，NSE 从 ~0.366 提升到 0.4654**
+
+### 关键参数敏感性排序（从高到低）
+
+| 排名 | 参数 | 最优值 | 说明 |
+|------|------|--------|------|
+| 1 | **MOIST_IN** | 0.61 | 临界参数，±0.01 导致 TTP 从 7h 跳到 72h |
+| 2 | **CONDUCTIVITY** | 66~72 | 与 MOIST_IN 强交互 |
+| 3 | **MACROPORE_FACTOR** | 21~22 | NSE 随 MF 增加而提升，但 TTP 也增加 |
+| 4 | **FAST_RATIO** | 0.89 | 0.88~0.90 是 sweet spot |
+| 5 | **KI** | 0.007 | 0.005~0.008 范围 |
+| 6 | **KG** | 0.1 | 必须保持，过小导致严重滞后 |
+| 7 | **MANNING** | 0.03 | 影响很小 |
+| 8 | **CH_N** | 0.18 | 影响很小 |
+| 9 | **OL_SPEED_FACTOR** | 0.5 | 影响很小 |
+| 10 | **ANISOTROPY** | 15 | 影响很小 |
+| - | FC_ADJUST | 1.0 | **绝对不能动** |
+| - | GW0 | 0.5 | 影响很小 |
+
+### 双稳态现象确认
+MOIST_IN 和 CONDUCTIVITY 的组合存在**双稳态**：
+- **低 MOIST_IN（<0.58）+ 低 CONDUCTIVITY**：TTP ≈ 72h，NSE 0.40~0.46
+- **高 MOIST_IN（>0.65）+ 任何 CONDUCTIVITY**：TTP ≈ 7h，NSE 0.33~0.37
+- **中间带（MOIST_IN=0.60~0.63）**：TTP 7~9h，NSE 0.43~0.46（最佳区域）
+
+### 当前最佳参数（2个方案）
+
+**方案 A：综合评分最佳（已保存到 SingleRun）**
+```
+ANISOTROPY=15, CH_N=0.18, CONDUCTIVITY=66, FAST_RATIO=0.89
+FC_ADJUST=1.0, GW0=0.5, KG=0.1, KI=0.007, K_BLOW=1
+LAG_SNOW=0.3, MACROPORE_FACTOR=21, MANNING=0.03
+MOIST_IN=0.61, OL_SPEED_FACTOR=0.5
+```
+- NSE = 0.4626
+- PBIAS = 0.56%
+- PeakError = -14.20%
+- TimeToPeakError = 7.83h
+
+**方案 B：NSE 最高**
+```
+CONDUCTIVITY=68, MACROPORE_FACTOR=22
+```
+- NSE = 0.4654
+- TTP = 8.58h
+- PeakError = -17.15%
+
+### 参数扫描极限
+经过 224 组参数组合的系统性扫描，NSE 停滞在 ~0.465，距离 0.5 还有 0.035 的差距。
+**仅凭参数调整难以突破 0.5**，需要其他手段：
+1. **模块结构调整**（如启用/禁用 SNO_SP 融雪模块）
+2. **数据质量检查**（SOILCODE=0 单元占比 61.7%）
+3. **代码层面修改**（如 IKW_IF 产流机制、PERCO_DARCY 渗漏逻辑）
+
+### 脚本改进
+- `parallel_param_scan_v2.py` 增加了综合评分机制：
+  `SCORE = NSE - 0.008*|TTP| - 0.002*|PeakError| - extra_penalty(TTP>12 or PeakError>25)`
+  避免选择 TTP 极差（72h）的高 NSE 组合。
+
+### 文件保存
+- 最佳结果保存到：`challenges/BEST_FINAL_NSE0463/`
+- 包含：Q.txt, param.cali, evaluation_report.md, hydrograph_comparison.png
