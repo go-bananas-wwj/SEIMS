@@ -24,7 +24,7 @@
     -cfgname storm -simu_mode 1 -fdir_mtd 0 -lyr_mtd 1 -nthread 4
   ```
 - 输出目录：`storm/OUTPUT_D8_<LYRMTD>--/`（自动命名）。`af_evaluate.py` 自动识别最新输出。
-- **运行时间**：完整模型运行通常需要 **5–10 分钟**（Storm 模式，单线程），后台任务默认 60 秒超时不够。必须使用 `run_in_background=true` 并配合足够长的 `timeout`（如 7200 秒），且必须等待任务完成后再评估，不可中途截断。
+- **运行时间**：完整模型运行通常需要 **5–10 分钟**（Storm 模式，单线程），**前台 Shell 命令有 300 秒硬限制，后台任务默认仅 60 秒超时，两者均不够**。正确做法：用 `nohup` 启动模型/扫描脚本（如 `nohup env PYTHONPATH=seims python3 scripts/xxx.py > log.txt 2>&1 &`），然后定期 `ps` 检查进程状态，或读取日志文件确认完成。绝对不要依赖 `run_in_background=true` 的默认超时。
 - **并行调参**：本机有 16 核可用。参数扫描时，每个模型应使用 `-thread 1`（单线程避免内部竞争），同时启 16 个进程各跑一组参数，实现 16 组并行。不要给单个模型分配多线程。
 
 ### Python environment
