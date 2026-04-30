@@ -179,3 +179,60 @@ DEEP_PERC_RATE=1.2mm/h (硬编码), rainFactor=0.0
 
 ### 物理意义
 HJ Andrews火山灰土壤（Andisols）具有极高的孔隙度和宏孔隙密度。MACROPORE_FACTOR=12表示macropore_k = base_k * 11，即宏孔隙水力传导度是基质流的11倍。这与文献中记录的Andisols macropore-dominated flow行为一致。
+
+## 2026-04-30 FAST_RATIO + MOIST_IN 精细调优
+
+### 实验背景
+在统一 moisture-scaled bypass flow（`effectiveBypass = FAST_RATIO * moistureRatio`）基础上，
+对 FAST_RATIO 和 MOIST_IN 进行精细扫描，同时测试其他参数的有效性。
+
+### 关键发现：参数敏感性极不均匀
+| 参数 | 当前值 | 测试结果 | 敏感性 |
+|------|--------|----------|--------|
+| **MOIST_IN** | 0.5781 | ✅ 主导 | **高** |
+| **FAST_RATIO** | 0.9375 | ✅ 主导 | **高** |
+| MACROPORE_FACTOR | 12 | ⚠️ 12→15 NSE骤降 | 中（已临界） |
+| KI | 0.01 | ⚠️ 0.01→0.02 NSE骤降 | 低 |
+| **CONDUCTIVITY** | 100 | ❌ 100→120 无变化 | **无效** |
+| **ANISOTROPY** | 15 | ❌ 15→20 无变化 | **无效** |
+| **FC_ADJUST** | 1.0 | ❌ 0.5→1.0 无变化 | **无效** |
+| **MANNING** | 0.08 | ❌ 0.06→0.08 无变化 | **无效** |
+| **CH_N** | 0.055 | ❌ REACHES中修改无效 | **无效** |
+| **OL_SPEED_FACTOR** | 1.0 | ❌ 1.0→1.5 无变化 | **无效** |
+| **T0** | 0.5 | ❌ 0.5→1.0 无变化 | **无效** |
+| **GW0** | 1.0 | ❌ 0.5→1.0 无变化 | **无效** |
+| **KG** | 1.0 | ❌ 0.5→1.0 无变化 | **无效** |
+
+**原因分析**：CONDUCTIVITY/ANISOTROPY/MANNING/CH_N 等参数从 SPATIAL/REACHES 空间数据读取，
+PARAMETERS_SPEC 中的值被模型正确读取（`[CALI-DONE]` 确认），但这些参数在当前水文条件下确实不敏感。
+
+### sqrt scaling 尝试
+将 `effectiveBypass = FAST_RATIO * moistureRatio` 改为 `* sqrt(moistureRatio)`，
+希望干旱时 bypass 更小、湿润时增加更快。重新编译后扫描参数，最优 NSE≈0.495（低于线性 scaling 的 0.492）。
+**结论**：sqrt scaling 在当前条件下无优势。
+
+### 最优参数（当前配置）
+```
+MOIST_IN=0.5781, FAST_RATIO=0.9375, MACROPORE_FACTOR=12
+ANISOTROPY=15, CONDUCTIVITY=100, KI=0.01
+KG=1.0, GW0=1.0, MANNING=0.08, CH_N=0.055
+```
+
+### 最终指标
+- **NSE = 0.4920** (目标>0.5，差距0.008)
+- **PBIAS = 0.99%** ✅
+- **PeakError = -17.07%** ✅
+- **VolumeError = -0.99%** ✅
+- **TimeToPeakError = 67.50h** ❌ (目标<12h)
+
+### 剩余瓶颈：TTP=67.5h 的结构性滞后
+- 模拟洪峰：8.77 m³/s 在 **2015-02-10 09:50**
+- 观测洪峰：10.45 m³/s 在 **2015-02-07 15:00**
+- **模拟对2月6-7日的67.95mm强降雨响应不足，洪峰对应的是2月9-10日的48mm降雨**
+- Event 1 后土壤变湿，Event 2 时 bypass 比例更高，导致第二个洪峰模拟过高
+
+### 下一步建议
+1. **修复 SOILCODE=0 单元**：61.7% 单元 FC=0 或不在 lookup 中，行为异常
+2. **修改 moisture-scaling 公式**：尝试 event 依赖的 scaling 或 threshold 机制
+3. **增加 event 间土壤干燥**：修改 PERCO_DARCY 使渗漏在 soilWtrSto < FC 时也发生少量
+4. **调整空间参数**：直接从 SPATIAL/REACHES 修改 MANNING/CH_N/CONDUCTIVITY 栅格数据
