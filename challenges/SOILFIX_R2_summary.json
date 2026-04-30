@@ -1,0 +1,226 @@
+[
+  {
+    "moist_in": 0.7,
+    "fast_ratio": 0.8,
+    "metrics": {
+      "NSE": 0.3919,
+      "R\u00b2": 0.4061,
+      "RMSE": 1.6138,
+      "PBIAS": 4.99,
+      "RSR": 0.7798,
+      "PeakError": -6.55,
+      "VolumeError": -4.99,
+      "TimeToPeakError": 6.42
+    }
+  },
+  {
+    "moist_in": 0.75,
+    "fast_ratio": 0.7,
+    "metrics": {
+      "NSE": 0.3905,
+      "R\u00b2": 0.3995,
+      "RMSE": 1.6157,
+      "PBIAS": 3.77,
+      "RSR": 0.7807,
+      "PeakError": 10.47,
+      "VolumeError": -3.77,
+      "TimeToPeakError": 6.08
+    }
+  },
+  {
+    "moist_in": 0.75,
+    "fast_ratio": 0.8,
+    "metrics": {
+      "NSE": 0.39,
+      "R\u00b2": 0.3977,
+      "RMSE": 1.6164,
+      "PBIAS": 2.06,
+      "RSR": 0.7811,
+      "PeakError": 7.04,
+      "VolumeError": -2.06,
+      "TimeToPeakError": 6.17
+    }
+  },
+  {
+    "moist_in": 0.75,
+    "fast_ratio": 0.6,
+    "metrics": {
+      "NSE": 0.3871,
+      "R\u00b2": 0.3996,
+      "RMSE": 1.6202,
+      "PBIAS": 4.67,
+      "RSR": 0.7829,
+      "PeakError": 10.04,
+      "VolumeError": -4.67,
+      "TimeToPeakError": 6.08
+    }
+  },
+  {
+    "moist_in": 0.75,
+    "fast_ratio": 0.5,
+    "metrics": {
+      "NSE": 0.3836,
+      "R\u00b2": 0.399,
+      "RMSE": 1.6248,
+      "PBIAS": 5.22,
+      "RSR": 0.7851,
+      "PeakError": 9.37,
+      "VolumeError": -5.22,
+      "TimeToPeakError": 6.0
+    }
+  },
+  {
+    "moist_in": 0.7,
+    "fast_ratio": 0.7,
+    "metrics": {
+      "NSE": 0.3795,
+      "R\u00b2": 0.4053,
+      "RMSE": 1.6302,
+      "PBIAS": 6.7,
+      "RSR": 0.7877,
+      "PeakError": -3.09,
+      "VolumeError": -6.7,
+      "TimeToPeakError": 6.25
+    }
+  },
+  {
+    "moist_in": 0.7,
+    "fast_ratio": 0.6,
+    "metrics": {
+      "NSE": 0.3706,
+      "R\u00b2": 0.4049,
+      "RMSE": 1.6418,
+      "PBIAS": 7.59,
+      "RSR": 0.7933,
+      "PeakError": -0.85,
+      "VolumeError": -7.59,
+      "TimeToPeakError": 6.25
+    }
+  },
+  {
+    "moist_in": 0.7,
+    "fast_ratio": 0.5,
+    "metrics": {
+      "NSE": 0.364,
+      "R\u00b2": 0.4041,
+      "RMSE": 1.6504,
+      "PBIAS": 8.15,
+      "RSR": 0.7975,
+      "PeakError": 0.7,
+      "VolumeError": -8.15,
+      "TimeToPeakError": 6.25
+    }
+  },
+  {
+    "moist_in": 0.65,
+    "fast_ratio": 0.8,
+    "metrics": {
+      "NSE": 0.3608,
+      "R\u00b2": 0.4041,
+      "RMSE": 1.6545,
+      "PBIAS": 8.59,
+      "RSR": 0.7995,
+      "PeakError": -19.47,
+      "VolumeError": -8.59,
+      "TimeToPeakError": 67.5
+    }
+  },
+  {
+    "moist_in": 0.65,
+    "fast_ratio": 0.7,
+    "metrics": {
+      "NSE": 0.333,
+      "R\u00b2": 0.4048,
+      "RMSE": 1.6902,
+      "PBIAS": 10.4,
+      "RSR": 0.8167,
+      "PeakError": -24.89,
+      "VolumeError": -10.4,
+      "TimeToPeakError": 67.5
+    }
+  },
+  {
+    "moist_in": 0.65,
+    "fast_ratio": 0.6,
+    "metrics": {
+      "NSE": 0.317,
+      "R\u00b2": 0.4061,
+      "RMSE": 1.7103,
+      "PBIAS": 11.31,
+      "RSR": 0.8264,
+      "PeakError": -27.64,
+      "VolumeError": -11.31,
+      "TimeToPeakError": 67.58
+    }
+  },
+  {
+    "moist_in": 0.6,
+    "fast_ratio": 0.8,
+    "metrics": {
+      "NSE": 0.3145,
+      "R\u00b2": 0.4095,
+      "RMSE": 1.7134,
+      "PBIAS": 12.63,
+      "RSR": 0.828,
+      "PeakError": -22.91,
+      "VolumeError": -12.63,
+      "TimeToPeakError": 67.58
+    }
+  },
+  {
+    "moist_in": 0.65,
+    "fast_ratio": 0.5,
+    "metrics": {
+      "NSE": 0.3062,
+      "R\u00b2": 0.4059,
+      "RMSE": 1.7237,
+      "PBIAS": 11.86,
+      "RSR": 0.8329,
+      "PeakError": -28.35,
+      "VolumeError": -11.86,
+      "TimeToPeakError": 7.42
+    }
+  },
+  {
+    "moist_in": 0.6,
+    "fast_ratio": 0.7,
+    "metrics": {
+      "NSE": 0.2739,
+      "R\u00b2": 0.4074,
+      "RMSE": 1.7634,
+      "PBIAS": 14.41,
+      "RSR": 0.8521,
+      "PeakError": -28.11,
+      "VolumeError": -14.41,
+      "TimeToPeakError": 67.67
+    }
+  },
+  {
+    "moist_in": 0.6,
+    "fast_ratio": 0.6,
+    "metrics": {
+      "NSE": 0.247,
+      "R\u00b2": 0.4042,
+      "RMSE": 1.7958,
+      "PBIAS": 15.36,
+      "RSR": 0.8678,
+      "PeakError": -30.76,
+      "VolumeError": -15.36,
+      "TimeToPeakError": 67.67
+    }
+  },
+  {
+    "moist_in": 0.6,
+    "fast_ratio": 0.5,
+    "metrics": {
+      "NSE": 0.2287,
+      "R\u00b2": 0.402,
+      "RMSE": 1.8174,
+      "PBIAS": 15.98,
+      "RSR": 0.8782,
+      "PeakError": -32.38,
+      "VolumeError": -15.98,
+      "TimeToPeakError": 67.67
+    }
+  }
+]

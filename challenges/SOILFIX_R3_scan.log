@@ -1,0 +1,58 @@
+============================================================
+土壤修复后第三轮扫描: GW0 x KG (改善基流和退水)
+总组合数: 16
+并行进程: 16
+单模型超时: 900s
+预计总时间: 8.0 分钟
+============================================================
+
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_05)
+[Run 05] DONE in 320.4s | NSE=-0.4022 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_09)
+[Run 09] DONE in 320.7s | NSE=-0.3637 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_04)
+[Run 04] DONE in 320.8s | NSE=-1.6561 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_12)
+[Run 12] DONE in 320.9s | NSE=-1.5335 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_02)
+[Run 02] DONE in 321.7s | NSE=0.3905 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_11)
+[Run 11] DONE in 322.2s | NSE=0.3869 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_00)
+[Run 00] DONE in 322.3s | NSE=-1.6561 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_10)
+[Run 10] DONE in 323.2s | NSE=0.3869 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_06)
+[Run 06] DONE in 327.7s | NSE=0.3905 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_08)
+[Run 08] DONE in 329.7s | NSE=-1.6333 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_14)
+[Run 14] DONE in 330.3s | NSE=0.3163 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_15)
+[Run 15] DONE in 330.4s | NSE=0.3163 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_13)
+[Run 13] DONE in 330.8s | NSE=-0.2233 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_03)
+[Run 03] DONE in 331.3s | NSE=0.3905 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_07)
+[Run 07] DONE in 330.6s | NSE=0.3905 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R3_01)
+[Run 01] DONE in 331.2s | NSE=-0.4022 | M=0.75, F=0.7
+
+============================================================
+RESULTS SUMMARY
+============================================================
+Rank  MOIST_IN FAST_RATIO NSE      PeakErr  TTPerr   PBIAS   
+------------------------------------------------------------
+1     0.75     0.70       0.3905   10.47    6.08     3.77    
+2     0.75     0.70       0.3905   10.47    6.08     3.77    
+3     0.75     0.70       0.3905   10.47    6.08     3.77    
+4     0.75     0.70       0.3905   10.47    6.08     3.77    
+5     0.75     0.70       0.3869   12.13    6.08     1.86    
+6     0.75     0.70       0.3869   12.13    6.08     1.86    
+7     0.75     0.70       0.3163   18.87    6.00     -6.63   
+8     0.75     0.70       0.3163   18.87    6.00     -6.63   
+9     0.75     0.70       -0.2233  18.78    66.83    18.16   
+10    0.75     0.70       -0.3637  14.90    66.83    24.85   
+
+Summary saved to /workspace/SEIMS/challenges/SOILFIX_R1_summary.json
