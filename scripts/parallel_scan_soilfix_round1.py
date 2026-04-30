@@ -12,6 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, '/workspace/SEIMS/seims')
 from run_seims import MainSEIMS
+sys.path.insert(0, '/workspace/SEIMS/scripts')
+from import_param_spec import import_param_spec
 
 BASE_MODEL_DIR = "/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model"
 SEIMS_BIN = "/workspace/SEIMS/build/seims/bin/seims_project/seims_omp"
@@ -86,16 +88,7 @@ def run_single(params_dict, run_id):
         # 导入参数到MongoDB
         task_name = f"SOILFIX_R1_{run_id:02d}"
         try:
-            model = MainSEIMS(
-                host=MONGO_HOST,
-                port=MONGO_PORT,
-                model_dir=model_dir,
-                cfg_name="storm",
-                db_name=DB_NAME,
-                task_name=task_name,
-                nthread=1,
-            )
-            model.ImportCalibratedParameters()
+            import_param_spec(model_dir, "storm", task_name, MONGO_HOST, MONGO_PORT)
         except Exception as e:
             print(f"[Run {run_id:02d}] Import failed: {e}")
             return {"run_id": run_id, "error": f"import: {e}"}
