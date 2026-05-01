@@ -1,0 +1,407 @@
+[
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_000_M0.60_F0.3_A15--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": 0.1985,
+      "PBIAS": -16.58,
+      "PeakError": -33.03,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4142
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_001_M0.60_F0.3_A25--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": 0.1917,
+      "PBIAS": -16.79,
+      "PeakError": -33.09,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4117
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_002_M0.60_F0.3_A35--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": 0.1846,
+      "PBIAS": -17.02,
+      "PeakError": -33.13,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4094
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_003_M0.60_F0.4_A15--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": 0.1969,
+      "PBIAS": -16.65,
+      "PeakError": -33.01,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4141
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_004_M0.60_F0.4_A25--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": 0.189,
+      "PBIAS": -16.91,
+      "PeakError": -33.06,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4115
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_005_M0.60_F0.4_A35--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": 0.1805,
+      "PBIAS": -17.2,
+      "PeakError": -33.09,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4089
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_006_M0.60_F0.5_A15--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": 0.1948,
+      "PBIAS": -16.75,
+      "PeakError": -32.99,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4139
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_007_M0.60_F0.5_A25--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": 0.1852,
+      "PBIAS": -17.08,
+      "PeakError": -33.01,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4111
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_008_M0.60_F0.5_A35--",
+    "params": {
+      "MOIST_IN": 0.6,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": 0.1746,
+      "PBIAS": -17.45,
+      "PeakError": -33.02,
+      "TimeToPeakError": 68.5,
+      "R2": 0.4083
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_009_M0.65_F0.3_A15--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": -2.0401,
+      "PBIAS": -65.03,
+      "PeakError": -5.16,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3505
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_010_M0.65_F0.3_A25--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": -2.083,
+      "PBIAS": -65.59,
+      "PeakError": -5.16,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3481
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_011_M0.65_F0.3_A35--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": -2.1331,
+      "PBIAS": -66.25,
+      "PeakError": -5.15,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3463
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_012_M0.65_F0.4_A15--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": -2.0492,
+      "PBIAS": -65.15,
+      "PeakError": -5.13,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3504
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_013_M0.65_F0.4_A25--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": -2.0996,
+      "PBIAS": -65.81,
+      "PeakError": -5.11,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3481
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_014_M0.65_F0.4_A35--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": -2.1568,
+      "PBIAS": -66.57,
+      "PeakError": -5.09,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3465
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_015_M0.65_F0.5_A15--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": -2.0615,
+      "PBIAS": -65.32,
+      "PeakError": -5.09,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3503
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_016_M0.65_F0.5_A25--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": -2.1216,
+      "PBIAS": -66.12,
+      "PeakError": -5.05,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3482
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_017_M0.65_F0.5_A35--",
+    "params": {
+      "MOIST_IN": 0.65,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": -2.1884,
+      "PBIAS": -67.0,
+      "PeakError": -4.98,
+      "TimeToPeakError": 6.33,
+      "R2": 0.3469
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_018_M0.70_F0.3_A15--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": -9.3944,
+      "PBIAS": -131.27,
+      "PeakError": 30.43,
+      "TimeToPeakError": 7.25,
+      "R2": 0.3904
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_019_M0.70_F0.3_A25--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": -9.457,
+      "PBIAS": -131.68,
+      "PeakError": 30.34,
+      "TimeToPeakError": 7.25,
+      "R2": 0.3853
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_020_M0.70_F0.3_A35--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": -9.5294,
+      "PBIAS": -132.15,
+      "PeakError": 30.28,
+      "TimeToPeakError": 7.25,
+      "R2": 0.3798
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_021_M0.70_F0.4_A15--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": -9.4078,
+      "PBIAS": -131.36,
+      "PeakError": 30.44,
+      "TimeToPeakError": 7.25,
+      "R2": 0.3898
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_022_M0.70_F0.4_A25--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": -9.4812,
+      "PBIAS": -131.84,
+      "PeakError": 30.36,
+      "TimeToPeakError": 7.25,
+      "R2": 0.3842
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_023_M0.70_F0.4_A35--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.4,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": -9.5656,
+      "PBIAS": -132.38,
+      "PeakError": 30.31,
+      "TimeToPeakError": 7.25,
+      "R2": 0.3781
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_024_M0.70_F0.5_A15--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 15
+    },
+    "metrics": {
+      "NSE": -9.4258,
+      "PBIAS": -131.48,
+      "PeakError": 30.46,
+      "TimeToPeakError": 7.25,
+      "R2": 0.3891
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_025_M0.70_F0.5_A25--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 25
+    },
+    "metrics": {
+      "NSE": -9.5141,
+      "PBIAS": -132.05,
+      "PeakError": 30.4,
+      "TimeToPeakError": 7.25,
+      "R2": 0.3827
+    }
+  },
+  {
+    "dir": "OUTPUT_D8_UPDOWN-scan_026_M0.70_F0.5_A35--",
+    "params": {
+      "MOIST_IN": 0.7,
+      "FAST_RATIO": 0.5,
+      "ANISOTROPY": 35
+    },
+    "metrics": {
+      "NSE": -9.6152,
+      "PBIAS": -132.7,
+      "PeakError": 30.36,
+      "TimeToPeakError": 7.25,
+      "R2": 0.376
+    }
+  }
+]

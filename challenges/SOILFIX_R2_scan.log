@@ -1,0 +1,58 @@
+============================================================
+土壤修复后第二轮扫描: MOIST_IN x FAST_RATIO (精细网格)
+总组合数: 16
+并行进程: 16
+单模型超时: 900s
+预计总时间: 8.0 分钟
+============================================================
+
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_05)
+[Run 05] DONE in 319.3s | NSE=0.317 | M=0.65, F=0.6
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_02)
+[Run 02] DONE in 314.1s | NSE=0.2739 | M=0.6, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_14)
+[Run 14] DONE in 320.7s | NSE=0.3905 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_09)
+[Run 09] DONE in 320.1s | NSE=0.3706 | M=0.7, F=0.6
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_04)
+[Run 04] DONE in 321.6s | NSE=0.3062 | M=0.65, F=0.5
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_13)
+[Run 13] DONE in 322.0s | NSE=0.3871 | M=0.75, F=0.6
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_15)
+[Run 15] DONE in 321.2s | NSE=0.39 | M=0.75, F=0.8
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_03)
+[Run 03] DONE in 322.4s | NSE=0.3145 | M=0.6, F=0.8
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_06)
+[Run 06] DONE in 326.3s | NSE=0.333 | M=0.65, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_08)
+[Run 08] DONE in 325.0s | NSE=0.364 | M=0.7, F=0.5
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_07)
+[Run 07] DONE in 326.6s | NSE=0.3608 | M=0.65, F=0.8
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_11)
+[Run 11] DONE in 327.6s | NSE=0.3919 | M=0.7, F=0.8
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_01)
+[Run 01] DONE in 327.6s | NSE=0.247 | M=0.6, F=0.6
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_00)
+[Run 00] DONE in 327.8s | NSE=0.2287 | M=0.6, F=0.5
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_12)
+[Run 12] DONE in 330.2s | NSE=0.3836 | M=0.75, F=0.5
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R2_10)
+[Run 10] DONE in 328.1s | NSE=0.3795 | M=0.7, F=0.7
+
+============================================================
+RESULTS SUMMARY
+============================================================
+Rank  MOIST_IN FAST_RATIO NSE      PeakErr  TTPerr   PBIAS   
+------------------------------------------------------------
+1     0.70     0.80       0.3919   -6.55    6.42     4.99    
+2     0.75     0.70       0.3905   10.47    6.08     3.77    
+3     0.75     0.80       0.3900   7.04     6.17     2.06    
+4     0.75     0.60       0.3871   10.04    6.08     4.67    
+5     0.75     0.50       0.3836   9.37     6.00     5.22    
+6     0.70     0.70       0.3795   -3.09    6.25     6.70    
+7     0.70     0.60       0.3706   -0.85    6.25     7.59    
+8     0.70     0.50       0.3640   0.70     6.25     8.15    
+9     0.65     0.80       0.3608   -19.47   67.50    8.59    
+10    0.65     0.70       0.3330   -24.89   67.50    10.40   
+
+Summary saved to /workspace/SEIMS/challenges/SOILFIX_R1_summary.json

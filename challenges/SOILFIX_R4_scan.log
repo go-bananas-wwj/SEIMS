@@ -1,0 +1,58 @@
+============================================================
+土壤修复后第四轮扫描: CONDUCTIVITY x MACROPORE_FACTOR
+总组合数: 16
+并行进程: 16
+单模型超时: 900s
+预计总时间: 8.0 分钟
+============================================================
+
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_15)
+[Run 15] DONE in 302.9s | NSE=0.2776 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_11)
+[Run 11] DONE in 321.4s | NSE=0.3888 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_13)
+[Run 13] DONE in 313.5s | NSE=0.1799 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_14)
+[Run 14] DONE in 306.9s | NSE=0.2501 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_05)
+[Run 05] DONE in 359.9s | NSE=-4.6623 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_10)
+[Run 10] DONE in 329.1s | NSE=0.3905 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_06)
+[Run 06] DONE in 360.3s | NSE=-4.6676 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_09)
+[Run 09] DONE in 332.0s | NSE=0.3895 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_07)
+[Run 07] DONE in 360.5s | NSE=-4.641 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_12)
+[Run 12] DONE in 375.3s | NSE=-0.0066 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_08)
+[Run 08] DONE in 378.6s | NSE=0.3608 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_04)
+[Run 04] DONE in 398.1s | NSE=-4.6405 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_03)
+[Run 03] DONE in 404.7s | NSE=-3.6008 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_01)
+[Run 01] DONE in 406.9s | NSE=-3.059 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_02)
+[Run 02] DONE in 408.3s | NSE=-3.2739 | M=0.75, F=0.7
+Imported 17 parameters to PARAMETERS_SPEC (task=SOILFIX_R4_00)
+[Run 00] DONE in 424.8s | NSE=-2.885 | M=0.75, F=0.7
+
+============================================================
+RESULTS SUMMARY
+============================================================
+Rank  MOIST_IN FAST_RATIO NSE      PeakErr  TTPerr   PBIAS   
+------------------------------------------------------------
+1     0.75     0.70       0.3905   10.47    6.08     3.77    
+2     0.75     0.70       0.3895   11.92    6.00     5.15    
+3     0.75     0.70       0.3888   -2.03    6.33     2.41    
+4     0.75     0.70       0.3608   10.90    5.92     6.67    
+5     0.75     0.70       0.2776   -9.33    67.25    12.54   
+6     0.75     0.70       0.2501   -17.91   67.42    14.91   
+7     0.75     0.70       0.1799   -27.17   67.50    17.80   
+8     0.75     0.70       -0.0066  -40.75   67.75    22.65   
+9     0.75     0.70       -2.8850  28.33    66.50    -69.08  
+10    0.75     0.70       -3.0590  29.18    66.50    -70.96  
+
+Summary saved to /workspace/SEIMS/challenges/SOILFIX_R1_summary.json

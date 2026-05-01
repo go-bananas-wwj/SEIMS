@@ -337,7 +337,6 @@ bool DataCenterMongoDB::GetSelectedFileOutVector() {
     const bson_t* peek_bson;
     bool has_results = mongoc_cursor_next(cursor, &peek_bson);
     mongoc_cursor_destroy(cursor);
-    // Do NOT destroy b here; it may be reused in the else branch below.
     // Fallback to "SingleRun" if no results for current task and task is not "SingleRun"
     if (!has_results && !StringMatch(task_name_, "SingleRun")) {
         LOG(WARNING) << "FILE_OUT_SPEC not found for TASK=" << task_name_ 
@@ -355,8 +354,8 @@ bool DataCenterMongoDB::GetSelectedFileOutVector() {
     } else {
         // Re-create cursor for the original task since we consumed the first doc for peeking
         cursor = collection->ExecuteQuery(b);
+        bson_destroy(b);
         if (mongoc_cursor_error(cursor, &err)) {
-            bson_destroy(b);
             mongoc_cursor_destroy(cursor);
             return false;
         }
@@ -409,8 +408,6 @@ bool DataCenterMongoDB::GetSelectedFileOutVector() {
     }
     vector<OrgOutItem>(selected_out_items_).swap(selected_out_items_);
     // selected_out_items_.shrink_to_fit();
-    bson_destroy(b);
-    mongoc_cursor_destroy(cursor);
     return !selected_out_items_.empty();
 }
 

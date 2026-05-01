@@ -1,0 +1,278 @@
+[
+  {
+    "task": "KI_00_0.0010",
+    "status": "success",
+    "params": {
+      "KI": 0.001,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": 0.36,
+      "PBIAS": -3.85,
+      "PeakError": -39.43,
+      "VolumeError": 3.85,
+      "TimeToPeakError": 68.33
+    }
+  },
+  {
+    "task": "KI_01_0.0020",
+    "status": "success",
+    "params": {
+      "KI": 0.002,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": 0.3586,
+      "PBIAS": -3.91,
+      "PeakError": -39.44,
+      "VolumeError": 3.91,
+      "TimeToPeakError": 68.33
+    }
+  },
+  {
+    "task": "KI_02_0.0050",
+    "status": "success",
+    "params": {
+      "KI": 0.005,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": 0.3543,
+      "PBIAS": -4.08,
+      "PeakError": -39.47,
+      "VolumeError": 4.08,
+      "TimeToPeakError": 68.33
+    }
+  },
+  {
+    "task": "KI_03_0.0100",
+    "status": "success",
+    "params": {
+      "KI": 0.01,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": 0.3457,
+      "PBIAS": -4.4,
+      "PeakError": -39.56,
+      "VolumeError": 4.4,
+      "TimeToPeakError": 68.33
+    }
+  },
+  {
+    "task": "KI_04_0.0200",
+    "status": "success",
+    "params": {
+      "KI": 0.02,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": 0.3245,
+      "PBIAS": -5.36,
+      "PeakError": -39.72,
+      "VolumeError": 5.36,
+      "TimeToPeakError": 68.33
+    }
+  },
+  {
+    "task": "KI_05_0.0500",
+    "status": "success",
+    "params": {
+      "KI": 0.05,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": 0.2314,
+      "PBIAS": -11.17,
+      "PeakError": -38.22,
+      "VolumeError": 11.17,
+      "TimeToPeakError": 68.25
+    }
+  },
+  {
+    "task": "KI_06_0.1000",
+    "status": "success",
+    "params": {
+      "KI": 0.1,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": -0.0515,
+      "PBIAS": -23.95,
+      "PeakError": -32.84,
+      "VolumeError": 23.95,
+      "TimeToPeakError": 68.25
+    }
+  },
+  {
+    "task": "KI_07_0.2000",
+    "status": "success",
+    "params": {
+      "KI": 0.2,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": -0.9978,
+      "PBIAS": -47.32,
+      "PeakError": -21.96,
+      "VolumeError": 47.32,
+      "TimeToPeakError": 67.42
+    }
+  },
+  {
+    "task": "KI_08_0.5000",
+    "status": "success",
+    "params": {
+      "KI": 0.5,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": -4.0186,
+      "PBIAS": -88.17,
+      "PeakError": -0.99,
+      "VolumeError": 88.17,
+      "TimeToPeakError": 66.75
+    }
+  },
+  {
+    "task": "KI_09_1.0000",
+    "status": "success",
+    "params": {
+      "KI": 1.0,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": -6.7897,
+      "PBIAS": -112.68,
+      "PeakError": 15.13,
+      "VolumeError": 112.68,
+      "TimeToPeakError": 5.58
+    }
+  },
+  {
+    "task": "KI_10_2.0000",
+    "status": "success",
+    "params": {
+      "KI": 2.0,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": -8.3535,
+      "PBIAS": -122.68,
+      "PeakError": 29.0,
+      "VolumeError": 122.68,
+      "TimeToPeakError": 5.58
+    }
+  },
+  {
+    "task": "KI_11_5.0000",
+    "status": "success",
+    "params": {
+      "KI": 5.0,
+      "MOIST_IN": 0.61,
+      "FAST_RATIO": 0.3,
+      "ANISOTROPY": 15,
+      "MANNING": 0.08,
+      "CH_N": 0.05,
+      "GW0": 30,
+      "Kg": 0.1,
+      "Conductivity": 50,
+      "FC_ADJUST": 1.3
+    },
+    "metrics": {
+      "NSE": -7.5557,
+      "PBIAS": -112.96,
+      "PeakError": 42.06,
+      "VolumeError": 112.96,
+      "TimeToPeakError": 5.83
+    }
+  }
+]

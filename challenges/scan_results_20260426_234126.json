@@ -1,0 +1,597 @@
+[
+  {
+    "name": "R2_KIxMANNING_run001",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2915,
+    "PBIAS": -8.69,
+    "PeakError": -38.77,
+    "VolumeError": 8.69,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run002",
+    "params": {
+      "MANNING": 0.1,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2915,
+    "PBIAS": -8.69,
+    "PeakError": -38.77,
+    "VolumeError": 8.69,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run003",
+    "params": {
+      "MANNING": 0.12,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2915,
+    "PBIAS": -8.69,
+    "PeakError": -38.77,
+    "VolumeError": 8.69,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run004",
+    "params": {
+      "MANNING": 0.15,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2915,
+    "PBIAS": -8.69,
+    "PeakError": -38.77,
+    "VolumeError": 8.69,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run005",
+    "params": {
+      "MANNING": 0.2,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.005,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2915,
+    "PBIAS": -8.69,
+    "PeakError": -38.77,
+    "VolumeError": 8.69,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run006",
+    "params": {
+      "MANNING": 0.06,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.01,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2898,
+    "PBIAS": -8.77,
+    "PeakError": -38.79,
+    "VolumeError": 8.77,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run007",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.01,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2898,
+    "PBIAS": -8.77,
+    "PeakError": -38.79,
+    "VolumeError": 8.77,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run008",
+    "params": {
+      "MANNING": 0.1,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.01,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2898,
+    "PBIAS": -8.77,
+    "PeakError": -38.79,
+    "VolumeError": 8.77,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run009",
+    "params": {
+      "MANNING": 0.12,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.01,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2898,
+    "PBIAS": -8.77,
+    "PeakError": -38.79,
+    "VolumeError": 8.77,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run010",
+    "params": {
+      "MANNING": 0.15,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.01,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2898,
+    "PBIAS": -8.77,
+    "PeakError": -38.79,
+    "VolumeError": 8.77,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run011",
+    "params": {
+      "MANNING": 0.2,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.01,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2898,
+    "PBIAS": -8.77,
+    "PeakError": -38.79,
+    "VolumeError": 8.77,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run012",
+    "params": {
+      "MANNING": 0.06,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.02,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2866,
+    "PBIAS": -8.95,
+    "PeakError": -38.84,
+    "VolumeError": 8.95,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run013",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.02,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2866,
+    "PBIAS": -8.95,
+    "PeakError": -38.84,
+    "VolumeError": 8.95,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run014",
+    "params": {
+      "MANNING": 0.1,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.02,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2866,
+    "PBIAS": -8.95,
+    "PeakError": -38.84,
+    "VolumeError": 8.95,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run015",
+    "params": {
+      "MANNING": 0.12,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.02,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2866,
+    "PBIAS": -8.95,
+    "PeakError": -38.84,
+    "VolumeError": 8.95,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run016",
+    "params": {
+      "MANNING": 0.15,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.02,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2866,
+    "PBIAS": -8.95,
+    "PeakError": -38.84,
+    "VolumeError": 8.95,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run017",
+    "params": {
+      "MANNING": 0.2,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.02,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2866,
+    "PBIAS": -8.95,
+    "PeakError": -38.84,
+    "VolumeError": 8.95,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run018",
+    "params": {
+      "MANNING": 0.06,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.05,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2768,
+    "PBIAS": -9.59,
+    "PeakError": -38.91,
+    "VolumeError": 9.59,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run019",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.05,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2768,
+    "PBIAS": -9.59,
+    "PeakError": -38.91,
+    "VolumeError": 9.59,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run020",
+    "params": {
+      "MANNING": 0.1,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.05,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2768,
+    "PBIAS": -9.59,
+    "PeakError": -38.91,
+    "VolumeError": 9.59,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run021",
+    "params": {
+      "MANNING": 0.12,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.05,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2768,
+    "PBIAS": -9.59,
+    "PeakError": -38.91,
+    "VolumeError": 9.59,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run022",
+    "params": {
+      "MANNING": 0.15,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.05,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2768,
+    "PBIAS": -9.59,
+    "PeakError": -38.91,
+    "VolumeError": 9.59,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run023",
+    "params": {
+      "MANNING": 0.2,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.05,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2768,
+    "PBIAS": -9.59,
+    "PeakError": -38.91,
+    "VolumeError": 9.59,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run024",
+    "params": {
+      "MANNING": 0.06,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.1,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2472,
+    "PBIAS": -11.4,
+    "PeakError": -38.57,
+    "VolumeError": 11.4,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run025",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.1,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2472,
+    "PBIAS": -11.4,
+    "PeakError": -38.57,
+    "VolumeError": 11.4,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run026",
+    "params": {
+      "MANNING": 0.1,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.1,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2472,
+    "PBIAS": -11.4,
+    "PeakError": -38.57,
+    "VolumeError": 11.4,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run027",
+    "params": {
+      "MANNING": 0.12,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.1,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2472,
+    "PBIAS": -11.4,
+    "PeakError": -38.57,
+    "VolumeError": 11.4,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run028",
+    "params": {
+      "MANNING": 0.15,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.1,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2472,
+    "PBIAS": -11.4,
+    "PeakError": -38.57,
+    "VolumeError": 11.4,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run029",
+    "params": {
+      "MANNING": 0.2,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.1,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.2472,
+    "PBIAS": -11.4,
+    "PeakError": -38.57,
+    "VolumeError": 11.4,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run030",
+    "params": {
+      "MANNING": 0.06,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.2,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.1367,
+    "PBIAS": -17.09,
+    "PeakError": -36.57,
+    "VolumeError": 17.09,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run031",
+    "params": {
+      "MANNING": 0.08,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.2,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.1367,
+    "PBIAS": -17.09,
+    "PeakError": -36.57,
+    "VolumeError": 17.09,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run032",
+    "params": {
+      "MANNING": 0.1,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.2,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.1367,
+    "PBIAS": -17.09,
+    "PeakError": -36.57,
+    "VolumeError": 17.09,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run033",
+    "params": {
+      "MANNING": 0.12,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.2,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.1367,
+    "PBIAS": -17.09,
+    "PeakError": -36.57,
+    "VolumeError": 17.09,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run034",
+    "params": {
+      "MANNING": 0.15,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.2,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.1367,
+    "PBIAS": -17.09,
+    "PeakError": -36.57,
+    "VolumeError": 17.09,
+    "TimeToPeakError": 68.25
+  },
+  {
+    "name": "R2_KIxMANNING_run035",
+    "params": {
+      "MANNING": 0.2,
+      "GW0": 50,
+      "KG": 0.1,
+      "MOIST_IN": 0.6,
+      "CONDUCTIVITY": 20,
+      "KI": 0.2,
+      "FC_ADJUST": 1.3
+    },
+    "NSE": 0.1367,
+    "PBIAS": -17.09,
+    "PeakError": -36.57,
+    "VolumeError": 17.09,
+    "TimeToPeakError": 68.25
+  }
+]
