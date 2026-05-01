@@ -337,11 +337,12 @@ bool DataCenterMongoDB::GetSelectedFileOutVector() {
     const bson_t* peek_bson;
     bool has_results = mongoc_cursor_next(cursor, &peek_bson);
     mongoc_cursor_destroy(cursor);
-    bson_destroy(b);
+    // Do NOT destroy b here; it may be reused in the else branch below.
     // Fallback to "SingleRun" if no results for current task and task is not "SingleRun"
     if (!has_results && !StringMatch(task_name_, "SingleRun")) {
         LOG(WARNING) << "FILE_OUT_SPEC not found for TASK=" << task_name_ 
                      << ", falling back to TASK=SingleRun";
+        bson_destroy(b);
         b = BCON_NEW("SUB_MODEL", BCON_UTF8(model_cfgname_.c_str()),
                      "TASK", BCON_UTF8("SingleRun"));
         cursor = collection->ExecuteQuery(b);
@@ -408,6 +409,8 @@ bool DataCenterMongoDB::GetSelectedFileOutVector() {
     }
     vector<OrgOutItem>(selected_out_items_).swap(selected_out_items_);
     // selected_out_items_.shrink_to_fit();
+    bson_destroy(b);
+    mongoc_cursor_destroy(cursor);
     return !selected_out_items_.empty();
 }
 
