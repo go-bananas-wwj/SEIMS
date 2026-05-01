@@ -1,0 +1,47 @@
+Total tasks: 16
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+Inserted 21 calibration parameters for the model storm!
+[SWEET_M0.594_K0.5_G2] {'task': 'SWEET_M0.594_K0.5_G2', 'NSE': 0.241, 'PBIAS': -14.34, 'PeakError': -18.58, 'TTP': 60.25}
+[SWEET_M0.592_K0.6_G2] {'task': 'SWEET_M0.592_K0.6_G2', 'NSE': 0.2683, 'PBIAS': -12.79, 'PeakError': -19.43, 'TTP': 60.25}
+[SWEET_M0.595_K0.5_G3] {'task': 'SWEET_M0.595_K0.5_G3', 'NSE': 0.219, 'PBIAS': -15.44, 'PeakError': -17.97, 'TTP': -1.5}
+[SWEET_M0.593_K0.6_G3] {'task': 'SWEET_M0.593_K0.6_G3', 'NSE': 0.2485, 'PBIAS': -13.89, 'PeakError': -18.85, 'TTP': 60.25}
+[SWEET_M0.593_K0.5_G2] {'task': 'SWEET_M0.593_K0.5_G2', 'NSE': 0.2551, 'PBIAS': -13.56, 'PeakError': -19.0, 'TTP': 60.25}
+[SWEET_M0.592_K0.6_G3] {'task': 'SWEET_M0.592_K0.6_G3', 'NSE': 0.2621, 'PBIAS': -13.11, 'PeakError': -19.27, 'TTP': 60.25}
+[SWEET_M0.593_K0.6_G2] {'task': 'SWEET_M0.593_K0.6_G2', 'NSE': 0.2551, 'PBIAS': -13.56, 'PeakError': -19.0, 'TTP': 60.25}
+[SWEET_M0.592_K0.5_G2] {'task': 'SWEET_M0.592_K0.5_G2', 'NSE': 0.2683, 'PBIAS': -12.79, 'PeakError': -19.43, 'TTP': 60.25}
+[SWEET_M0.595_K0.6_G3] {'task': 'SWEET_M0.595_K0.6_G3', 'NSE': 0.219, 'PBIAS': -15.44, 'PeakError': -17.97, 'TTP': -1.5}
+[SWEET_M0.595_K0.6_G2] {'task': 'SWEET_M0.595_K0.6_G2', 'NSE': 0.2262, 'PBIAS': -15.12, 'PeakError': -18.14, 'TTP': 60.25}
+[SWEET_M0.594_K0.5_G3] {'task': 'SWEET_M0.594_K0.5_G3', 'NSE': 0.2342, 'PBIAS': -14.66, 'PeakError': -18.42, 'TTP': 60.25}
+[SWEET_M0.595_K0.5_G2] {'task': 'SWEET_M0.595_K0.5_G2', 'NSE': 0.2262, 'PBIAS': -15.12, 'PeakError': -18.14, 'TTP': 60.25}
+[SWEET_M0.592_K0.5_G3] {'task': 'SWEET_M0.592_K0.5_G3', 'NSE': 0.2621, 'PBIAS': -13.11, 'PeakError': -19.27, 'TTP': 60.25}
+[SWEET_M0.594_K0.6_G2] {'task': 'SWEET_M0.594_K0.6_G2', 'NSE': 0.241, 'PBIAS': -14.34, 'PeakError': -18.58, 'TTP': 60.25}
+[SWEET_M0.594_K0.6_G3] {'task': 'SWEET_M0.594_K0.6_G3', 'NSE': 0.2342, 'PBIAS': -14.66, 'PeakError': -18.42, 'TTP': 60.25}
+[SWEET_M0.593_K0.5_G3] {'task': 'SWEET_M0.593_K0.5_G3', 'NSE': 0.2485, 'PBIAS': -13.89, 'PeakError': -18.85, 'TTP': 60.25}
+
+Results saved to /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/sweet_spot_scan.json
+
+=== SUMMARY ===
+SWEET_M0.592_K0.6_G2: NSE=0.2683, PBIAS=-12.79%, PeakError=-19.43%, TTP=60.25h
+SWEET_M0.592_K0.5_G2: NSE=0.2683, PBIAS=-12.79%, PeakError=-19.43%, TTP=60.25h
+SWEET_M0.592_K0.6_G3: NSE=0.2621, PBIAS=-13.11%, PeakError=-19.27%, TTP=60.25h
+SWEET_M0.592_K0.5_G3: NSE=0.2621, PBIAS=-13.11%, PeakError=-19.27%, TTP=60.25h
+SWEET_M0.593_K0.5_G2: NSE=0.2551, PBIAS=-13.56%, PeakError=-19.00%, TTP=60.25h
+SWEET_M0.593_K0.6_G2: NSE=0.2551, PBIAS=-13.56%, PeakError=-19.00%, TTP=60.25h
+SWEET_M0.593_K0.6_G3: NSE=0.2485, PBIAS=-13.89%, PeakError=-18.85%, TTP=60.25h
+SWEET_M0.593_K0.5_G3: NSE=0.2485, PBIAS=-13.89%, PeakError=-18.85%, TTP=60.25h
+SWEET_M0.594_K0.5_G2: NSE=0.2410, PBIAS=-14.34%, PeakError=-18.58%, TTP=60.25h
+SWEET_M0.594_K0.6_G2: NSE=0.2410, PBIAS=-14.34%, PeakError=-18.58%, TTP=60.25h
