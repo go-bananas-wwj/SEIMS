@@ -1,6 +1,0 @@
-Testing MOIST=0.58 with fast_ratio=0.4...
-  MOIST=0.58: NSE=0.1215, PBIAS=14.56%, TTP=5.33h, PeakErr=-52.60%
-Testing MOIST=0.6 with fast_ratio=0.4...
-  MOIST=0.60: NSE=0.3279, PBIAS=-2.21%, TTP=68.25h, PeakErr=-41.90%
-
-Done!

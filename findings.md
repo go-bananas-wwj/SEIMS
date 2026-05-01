@@ -350,3 +350,54 @@ CONDUCTIVITY=68, MACROPORE_FACTOR=22
 ### 文件保存
 - 最佳结果保存到：`challenges/BEST_FINAL_NSE0463/`
 - 包含：Q.txt, param.cali, evaluation_report.md, hydrograph_comparison.png
+
+---
+
+## 2026-05-01 MongoDB 重建与 FILE_OUT_SPEC segfault 修复
+
+### 灾难经过
+1. MongoDB WiredTiger 损坏（checksum mismatch, WT_PANIC, salvage failed）
+2. 数据目录备份到 `mongo_data_broken_20260501_081031`
+3. 重新启动 mongod 失败，需删除 `WiredTiger.lock`
+
+### 重建流程
+```bash
+# 1. 启动 MongoDB
+mongod --dbpath /workspace/seims-dev/mongo_data --fork --logpath /var/log/mongod.log --bind_ip 127.0.0.1
+
+# 2. 运行完整预处理（从源数据重建）
+PYTHONPATH=seims python3 -c "from preprocess.main import workflow; workflow()" \
+  -ini /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/preprocess_linux.ini
+
+# 3. 关键：必须同时运行以下三个导入步骤
+python3 seims/preprocess/db_import_model_parameters.py   # PARAMETERS 表（427条）
+python3 seims/preprocess/spatial_raster_to_mongodb.py      # SPATIAL GridFS
+python3 seims/preprocess/model_initial_outputs.py          # FILE_OUT, FILE_IN
+```
+
+### 重建陷阱
+- **陷阱 1**：仅运行 `initial_params_from_txt` 只有 200+ 参数，缺失 terrain/soil 参数
+- **陷阱 2**：GridFS 文件必须含 `metadata.INCLUDE_NODATA: "FALSE"`，否则 `Load XXXXX failed!`
+- **陷阱 3**：`CELLSNUM` 必须等于有效单元数（68406），不能填全图尺寸（122767）
+- **陷阱 4**：SOILLOOKUP 集合必须是 SSURGO MUKEYs，非 youwuzhen 的 231xxxxx
+
+### FILE_OUT_SPEC segfault（C++ bug）
+**根因**：`DataCenterMongoDB::GetSelectedFileOutVector()` 第 340 行在 `else` 分支前调用 `bson_destroy(b)`，导致 else 分支使用已释放 bson → segfault。
+
+**触发条件**：MongoDB 中存在 `FILE_OUT_SPEC` 集合且有匹配当前 task 的文档。
+
+**修复**（`seims/src/seims_main/base/data/DataCenterMongoDB.cpp`）：
+- 将 `bson_destroy(b)` 从 peek 之后移到 if-else 分支内部和函数末尾
+- 在函数返回前统一销毁 `b` 和 `cursor`
+
+**Workaround（紧急恢复）**：
+```python
+# 删除 FILE_OUT_SPEC，回退到 file.out
+db.drop_collection('FILE_OUT_SPEC')
+```
+
+### 验证结果
+- 重建后首次运行：NSE = 0.4631（与损坏前 0.4626 一致）
+- PBIAS = 0.24%
+- TimeToPeakError = 7.92 h
+- 所有 18 个 VC 参数正确加载

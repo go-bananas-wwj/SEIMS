@@ -69,6 +69,32 @@
   - **缺失融雪模块（SNO_SP）** — AF 2 月洪水多为 rain-on-snow，融雪可能贡献 30–50% 径流。
 - **不要期望仅靠参数 sweep 修复峰现时间**，但坡度数据损坏是本次滞后的首要原因。
 
+### 6. mongoc_cursor_more 废弃导致 VC 参数/输出完全不加载
+- `mongoc_cursor_more()` 在 libmongoc 中已废弃，对已 exhausted cursor **恒返回 false**
+- 影响三处代码：
+  - `ReadCalibrateParametersInDB()`：PARAMETERS_SPEC 参数完全不被读取 → VC 参数全部失效
+  - `GetSelectedFileOutVector()`：FILE_OUT_SPEC 输出配置不被读取 → 模型不写输出文件
+  - `GetInitialFileOutMap()`：FILE_OUT 可用输出项不被读取 → origin_out_items_ 为空
+- **修复**：全部改为 `while (mongoc_cursor_next(cursor, &info))`
+- **后果**：此前所有 VC 参数（FAST_RATIO、ANISOTROPY 等）实际运行的是 PARAMETERS 表默认值
+
+### 7. FILE_OUT_SPEC 查询 use-after-free（已修复）
+- `DataCenterMongoDB::GetSelectedFileOutVector()` 第 340 行在 `else` 分支前调用 `bson_destroy(b)`
+- 当 FILE_OUT_SPEC 存在且 task 匹配时，else 分支使用已释放 bson → **segfault (exit 139)**
+- **修复**：延迟 `bson_destroy(b)` 到 if-else 分支内部和函数末尾
+- **Workaround（紧急恢复）**：删除 FILE_OUT_SPEC 集合，回退到 file.out
+  ```python
+  db.drop_collection('FILE_OUT_SPEC')
+  ```
+
+### 8. MongoDB 重建后 PARAMETERS 表不完整
+- 仅运行 `initial_params_from_txt()` 只会导入 200+ 参数，缺失 terrain/soil 等 200+ 参数
+- **必须同时运行**：
+  1. `db_import_model_parameters.py` → PARAMETERS 表
+  2. `spatial_raster_to_mongodb.py` → SPATIAL GridFS
+  3. `model_initial_outputs.py` → FILE_OUT, FILE_IN 等
+- **重建后验证**：PARAMETERS 表应有 **400+** 条记录
+
 ## Task-specific constraints
 
 ### Preprocessing a new basin
@@ -84,14 +110,29 @@
 1. 编辑 `storm/param.cali`。
 2. 导入到 MongoDB（`ImportCalibratedParameters` 或更新 `PARAMETERS_SPEC`）。
 3. **验证** `PARAMETERS_SPEC` 含 `VALUE` 字段（非仅 `IMPACT`）；VC 模式下 C++ `GetAdjustedValue()` 直接读取 `VALUE`。
-4. **运行模型前必须确认数据正确性**：
+4. **运行模型前必须确认输入数据正确性（强制）**：
+   - 原始数据路径：`/workspace/SEIMS/data/Andrews_Forest/data_prepare/`
+   - 备份路径：`/workspace/SEIMS/data_backup/`
+   - 数据来源：https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=MS001
+   - **校验清单**：
+     1. `climate/meteo_daily.csv` 应为 Andrews Forest 数据（1995~），**非 youwuzhen 数据**
+     2. `climate/meteo_storm.csv` 时段应为 2015-02-01 ~ 2015-02-16
+     3. `climate/pcp_Intensity_5min.csv` 值应为 **mm/h（强度）**，非 mm/5min
+     4. `spatial/` 下 DEM、土壤、土地利用栅格文件存在且大小合理
+     5. `lookup/soil_properties_lookup.csv` 应为 **SSURGO MUKEYs**，非 youwuzhen 的 231xxxxx 编码
+   - **若发现异常**：立即停止运行，从 `data_backup/` 恢复，或从上述网站重新下载
    - `PARAMETERS_SPEC.TASK` 必须与模型运行时的 task name 一致（默认 `SingleRun`）。
    - 检查 GridFS 关键字段无异常值：`0_POROSITY` 无 0 或负数、`0_FIELDCAP` 无 0、`0_SOILDEPTH` 无 0、`0_CLAY`/`0_SAND` 无 -9999。
-   - 检查 `SOILLOOKUP` 集合是否为当前流域的正确数据（Andrews Forest 应为 SSURGO MUKEYs，而非 youwuzhen 的 231xxxxx 编码）。
+   - 检查 `SOILLOOKUP` 集合是否为当前流域的正确数据。
    - 若刚修复过土壤/地形数据，确认已重新编译 C++ 模型（`make seims_omp`）。
-5. 运行模型（见上方【运行时间】警告，务必后台运行并等待完成）。
-6. 用 `seims/agent/tools/af_evaluate.py` 评估（自动识别最新 OUTPUT）。
-7. 若 benchmark NSE < 0，先检查水文过程线形态与输入数据完整性 — **数据损坏无法通过 NSGA-II 修复**。
+5. **MongoDB 重建 checklist**（若刚重建数据库）：
+   - PARAMETERS 表 ≥ 400 条记录
+   - SPATIAL.files ≥ 1000 条，SPATIAL.chunks ≥ 2000 条
+   - climate data ≥ 10M 条记录
+   - FILE_OUT、FILE_IN、SITELIST、REACHES 集合存在
+6. 运行模型（见上方【运行时间】警告，务必后台运行并等待完成）。
+7. 用 `seims/agent/tools/af_evaluate.py` 评估（自动识别最新 OUTPUT）。
+8. 若 benchmark NSE < 0，先检查水文过程线形态与输入数据完整性 — **数据损坏无法通过 NSGA-II 修复**。
 
 ### Andrews Forest storm-specific parameters（latest）
 | 参数 | 推荐值 | 说明 |
@@ -126,6 +167,9 @@
   - **PBIAS**：目标 |PBIAS| < 15%
   - **PeakError**：目标 < 20%
   - **TimeToPeakError**：目标 < 12h（AF 流域物理响应约 16h）
+- **数据重建后首次运行必须验证 NSE 与历史基准的一致性**（允许 ±0.01 偏差）
+  - 若 NSE 偏差 > 0.05，**优先检查 PARAMETERS 表完整性**（应有 400+ 条）而非调参
+  - 重建后基准：NSE ≈ 0.463，PBIAS ≈ 0.5%，TTP ≈ 7.9h
 - **模型运行时间**：完整模型运行约 5–7 分钟（子时间步=2）或更久，**前台 300 秒限制不适用**。请使用 `run_in_background=true` + `timeout=7200` 后台运行，等待完成后再评估。
 - **每次实验结果必须保存到 `/workspace/SEIMS/challenges/<描述>/`**（无论成败）：包含 `Q.txt`、`evaluation_report.md`、`hydrograph_comparison.png`、`param.cali`。命名示例：`challenges/SUBSTEP2_KG03_GW10/`。
 
@@ -162,3 +206,4 @@ PYTHONPATH=seims python3 scripts/parallel_param_scan_v2.py
 
 ### 历史教训
 - **2026-04-30**：首次验证并行扫描可行，但 `base_params` 遗漏 `ANISOTROPY` 等参数，导致并行结果与串行基准不一致（NSE 差 0.05+）。修复：在脚本中显式包含所有 `SingleRun` 覆盖参数。
+- **2026-05-01**：MongoDB 重建后 PARAMETERS 仅 200+ 条，缺失 terrain/soil 参数，模型初始化失败。修复：必须同时运行 `spatial_raster_to_mongodb.py` 和 `model_initial_outputs.py`。
