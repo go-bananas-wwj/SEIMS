@@ -178,11 +178,14 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         if (soilVolumn <= 1e-6) soilVolumn = 1e-6; // Avoid division by zero
 
         // Determine effective bypass ratio based on current moisture state
-        // When soil is dry (< FC), bypass is reduced quadratically to allow more
-        // water to enter soil storage. When soil is at/above FC, bypass = FAST_RATIO.
+        // For macropore-rich volcanic ash soils (HJ Andrews), macropore connectivity
+        // is maintained even at relatively low moisture. Use power scaling (exp=0.25)
+        // to reduce sensitivity at low moisture while still allowing some reduction.
         float moistureRatio = m_soilWtrSto[id][j] / m_fieldCapacity[id][j];
         if (moistureRatio > 1.f) moistureRatio = 1.f;
-        float effectiveBypass = m_fastRatio * moistureRatio; // linear scaling
+        // Power scaling: moistureRatio^0.25 gives ~0.84 at 0.5, ~0.56 at 0.1
+        float bypassFactor = CalPow(moistureRatio, 0.25f);
+        float effectiveBypass = m_fastRatio * bypassFactor;
         if (effectiveBypass > 1.f) effectiveBypass = 1.f;
 
         // Add upstream inflow to the current layer's soil moisture
