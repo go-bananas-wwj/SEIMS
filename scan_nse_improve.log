@@ -1,0 +1,39 @@
+Total tasks: 8
+Inserted 19 calibration parameters for the model storm!
+Inserted 19 calibration parameters for the model storm!
+Inserted 19 calibration parameters for the model storm!
+Inserted 19 calibration parameters for the model storm!
+Inserted 19 calibration parameters for the model storm!
+Inserted 19 calibration parameters for the model storm!
+Inserted 19 calibration parameters for the model storm!
+Inserted 19 calibration parameters for the model storm!
+[NSE_M0.07_O1.5_F0.90] {'task': 'NSE_M0.07_O1.5_F0.90', 'NSE': 0.2574, 'PBIAS': -11.52, 'PeakError': -18.38, 'TTP': -2.33}
+[NSE_M0.07_O2.0_F0.90] {'task': 'NSE_M0.07_O2.0_F0.90', 'NSE': 0.2574, 'PBIAS': -11.52, 'PeakError': -18.38, 'TTP': -2.33}
+[NSE_M0.07_O1.5_F0.85] {'task': 'NSE_M0.07_O1.5_F0.85', 'NSE': 0.2984, 'PBIAS': -10.47, 'PeakError': -24.64, 'TTP': -2.33}
+[NSE_M0.05_O2.0_F0.90] {'task': 'NSE_M0.05_O2.0_F0.90', 'NSE': 0.2574, 'PBIAS': -11.52, 'PeakError': -18.38, 'TTP': -2.33}
+[NSE_M0.05_O2.0_F0.85] {'task': 'NSE_M0.05_O2.0_F0.85', 'NSE': 0.2984, 'PBIAS': -10.47, 'PeakError': -24.64, 'TTP': -2.33}
+[NSE_M0.05_O1.5_F0.90] {'task': 'NSE_M0.05_O1.5_F0.90', 'NSE': 0.2574, 'PBIAS': -11.52, 'PeakError': -18.38, 'TTP': -2.33}
+[NSE_M0.05_O1.5_F0.85] {'task': 'NSE_M0.05_O1.5_F0.85', 'NSE': 0.2984, 'PBIAS': -10.47, 'PeakError': -24.64, 'TTP': -2.33}
+[NSE_M0.07_O2.0_F0.85] {'task': 'NSE_M0.07_O2.0_F0.85', 'NSE': 0.2984, 'PBIAS': -10.47, 'PeakError': -24.64, 'TTP': -2.33}
+
+Results saved to /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/nse_improve_scan.json
+
+=== SUMMARY (Good Timing: TTP < 12h) ===
+NSE_M0.07_O1.5_F0.85: NSE=0.2984, PBIAS=-10.47%, PeakError=-24.64%, TTP=-2.33h
+NSE_M0.05_O2.0_F0.85: NSE=0.2984, PBIAS=-10.47%, PeakError=-24.64%, TTP=-2.33h
+NSE_M0.05_O1.5_F0.85: NSE=0.2984, PBIAS=-10.47%, PeakError=-24.64%, TTP=-2.33h
+NSE_M0.07_O2.0_F0.85: NSE=0.2984, PBIAS=-10.47%, PeakError=-24.64%, TTP=-2.33h
+NSE_M0.07_O1.5_F0.90: NSE=0.2574, PBIAS=-11.52%, PeakError=-18.38%, TTP=-2.33h
+NSE_M0.07_O2.0_F0.90: NSE=0.2574, PBIAS=-11.52%, PeakError=-18.38%, TTP=-2.33h
+NSE_M0.05_O2.0_F0.90: NSE=0.2574, PBIAS=-11.52%, PeakError=-18.38%, TTP=-2.33h
+NSE_M0.05_O1.5_F0.90: NSE=0.2574, PBIAS=-11.52%, PeakError=-18.38%, TTP=-2.33h
+
+=== ALL RESULTS ===
+NSE_M0.07_O1.5_F0.85: NSE=0.2984, TTP=-2.33h
+NSE_M0.05_O2.0_F0.85: NSE=0.2984, TTP=-2.33h
+NSE_M0.05_O1.5_F0.85: NSE=0.2984, TTP=-2.33h
+NSE_M0.07_O2.0_F0.85: NSE=0.2984, TTP=-2.33h
+NSE_M0.07_O1.5_F0.90: NSE=0.2574, TTP=-2.33h
+NSE_M0.07_O2.0_F0.90: NSE=0.2574, TTP=-2.33h
+NSE_M0.05_O2.0_F0.90: NSE=0.2574, TTP=-2.33h
+NSE_M0.05_O1.5_F0.90: NSE=0.2574, TTP=-2.33h

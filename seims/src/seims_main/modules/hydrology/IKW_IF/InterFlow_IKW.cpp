@@ -183,8 +183,8 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         // to reduce sensitivity at low moisture while still allowing some reduction.
         float moistureRatio = m_soilWtrSto[id][j] / m_fieldCapacity[id][j];
         if (moistureRatio > 1.f) moistureRatio = 1.f;
-        // Power scaling: moistureRatio^0.25 gives ~0.84 at 0.5, ~0.56 at 0.1
-        float bypassFactor = CalPow(moistureRatio, 0.25f);
+        // Constant bypass for testing: ignore moisture dependence
+        float bypassFactor = 1.0f;
         float effectiveBypass = m_fastRatio * bypassFactor;
         if (effectiveBypass > 1.f) effectiveBypass = 1.f;
 
