@@ -1,5 +1,8 @@
 #include "Percolation.h"
 #include "text.h"
+#include <cmath>
+
+static float g_deepPercCoef = 1.0f;
 
 Percolation_DARCY::Percolation_DARCY(void) {
 
@@ -85,6 +88,7 @@ int Percolation_DARCY::Execute() {
 				if (rechargeCap >= availableWater) {
 					rechargeCap = availableWater;
 				}
+                rechargeCap *= g_deepPercCoef;
                 totalPrec += rechargeCap;
 
                 currentMoisture -= rechargeCap / m_rootDepth[i][j];
@@ -225,6 +229,8 @@ void Percolation_DARCY::SetValue(const char *key, FLTPT data) {
         m_CellWidth = data;
     } else if (StringMatch(s, VAR_FC_ADJUST[0])) {
         m_fcAdjust = (float)data;
+    } else if (StringMatch(s, "DEEP_PERC_COEF")) {
+        g_deepPercCoef = (float)data;
     } else {
         throw ModelException(M_PERCO_DARCY[0], "SetValue", "Parameter " + s +
             " does not exist in current module. Please contact the module developer.");

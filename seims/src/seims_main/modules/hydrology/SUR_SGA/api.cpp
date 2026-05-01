@@ -35,6 +35,7 @@ extern "C" SEIMS_MODULE_API const char *MetadataInformation() {
     mdi.AddParameter(VAR_FIELDCAP[0], UNIT_VOL_FRA_M3M3, VAR_FIELDCAP[1], Source_ParameterDB, DT_Raster2D);
     mdi.AddParameter(VAR_SOILLAYERS[0], UNIT_NON_DIM, VAR_SOILLAYERS[1], Source_ParameterDB, DT_Raster1DInt);
     mdi.AddParameter("INFIL_FACTOR", UNIT_NON_DIM, "Infiltration reduction factor (0-1) to increase surface runoff", Source_ParameterDB, DT_Single);
+    mdi.AddParameter("DEEP_PERC_RATE", UNIT_WTRDLT_MMH, "Deep percolation rate from bottom soil layer (mm/h)", Source_ParameterDB, DT_Single);
 
     mdi.AddInput(VAR_TMEAN[0], UNIT_TEMP_DEG, VAR_TMEAN[1], Source_Module, DT_Raster1D);
     mdi.AddInput(VAR_NEPR[0], UNIT_DEPTH_MM, VAR_NEPR[1], Source_Module, DT_Raster1D);
