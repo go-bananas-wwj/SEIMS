@@ -502,3 +502,37 @@ config.fig 顺序：TSD_RD → ITP → PI_MCS → SNO_SP → SUR_SGA → DEP_FS 
 | c_snow12 | 1.0 | 冬季最小融雪率 |
 | SNOCOVMX | 20.0 | 100% 积雪覆盖所需 SWE |
 | SNO50COV | 0.5 | 50% 覆盖比例 |
+
+## 2026-05-01: 修复 DEEP_PERC_COEF 参数加载导致的 NaN/Inf 崩溃
+
+### 现象
+PERCO_DARCY 模块在 Step 1 产生 `inf` 湿度，级联导致 GW_RSVR 输出全 `-nan`，模型 abort。
+
+### 根因
+MongoDB `PARAMETERS` 表中 `DEEP_PERC_COEF` 文档使用字段名 `MAXIMUM`/`MINIMUM`，
+但 C++ 框架 `DataCenterMongoDB.cpp` 期望 `MAX`/`MIN`（`PARAM_FLD_MAX`/`PARAM_FLD_MIN`）。
+因此 `ParamInfo::Maximum` 和 `ParamInfo::Minimum` 未被正确读取，保持初始化值 `MISSINGFLOAT = -FLT_MAX`。
+
+`GetAdjustedValue()` 中的边界检查逻辑：
+```cpp
+if (!FloatEqual(Maximum, NODATA_VALUE) && res > Maximum) res = Maximum;
+```
+由于 `-FLT_MAX != -9999.0`，条件为真，且 `0.3 > -FLT_MAX` 为真，
+`res` 被错误钳位到 `-FLT_MAX`。
+
+该值通过 `SetValue("DEEP_PERC_COEF", -FLT_MAX)` 传入 PERCO_DARCY，
+导致 `rechargeCap *= -FLT_MAX = -inf`，
+`currentMoisture -= (-inf) / depth = inf`，
+层间 moisture 传递累积为 `inf`，触发输出 NaN/Inf 检查 abort。
+
+### 修复
+将 MongoDB 中 `DEEP_PERC_COEF` 的字段重命名：
+```javascript
+db.PARAMETERS.updateOne(
+  {NAME: "DEEP_PERC_COEF"},
+  {$rename: {"MAXIMUM": "MAX", "MINIMUM": "MIN"}}
+)
+```
+
+### 验证
+模型运行完成，`[SIMU][ALL] 330.909`，输出文件 `Q.txt`/`SBQG.txt` 无 NaN/Inf。

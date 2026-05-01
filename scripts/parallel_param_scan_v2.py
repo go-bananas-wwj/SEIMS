@@ -1,233 +1,171 @@
 #!/usr/bin/env python3
-"""
-并行参数扫描脚本 - 利用多核同时运行多个 SEIMS 模型
-
-用法:
-    cd /workspace/SEIMS && PYTHONPATH=seims python3 scripts/parallel_param_scan_v2.py
-
-原理:
-1. 每个模型使用 -thread 1（避免内部 OpenMP 竞争）
-2. 每个模型使用独立的 -task <name>，输出到独立的 OUTPUT_D8_DOWNUP-<name>--/ 目录
-3. 在 MongoDB PARAMETERS_SPEC 中为每个 task 预先插入完整的参数记录
-4. 使用 multiprocessing.Pool 并行启动模型
-5. 模型完成后自动评估结果，最佳参数自动写回 SingleRun
-
-注意:
-- 当前机器有 80 核，建议 max_workers <= 80
-- 每个模型运行约 5-10 分钟，16 组并行约 6 分钟完成
-- base_params 必须包含所有与 SingleRun 不同的参数；未列出的参数使用 PARAMETERS 表默认值
-"""
+"""Parallel parameter scan for SEIMS - fixed version."""
 import os
 import sys
-import subprocess
+import json
 import time
-import multiprocessing
+import shutil
+import subprocess
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 sys.path.insert(0, '/workspace/SEIMS')
-sys.path.insert(0, '/workspace/SEIMS/seims')
+from seims.run_seims import MainSEIMS
 
-# 模型配置
 MODEL_DIR = '/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model'
-CFG_NAME = 'storm'
-BINARY = '/workspace/SEIMS/build/seims/bin/seims_project/seims_omp'
+BIN_DIR = '/workspace/SEIMS/build/seims/bin/seims_project'
 DB_NAME = 'demo_AndrewsForest30m_model'
-NTHREAD_PER_MODEL = 1
+CFG_NAME = 'storm'
+MAX_WORKERS = 16
+EVAL_SCRIPT = '/workspace/SEIMS/seims/agent/tools/af_evaluate.py'
+OBS_FILE = '/workspace/SEIMS/data/Andrews_Forest/data_prepare/observed/observed_Q_storm.csv'
 
-# 从 PARAMETERS_SPEC SingleRun 复制的完整默认参数
-# 修改此处以定义扫描空间
 BASE_PARAMS = {
-    'ANISOTROPY': 15,
-    'CH_N': 0.18,
-    'CONDUCTIVITY': 68,
-    'FAST_RATIO': 0.89,
-    'FC_ADJUST': 1,
-    'GW0': 0.5,
-    'KG': 0.1,
-    'KI': 0.007,
-    'K_BLOW': 1,
-    'LAG_SNOW': 0.3,
-    'MACROPORE_FACTOR': 22,
-    'MANNING': 0.03,
-    'MOIST_IN': 0.61,
-    'OL_SPEED_FACTOR': 0.5,
-    'SNO50COV': 0.5,
-    'SNOCOVMX': 20,
-    'T0': 0.5,
-    'T_SNOW': 0,
+    'ANISOTROPY': 15, 'CH_N': 0.05, 'CONDUCTIVITY': 100,
+    'DEEP_PERC_COEF': 0.3, 'DEEP_PERC_RATE': 1.2, 'FAST_RATIO': 0.8,
+    'FC_ADJUST': 1, 'GW0': 1, 'KG': 1, 'KI': 0.01,
+    'K_BLOW': 1, 'LAG_SNOW': 0.3, 'MACROPORE_FACTOR': 12,
+    'MANNING': 0.08, 'MOIST_IN': 0.58, 'OL_SPEED_FACTOR': 1,
+    'SNO50COV': 0.5, 'SNOCOVMX': 20, 'T0': 0.5, 'T_SNOW': 0,
 }
 
-
-def run_model(task_name):
-    """运行单个模型实例"""
-    cmd = [
-        BINARY,
-        '-wp', MODEL_DIR,
-        '-cfg', CFG_NAME,
-        '-mode', '1',
-        '-fdir', '0',
-        '-lyr', '1',
-        '-thread', str(NTHREAD_PER_MODEL),
-        '-task', task_name
-    ]
-    log_file = os.path.join(MODEL_DIR, CFG_NAME, f'model_{task_name}.log')
-    with open(log_file, 'w') as f:
-        proc = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT)
-        proc.wait()
-    return task_name, proc.returncode
+# Grid to scan: ANISOTROPY × MACROPORE_FACTOR
+ANISO_VALUES = [10, 20, 30, 50]
+MACRO_VALUES = [6, 12, 20, 30]
 
 
-def insert_param_spec(task_name, params):
-    """将参数组合插入 MongoDB PARAMETERS_SPEC"""
-    import pymongo
-    client = pymongo.MongoClient('mongodb://127.0.0.1:27017/')
+def generate_param_cali(params):
+    lines = [f"{k}\t{v}\tVC" for k, v in params.items()]
+    return '\n'.join(lines) + '\n'
+
+
+def copy_file_out_spec(task_name):
+    from pymongo import MongoClient
+    client = MongoClient('127.0.0.1', 27017)
     db = client[DB_NAME]
-    collection = db['PARAMETERS_SPEC']
-    # 删除旧记录（如果存在）
-    collection.delete_many({'TASK': task_name, 'SUB_MODEL': CFG_NAME})
-    docs = []
-    for name, impact in params.items():
-        docs.append({
-            'NAME': name,
-            'IMPACT': impact,
-            'CHANGE': 'VC',
-            'SUB_MODEL': CFG_NAME,
-            'TASK': task_name
-        })
-    if docs:
-        collection.insert_many(docs)
+    coll = db['FILE_OUT_SPEC']
+    coll.delete_many({'TASK': task_name})
+    for doc in coll.find({'TASK': 'SingleRun'}):
+        doc.pop('_id', None)
+        doc['TASK'] = task_name
+        coll.insert_one(doc)
     client.close()
 
 
-def evaluate_output(task_name):
-    """评估模型输出"""
-    import pandas as pd
-    import numpy as np
-    from seims.agent.tools.af_evaluate import (
-        read_simulated, read_observed,
-        calc_nse, calc_pbias, calc_peak_error, calc_ttp_error
-    )
-
-    output_dir = os.path.join(MODEL_DIR, CFG_NAME, f'OUTPUT_D8_DOWNUP-{task_name}--')
-    sim_file = os.path.join(output_dir, 'Q.txt')
-    obs_path = '/workspace/SEIMS/data/Andrews_Forest/data_prepare/observed/observed_Q_storm.csv'
-
-    if not os.path.exists(sim_file):
-        return task_name, None
-
-    sim = read_simulated(sim_file)
-    obs = read_observed(obs_path, station_id=1)
-    start_dt = sim['datetime'].min()
-    end_dt = sim['datetime'].max()
-    obs_storm = obs[(obs['datetime'] >= start_dt) & (obs['datetime'] <= end_dt)].copy()
-    merged = pd.merge_asof(
-        sim.sort_values('datetime'),
-        obs_storm.sort_values('datetime'),
-        on='datetime',
-        direction='nearest',
-        tolerance=pd.Timedelta('30min')
-    )
-    merged = merged.dropna(subset=['Q_sim', 'Q_obs'])
-    if len(merged) == 0:
-        return task_name, None
-
-    q_sim = merged['Q_sim'].values
-    q_obs = merged['Q_obs'].values
-    dt_sim = merged['datetime'].values
-    dt_obs = merged['datetime'].values
-
-    metrics = {
-        'NSE': calc_nse(q_sim, q_obs),
-        'PBIAS': calc_pbias(q_sim, q_obs),
-        'PeakError': calc_peak_error(q_sim, q_obs),
-        'TimeToPeakError': calc_ttp_error(dt_sim, q_sim, dt_obs, q_obs),
-    }
-    return task_name, metrics
+def import_parameters(task_name, params):
+    model = MainSEIMS(model_dir=MODEL_DIR, cfg_name=CFG_NAME, bin_dir=BIN_DIR,
+                      db_name=DB_NAME, task_name=task_name)
+    cali_path = os.path.join(MODEL_DIR, f'param_cali_{task_name}.txt')
+    with open(cali_path, 'w') as f:
+        f.write(generate_param_cali(params))
+    orig = model.modelcfgs.filecali
+    model.modelcfgs.filecali = cali_path
+    try:
+        model.ImportCalibratedParameters()
+    finally:
+        model.modelcfgs.filecali = orig
 
 
-def build_param_grid():
-    """定义参数扫描网格。修改此处以自定义扫描空间。"""
-    grid = []
-    # 第十四轮：CONDUCTIVITY × MACROPORE_FACTOR 超细化（16组）
-    cond_vals = [64, 66, 68, 70]
-    macro_vals = [21, 22, 23, 24]
-    for cond in cond_vals:
-        for macro in macro_vals:
-            p = dict(BASE_PARAMS)
-            p['CONDUCTIVITY'] = cond
-            p['MACROPORE_FACTOR'] = macro
-            grid.append(p)
-    return grid
+def run_model(task_name):
+    model = MainSEIMS(model_dir=MODEL_DIR, cfg_name=CFG_NAME, bin_dir=BIN_DIR,
+                      db_name=DB_NAME, task_name=task_name, simu_mode=1,
+                      fdirmtd=0, lyrmtd=1, nthread=1)
+    output_dir = os.path.join(MODEL_DIR, CFG_NAME, model.output_name)
+    if os.path.exists(output_dir):
+        shutil.rmtree(output_dir)
+    proc = subprocess.Popen(model.CommandString, shell=True, cwd=MODEL_DIR,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    stdout, _ = proc.communicate()
+    with open(os.path.join(MODEL_DIR, f'run_{task_name}.log'), 'wb') as f:
+        f.write(stdout)
+    return proc.returncode, output_dir
+
+
+def evaluate_result(output_dir):
+    qfile = os.path.join(output_dir, 'Q.txt')
+    if not os.path.exists(qfile):
+        return None
+    cmd = f"cd /workspace/SEIMS && PYTHONPATH=seims python3 {EVAL_SCRIPT} {qfile} {OBS_FILE} 1 {output_dir}"
+    proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    stdout, _ = proc.communicate()
+    with open(os.path.join(output_dir, 'eval_stdout.txt'), 'wb') as f:
+        f.write(stdout)
+    if proc.returncode != 0:
+        return None
+    report = os.path.join(output_dir, 'evaluation_report.md')
+    if not os.path.exists(report):
+        return None
+    result = {}
+    with open(report, 'r') as f:
+        for line in f:
+            if 'NSE' in line and '=' in line: result['NSE'] = float(line.split('=')[1].strip())
+            elif 'PBIAS' in line and '=' in line: result['PBIAS'] = float(line.split('=')[1].strip())
+            elif 'PeakError' in line and '=' in line: result['PeakError'] = float(line.split('=')[1].strip())
+            elif 'TimeToPeakError' in line and '=' in line: result['TimeToPeakError'] = float(line.split('=')[1].strip())
+            elif 'RMSE' in line and '=' in line: result['RMSE'] = float(line.split('=')[1].strip())
+    return result
+
+
+def run_single_combination(aniso, macro):
+    task_name = f"Scan_A{aniso:02d}_M{macro:02d}"
+    params = BASE_PARAMS.copy()
+    params['ANISOTROPY'] = aniso
+    params['MACROPORE_FACTOR'] = macro
+    print(f"[{task_name}] Starting ANISOTROPY={aniso}, MACROPORE_FACTOR={macro}")
+    try:
+        import_parameters(task_name, params)
+        copy_file_out_spec(task_name)
+        ret, output_dir = run_model(task_name)
+        if ret != 0:
+            return {'task': task_name, 'ANISOTROPY': aniso, 'MACROPORE_FACTOR': macro, 'error': f'model_exit_{ret}'}
+        result = evaluate_result(output_dir)
+        if result is None:
+            return {'task': task_name, 'ANISOTROPY': aniso, 'MACROPORE_FACTOR': macro, 'error': 'eval_failed'}
+        result.update({'task': task_name, 'ANISOTROPY': aniso, 'MACROPORE_FACTOR': macro, 'output_dir': output_dir})
+        print(f"[{task_name}] Done: NSE={result['NSE']:.4f}, PBIAS={result['PBIAS']:.2f}, PeakErr={result['PeakError']:.2f}, TTP={result['TimeToPeakError']:.2f}")
+        return result
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return {'task': task_name, 'ANISOTROPY': aniso, 'MACROPORE_FACTOR': macro, 'error': str(e)}
 
 
 def main():
-    param_grid = build_param_grid()
-    print(f"[INFO] Total parameter combinations: {len(param_grid)}")
-
-    # 步骤1：插入 PARAMETERS_SPEC 记录
-    print("[INFO] Inserting PARAMETERS_SPEC records...")
-    for i, params in enumerate(param_grid):
-        task_name = f'SCAN_{i:03d}'
-        insert_param_spec(task_name, params)
-    print("[INFO] Insertion done.")
-
-    # 步骤2：并行运行模型
-    n_workers = min(multiprocessing.cpu_count(), len(param_grid))
-    print(f"[INFO] Running {len(param_grid)} models with {n_workers} workers...")
-    task_names = [f'SCAN_{i:03d}' for i in range(len(param_grid))]
-
-    start_time = time.time()
-    with multiprocessing.Pool(processes=n_workers) as pool:
-        results = pool.map(run_model, task_names)
-    elapsed = time.time() - start_time
-    print(f"[INFO] All models finished in {elapsed:.1f} seconds.")
-
-    failed = [r[0] for r in results if r[1] != 0]
-    if failed:
-        print(f"[WARN] Failed tasks: {failed}")
-
-    # 步骤3：评估所有输出
-    print("[INFO] Evaluating outputs...")
-    all_metrics = {}
-    for task_name in task_names:
-        task_name, metrics = evaluate_output(task_name)
-        if metrics:
-            all_metrics[task_name] = metrics
-
-    # 步骤4：计算综合评分并排序
-    # 综合评分 = NSE - 0.008*|TTP| - 0.002*|PeakError| （TTP>12h 或 PeakError>25% 时额外惩罚）
-    for task_name, metrics in all_metrics.items():
-        nse = metrics['NSE']
-        ttp = abs(metrics['TimeToPeakError'])
-        peak_err = abs(metrics['PeakError'])
-        score = nse - 0.008 * ttp - 0.002 * peak_err
-        if ttp > 12:
-            score -= 0.02 * (ttp - 12)
-        if peak_err > 25:
-            score -= 0.01 * (peak_err - 25)
-        metrics['SCORE'] = score
-
-    print("\n========== RESULTS ==========")
-    print(f"{'Task':<10} {'SCORE':<8} {'NSE':<8} {'PBIAS':<10} {'PeakErr':<10} {'TTP':<10} {'Params'}")
-    print('-' * 110)
-    sorted_results = sorted(all_metrics.items(), key=lambda x: x[1]['SCORE'], reverse=True)
-    for task_name, metrics in sorted_results[:10]:
-        idx = int(task_name.split('_')[1])
-        params = param_grid[idx]
-        # 只显示变化的参数
-        delta = {k: v for k, v in params.items() if k not in BASE_PARAMS or BASE_PARAMS[k] != v}
-        print(f"{task_name:<10} {metrics['SCORE']:<8.4f} {metrics['NSE']:<8.4f} {metrics['PBIAS']:<10.2f} "
-              f"{metrics['PeakError']:<10.2f} {metrics['TimeToPeakError']:<10.2f} {delta}")
-
-    # 保存最佳参数到 SingleRun
-    if sorted_results:
-        best_task, best_metrics = sorted_results[0]
-        best_idx = int(best_task.split('_')[1])
-        best_params = param_grid[best_idx]
-        print(f"\n[BEST] {best_task} with SCORE={best_metrics['SCORE']:.4f}, NSE={best_metrics['NSE']:.4f}")
-        print(f"[BEST] Full params: {best_params}")
-        insert_param_spec('SingleRun', best_params)
-        print("[INFO] Best parameters copied to SingleRun.")
-
+    combos = [(a, m) for a in ANISO_VALUES for m in MACRO_VALUES]
+    print(f"Scanning {len(combos)} combinations with {MAX_WORKERS} workers...")
+    results = []
+    start = time.time()
+    with ProcessPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {executor.submit(run_single_combination, a, m): (a, m) for a, m in combos}
+        for future in as_completed(futures):
+            try:
+                results.append(future.result())
+            except Exception as e:
+                a, m = futures[future]
+                results.append({'task': f'Scan_A{a:02d}_M{m:02d}', 'ANISOTROPY': a, 'MACROPORE_FACTOR': m, 'error': str(e)})
+    elapsed = time.time() - start
+    
+    results_path = os.path.join(MODEL_DIR, 'parallel_scan_aniso_macro.json')
+    with open(results_path, 'w') as f:
+        json.dump(results, f, indent=2)
+    
+    valid = [r for r in results if 'NSE' in r and 'error' not in r]
+    valid.sort(key=lambda x: x['NSE'], reverse=True)
+    
+    print("\n" + "=" * 70)
+    print("SCAN SUMMARY")
+    print("=" * 70)
+    print(f"Elapsed time: {elapsed:.1f}s")
+    print(f"{'Rank':<6} {'Task':<20} {'ANISO':<6} {'MACRO':<6} {'NSE':<8} {'PBIAS':<8} {'PeakErr':<8} {'TTP':<8}")
+    print("-" * 70)
+    for i, r in enumerate(valid):
+        print(f"{i+1:<6} {r['task']:<20} {r['ANISOTROPY']:<6} {r['MACROPORE_FACTOR']:<6} {r['NSE']:<8.4f} {r['PBIAS']:<8.2f} {r['PeakError']:<8.2f} {r['TimeToPeakError']:<8.2f}")
+    
+    errors = [r for r in results if 'error' in r]
+    if errors:
+        print("\nErrors:")
+        for e in errors:
+            print(f"  {e['task']}: {e['error']}")
+    print(f"\nResults saved to: {results_path}")
 
 if __name__ == '__main__':
     main()

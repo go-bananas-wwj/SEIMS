@@ -162,3 +162,17 @@ PYTHONPATH=seims python3 scripts/parallel_param_scan_v2.py
 
 ### 历史教训
 - **2026-04-30**：首次验证并行扫描可行，但 `base_params` 遗漏 `ANISOTROPY` 等参数，导致并行结果与串行基准不一致（NSE 差 0.05+）。修复：在脚本中显式包含所有 `SingleRun` 覆盖参数。
+
+## Parallel Calibration Scan Lessons Learned
+
+### 2026-05-01 Parallel Scan Findings
+- **Output directory location**: When using `-task <taskname>`, model outputs are created under `storm/OUTPUT_D8_DOWNUP-<taskname>--/`, NOT under the model root directory. The `MainSEIMS.output_name` property returns the directory name, but the actual path requires prepending `storm/` (or the config name subdirectory).
+- **FILE_OUT_SPEC required for task outputs**: Each new task_name must have corresponding FILE_OUT_SPEC entries copied from SingleRun, otherwise the model falls back to SingleRun and outputs to the default directory.
+- **af_evaluate.py argument parsing**: The script auto-detects the latest OUTPUT directory when called with < 4 arguments. To evaluate a specific directory, you MUST pass 4 arguments: `python3 af_evaluate.py <Q.txt> <observed.csv> <station_id> <outdir>`.
+- **PARAMETERS_SPEC field names**: The collection uses `TASK` (not `task_name`) and `SUB_MODEL` (not `configname`). `ImportCalibratedParameters()` works correctly, but querying with wrong field names leads to confusion.
+- **KI × FAST_RATIO scan results**:
+  - KI controls peak magnitude but degrades NSE when increased above 0.01.
+  - FAST_RATIO improves peak match (e.g., FR=0.95 brings PeakError to -5.5%) but catastrophically degrades NSE (to 0.096) and PBIAS.
+  - Best NSE found: KI=0.03 + FAST_RATIO=0.6 (NSE=0.423), still far below 0.5 target.
+  - Peak timing (~59h lag) is completely insensitive to both KI and FAST_RATIO.
+- **Conclusion from 16-combination scan**: The 59h peak timing lag is a structural issue in subsurface routing (IKW_IF/GW_RSVR) that cannot be fixed by KI or FAST_RATIO alone. ANISOTROPY, MACROPORE_FACTOR, or GW0/KG combinations should be tested next.

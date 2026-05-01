@@ -1,0 +1,13 @@
+Running 7 experiments...
+Base NSE target: >0.50
+Current best: NSE=0.4626, Baseflow=3.56 m3/s
+
+[ERROR] DPR0.0 failed after 0.1s: 
+[ERROR] DPR0.3 failed after 0.1s: 
+[ERROR] DPR0.6 failed after 0.1s: 
+[ERROR] DPR1.2 failed after 0.1s: 
+[ERROR] DPR2.0 failed after 0.1s: 
+[ERROR] DPR3.0 failed after 0.1s: 
+[ERROR] DPR5.0 failed after 0.1s: 
+
+=== Summary ===

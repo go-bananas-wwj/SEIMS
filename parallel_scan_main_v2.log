@@ -1,0 +1,132 @@
+============================================================
+Parallel Parameter Scan for SEIMS
+============================================================
+Scanning KI: [0.01, 0.02, 0.03, 0.05]
+Scanning FAST_RATIO: [0.6, 0.8, 0.9, 0.95]
+Total combinations: 16
+Max workers: 16
+============================================================
+[Scan_KI005_FR090] Starting KI=0.05, FAST_RATIO=0.9
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI005_FR090] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI005_FR090] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI005_FR090 -id 0 -mode 1
+[Scan_KI005_FR090] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI005_FR090--
+[Scan_KI005_FR090] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI005_FR090--
+[Scan_KI003_FR090] Starting KI=0.03, FAST_RATIO=0.9
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI003_FR090] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI003_FR090] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI003_FR090 -id 0 -mode 1
+[Scan_KI003_FR090] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI003_FR090--
+[Scan_KI003_FR090] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI003_FR090--
+[Scan_KI005_FR095] Starting KI=0.05, FAST_RATIO=0.95
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI005_FR095] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI005_FR095] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI005_FR095 -id 0 -mode 1
+[Scan_KI005_FR095] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI005_FR095--
+[Scan_KI005_FR095] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI005_FR095--
+[Scan_KI003_FR080] Starting KI=0.03, FAST_RATIO=0.8
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI003_FR080] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI003_FR080] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI003_FR080 -id 0 -mode 1
+[Scan_KI003_FR080] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI003_FR080--
+[Scan_KI003_FR080] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI003_FR080--
+[Scan_KI003_FR095] Starting KI=0.03, FAST_RATIO=0.95
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI003_FR095] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI003_FR095] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI003_FR095 -id 0 -mode 1
+[Scan_KI003_FR095] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI003_FR095--
+[Scan_KI003_FR095] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI003_FR095--
+[Scan_KI002_FR090] Starting KI=0.02, FAST_RATIO=0.9
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI002_FR090] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI002_FR090] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI002_FR090 -id 0 -mode 1
+[Scan_KI002_FR090] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI002_FR090--
+[Scan_KI002_FR090] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI002_FR090--
+[Scan_KI001_FR080] Starting KI=0.01, FAST_RATIO=0.8
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI001_FR080] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI001_FR080] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI001_FR080 -id 0 -mode 1
+[Scan_KI001_FR080] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI001_FR080--
+[Scan_KI001_FR080] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI001_FR080--
+[Scan_KI002_FR095] Starting KI=0.02, FAST_RATIO=0.95
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI002_FR095] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI002_FR095] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI002_FR095 -id 0 -mode 1
+[Scan_KI002_FR095] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI002_FR095--
+[Scan_KI002_FR095] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI002_FR095--
+[Scan_KI002_FR080] Starting KI=0.02, FAST_RATIO=0.8
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI002_FR080] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI002_FR080] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI002_FR080 -id 0 -mode 1
+[Scan_KI002_FR080] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI002_FR080--
+[Scan_KI002_FR080] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI002_FR080--
+[Scan_KI005_FR080] Starting KI=0.05, FAST_RATIO=0.8
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI005_FR080] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI005_FR080] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI005_FR080 -id 0 -mode 1
+[Scan_KI005_FR080] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI005_FR080--
+[Scan_KI005_FR080] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI005_FR080--
+[Scan_KI001_FR060] Starting KI=0.01, FAST_RATIO=0.6
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI001_FR060] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI001_FR060] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI001_FR060 -id 0 -mode 1
+[Scan_KI001_FR060] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI001_FR060--
+[Scan_KI001_FR060] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI001_FR060--
+[Scan_KI003_FR060] Starting KI=0.03, FAST_RATIO=0.6
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI003_FR060] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI003_FR060] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI003_FR060 -id 0 -mode 1
+[Scan_KI003_FR060] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI003_FR060--
+[Scan_KI003_FR060] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI003_FR060--
+[Scan_KI005_FR060] Starting KI=0.05, FAST_RATIO=0.6
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI005_FR060] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI005_FR060] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI005_FR060 -id 0 -mode 1
+[Scan_KI005_FR060] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI005_FR060--
+[Scan_KI005_FR060] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI005_FR060--
+[Scan_KI002_FR060] Starting KI=0.02, FAST_RATIO=0.6
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI002_FR060] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI002_FR060] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI002_FR060 -id 0 -mode 1
+[Scan_KI002_FR060] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI002_FR060--
+[Scan_KI002_FR060] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI002_FR060--
+[Scan_KI001_FR095] Starting KI=0.01, FAST_RATIO=0.95
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI001_FR095] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI001_FR095] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI001_FR095 -id 0 -mode 1
+[Scan_KI001_FR095] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI001_FR095--
+[Scan_KI001_FR095] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI001_FR095--
+[Scan_KI001_FR090] Starting KI=0.01, FAST_RATIO=0.9
+Inserted 20 calibration parameters for the model storm!
+[Scan_KI001_FR090] Copied 2 FILE_OUT_SPEC entries
+[Scan_KI001_FR090] Running: /workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model -thread 1 -fdir 0 -lyr 1 -host 127.0.0.1 -port 27017 -cfg storm -task Scan_KI001_FR090 -id 0 -mode 1
+[Scan_KI001_FR090] Evaluation failed, output_dir=/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI001_FR090--
+[Scan_KI001_FR090] Output dir does not exist: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/OUTPUT_D8_DOWNUP-Scan_KI001_FR090--
+
+============================================================
+SCAN SUMMARY
+============================================================
+Elapsed time: 377.3s
+
+Rank   Task                      KI     FR     NSE      PBIAS    PeakErr  TTP     
+--------------------------------------------------------------------------------
+
+Errors:
+  Scan_KI005_FR095: eval_failed
+  Scan_KI005_FR090: eval_failed
+  Scan_KI003_FR090: eval_failed
+  Scan_KI003_FR080: eval_failed
+  Scan_KI003_FR095: eval_failed
+  Scan_KI002_FR090: eval_failed
+  Scan_KI005_FR080: eval_failed
+  Scan_KI002_FR095: eval_failed
+  Scan_KI001_FR080: eval_failed
+  Scan_KI002_FR080: eval_failed
+  Scan_KI005_FR060: eval_failed
+  Scan_KI001_FR060: eval_failed
+  Scan_KI003_FR060: eval_failed
+  Scan_KI002_FR060: eval_failed
+  Scan_KI001_FR095: eval_failed
+  Scan_KI001_FR090: eval_failed
+
+Results saved to: /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/parallel_scan_results.json
