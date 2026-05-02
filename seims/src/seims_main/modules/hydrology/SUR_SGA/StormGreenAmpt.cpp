@@ -367,6 +367,19 @@ int StormGreenAmpt::Execute(void) {
 # endif
     }
     infiltFileFptr.close();
+    
+    // Diagnostic: sum exsPcp and infil over all cells
+    static FILE* diagf = nullptr;
+    if (diagf == nullptr) diagf = fopen("/tmp/sga_diag.csv", "w");
+    double sum_exs = 0, sum_inf = 0, sum_pnet = 0;
+    for (int i = 0; i < m_nCells; i++) {
+        sum_exs += m_exsPcp[i];
+        sum_inf += m_infil[i];
+        sum_pnet += m_netPcp[i];
+    }
+    fprintf(diagf, "%d,%.4f,%.4f,%.4f\n", counter, sum_pnet, sum_inf, sum_exs);
+    fflush(diagf);
+    
     return 0;
 }
 

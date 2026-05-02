@@ -4,6 +4,14 @@
 
 //using namespace std;  // Avoid this statement! by lj.
 
+// Diagnostic accumulators for flow source decomposition
+static double g_diag_prec = 0.0;
+static double g_diag_qs = 0.0;
+static double g_diag_qi = 0.0;
+static double g_diag_qg = 0.0;
+static int g_diag_count = 0;
+static int g_diag_step = -1;
+
 ImplicitKinematicWave_CH::ImplicitKinematicWave_CH() :
     m_nCells(-1), m_chNumber(-1), m_dt(-1.0f), m_substeps(2),
     m_CellWidth(-1.0f), //m_layeringMethod(DOWNUP),
@@ -307,13 +315,28 @@ void ImplicitKinematicWave_CH::ChannelFlow(int iReach, int iCell, int id, float 
 
     float dx = m_flowLen[iReach][iCell];
 
-    float qLat = (m_prec[id] / m_substeps) / 1000.f * m_chWidth[id] * dx / m_dt;
-    qLat += qgEachCell;
+    float qLat_prec = (m_prec[id] / m_substeps) / 1000.f * m_chWidth[id] * dx / m_dt;
+    float qLat_qg = qgEachCell;
+    float qLat_qs = m_qs[id][0] / m_substeps;
+    float qLat_qi = (m_qi != nullptr) ? m_qi[id] / m_substeps : 0.f;
+    float qLat = qLat_prec + qLat_qg + qLat_qs + qLat_qi;
 
-    //if (m_qs != nullptr)
-    qLat += m_qs[id][0] / m_substeps;
-    if (m_qi != nullptr) {
-        qLat += m_qi[id] / m_substeps;
+    // Diagnostic accumulation
+    g_diag_prec += qLat_prec;
+    g_diag_qs += qLat_qs;
+    g_diag_qi += qLat_qi;
+    g_diag_qg += qLat_qg;
+    g_diag_count++;
+    
+    static int dbg_called = 0;
+    if (dbg_called < 5) {
+        FILE* ferr = fopen("/tmp/chflow_dbg.txt", "a");
+        if (ferr) {
+            fprintf(ferr, "[CHFLOW-%d] reach=%d cell=%d id=%d prec=%e qs=%e qi=%e qg=%e qLat=%e\n",
+                   dbg_called, iReach, iCell, id, qLat_prec, qLat_qs, qLat_qi, qLat_qg, qLat);
+            fclose(ferr);
+        }
+        dbg_called++;
     }
 
     if (qLat < MIN_FLUX && qUp < MIN_FLUX) {
@@ -382,7 +405,7 @@ int ImplicitKinematicWave_CH::Execute() {
             int nReaches = it->second.size();
             //cout << "Number of reaches: " << nReaches << endl;
             // the size of m_reachLayers (map) is equal to the maximum stream order
-#pragma omp parallel for
+//#pragma omp parallel for  // Disabled for diagnostic
             for (int i = 0; i < nReaches; ++i) {
                 int reachIndex = it->second[i]; // index in the array, from 0
                 //m_qsInput[reachIndex+1] = 0.f;
@@ -405,6 +428,20 @@ int ImplicitKinematicWave_CH::Execute() {
         }
     }
     m_dt = dtOriginal;
+
+    // Output diagnostic for this time step
+    static FILE* diagf = nullptr;
+    if (diagf == nullptr) {
+        diagf = fopen("/tmp/ikwch_diag.csv", "w");
+        if (diagf) fprintf(diagf, "date,prec,qs,qi,qg,count\n");
+    }
+    if (diagf) {
+        fprintf(diagf, "%d,%.8f,%.8f,%.8f,%.8f,%d\n",
+                m_date, g_diag_prec, g_diag_qs, g_diag_qi, g_diag_qg, g_diag_count);
+        fflush(diagf);
+        g_diag_prec = g_diag_qs = g_diag_qi = g_diag_qg = 0.0;
+        g_diag_count = 0;
+    }
 
     return 0;
 }
