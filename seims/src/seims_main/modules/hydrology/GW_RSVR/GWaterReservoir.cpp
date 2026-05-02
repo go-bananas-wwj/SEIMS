@@ -194,6 +194,7 @@ void GWaterReservoir::SetValue(const char *key, FLTPT value) {
         m_CellWidth = value;
     } else if (StringMatch(sk, VAR_GW_KG[0])) {
         m_recessionCoefficient = value;
+        printf("[DEBUG-GW] KG loaded from param system: %.6f\n", (float)value);
     } else if (StringMatch(sk, VAR_Base_ex[0])) {
         m_recessionExponent = value;
     } else if (StringMatch(sk, VAR_GW0[0])) {
