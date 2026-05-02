@@ -51,7 +51,12 @@ void StormGreenAmpt:: InitialOutputs() {
                     m_soilFC[i][j] < 0.f) {
                     continue;
                 }
-                m_soilWtrSto[i][j] = m_initSoilWtrStoRatio[i] * m_soilPor[i][j];
+                // Modified: define MOIST_IN as relative saturation above field capacity
+                // soilWtrSto = FC + MOIST_IN * (Porosity - FC)
+                // MOIST_IN=0 -> at field capacity, MOIST_IN=1 -> saturated
+                float availStorage = m_soilPor[i][j] - m_soilFC[i][j];
+                if (availStorage < 0.f) availStorage = 0.f;
+                m_soilWtrSto[i][j] = m_soilFC[i][j] + m_initSoilWtrStoRatio[i] * availStorage;
             }
         }
         // std::cout << "\n[DEBUG] StormGreenAmpt Initialization Check:" << std::endl;
