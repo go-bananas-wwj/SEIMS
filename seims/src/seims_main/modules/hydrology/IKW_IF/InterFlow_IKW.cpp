@@ -259,7 +259,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         float potentialFlowVol = layer_q * (int)m_dt;
 
         // Add the fast bypass component of upstream flow directly to outflow
-        float fast_flow = qUp[j] * m_fastRatio;
+        float fast_flow = qUp[j] * effectiveBypass;
         m_subSurfQ[id][j] = layer_q + fast_flow;
         
 
