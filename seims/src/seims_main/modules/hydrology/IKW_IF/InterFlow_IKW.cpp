@@ -221,19 +221,9 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         float poreIndex = m_poreIndex[id][j];
         if (poreIndex < 1e-6f) poreIndex = 1e-6f;
         float campbell_exponent = 3.0f + 2.0f / poreIndex;
-        // Use available water saturation (above FC) for lateral flow
-        // Water at or below FC is held by soil matrix and does not contribute
-        // to lateral Darcy flow. Only gravity water above FC generates interflow.
-        float availableWater = m_soilWtrSto[id][j] - m_fieldCapacity[id][j];
-        float maxAvailable = m_porosity[id][j] - m_fieldCapacity[id][j];
-        float availableSaturation = 0.f;
-        if (maxAvailable > 1e-6f) {
-            availableSaturation = availableWater / maxAvailable;
-        }
-        if (availableSaturation < 0.f) availableSaturation = 0.f;
-        if (availableSaturation > 1.f) availableSaturation = 1.f;
-        // Base Darcy flow (matrix flow) based on available water saturation
-        float base_k = m_ks[id][j] / 1000.f / 3600.f * CalPow(availableSaturation, campbell_exponent);
+        float saturation = m_soilWtrSto[id][j] / m_porosity[id][j];
+        // Base Darcy flow (matrix flow)
+        float base_k = m_ks[id][j] / 1000.f / 3600.f * CalPow(saturation, campbell_exponent);
         // Anisotropy factor for macropore-rich volcanic ash soils
         base_k *= m_anisotropy;
         
