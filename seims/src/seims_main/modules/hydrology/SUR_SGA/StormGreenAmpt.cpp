@@ -152,6 +152,13 @@ bool StormGreenAmpt::CheckInputData() {
 int StormGreenAmpt::Execute(void) {
     InitialOutputs();
     counter++;
+    if (counter == 1) {
+        FILE* f = fopen("/tmp/sga_infilfactor.txt", "w");
+        if (f) {
+            fprintf(f, "m_infilFactor = %.4f\n", m_infilFactor);
+            fclose(f);
+        }
+    }
 # ifdef _DEBUG
     //string baseOutputPath = "G:\\program\\\seims\\\data\\log\\";
     std::ostringstream infiltOss;
@@ -255,20 +262,14 @@ int StormGreenAmpt::Execute(void) {
                 m_infilCapacitySurplus[i] = 0.f;
             }
             else {
-                m_infil[i] = Min(infilRate * dt * 1000.f, infilCap); // mm
+                float rawInfil = Min(infilRate * dt * 1000.f, infilCap); // mm
                 // Apply infiltration reduction factor to increase surface runoff
-                m_infil[i] *= m_infilFactor;
+                rawInfil *= m_infilFactor;
 
-                //cout << m_infil[i] << endl;
-                //check if the infiltration potential exceeds the available water
-                if (m_infil[i] > hWater) {
-                    m_infilCapacitySurplus[i] = m_infil[i] - hWater;
-                    //limit infiltration rate to available water supply
-                    m_infil[i] = hWater;
-                }
-                else {
-                    m_infilCapacitySurplus[i] = 0.f;
-                }
+                // Limit infiltration to available water, but INFIL_FACTOR now works
+                // even when infilRate*dt > hWater
+                m_infil[i] = Min(hWater, rawInfil);
+                m_infilCapacitySurplus[i] = (rawInfil > hWater) ? (rawInfil - hWater) : 0.f;
 
                 //Compute the cumulative depth of infiltration
                 m_accumuDepth[i] += m_infil[i];

@@ -184,7 +184,7 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
         float moistureRatio = m_soilWtrSto[id][j] / m_fieldCapacity[id][j];
         if (moistureRatio > 1.f) moistureRatio = 1.f;
         // Stable bypass: moisture-dependent with lower bound for macropore connectivity
-        float bypassFactor = max(0.3f, CalPow(moistureRatio, 0.5f));
+        float bypassFactor = Max(0.3f, CalPow(moistureRatio, 0.5f));
         float effectiveBypass = m_fastRatio * bypassFactor;
         if (effectiveBypass > 1.f) effectiveBypass = 1.f;
 
