@@ -584,7 +584,18 @@ void DataCenter::SetValue(ParamInfo<FLTPT>* param, SimulationModule* p_module) {
         param->Value = CVT_FLT(mask_raster_->GetCellWidth()); //cell size
     } else {
         if (init_params_.find(GetUpper(param->Name)) != init_params_.end()) {
-            param->Value = init_params_[GetUpper(param->Name)]->GetAdjustedValue();
+            ParamInfo<FLTPT>* p = init_params_[GetUpper(param->Name)];
+            param->Value = p->GetAdjustedValue();
+            // Debug: trace parameter loading
+            if (StringMatch(param->Name, "Kg") || StringMatch(param->Name, "GW0") ||
+                StringMatch(param->Name, "Ki") || StringMatch(param->Name, "MOIST_IN") ||
+                StringMatch(param->Name, "FAST_RATIO") || StringMatch(param->Name, "CONDUCTIVITY")) {
+                printf("[DEBUG-DC] Param %-20s Value=%.6f Impact=%.6f Change=%s Max=%.6f Min=%.6f Result=%.6f\n",
+                       param->Name.c_str(), p->Value, p->Impact, p->Change.c_str(),
+                       FloatEqual(p->Maximum, NODATA_VALUE) ? -9999.0 : p->Maximum,
+                       FloatEqual(p->Minimum, NODATA_VALUE) ? -9999.0 : p->Minimum,
+                       param->Value);
+            }
         } else {
             if (!StringMatch(param->Source, Source_ParameterDB_Optional)) {
                 throw ModelException("ModuleFactory", "SetValue",
