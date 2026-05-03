@@ -1,0 +1,7 @@
+[31m2026-05-03T22:22:42.485 ERROR [default] Class:ModuleFactory
+Function:ReadDLL
+Message:/workspace/SEIMS/build/seims/bin/seims_project//libTSD_RD.so does not exist or has no read permission! [ModuleFactory.cpp:99]
+[0m[31m2026-05-03T22:22:42.485 ERROR [default] Class:ModuleFactory
+Function:Constructor
+Message:Failed in constructing ModuleFactory! [main.cpp:102]
+[0m

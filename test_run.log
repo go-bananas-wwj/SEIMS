@@ -1,0 +1,21 @@
+FAILURE: Model folder  is not existed!
+Complete and recommended Usage:
+/workspace/SEIMS/build/seims/bin/seims_project/seims_omp -wp <modelPath> [-cfg <configName> -thread <threadsNum> -mode <mode> -filein_mongo <filein_mongo> -lyr <layeringMethod> -fdir <flowDirMethod> -host <IP> -port <port> -task <taskname> -sce <scenarioID> -cali <calibrationID> -id <subbasinID> -ll <logLevel>]
+	<modelPath> is the path of the SEIMS-based watershed model.
+	<configName> is the config name of specific model. By default, it is _BASE_.
+	<threadsNum> is the number of thread used by OpenMP, which must be greater or equal than 1 (default).
+	<mode> can be 0 (DAILY, default) or 1 (STORM).
+	<filein_mongo> can be 0 (default) or 1, to indicate loading file_in from MongoDB or not.
+	<layeringMethod> can be 0 (UPDOWN), 1 (DOWNUP), and 2 (EVEN).
+	<flowDirMethod> can be 0, 1, and 2, which means D8 (default), Dinf, and MFDmd, respectively.
+	<IP> is the address of MongoDB database, and <port> is its port number.
+		By default, MongoDB IP is 127.0.0.1 (i.e., localhost), and the port is 27017.
+	<taskname> is task name to separate different tasks under the same model directory.
+		By default, taskname is SingleRun.
+	<scenarioID> is the ID of BMPs Scenario which has been defined in BMPs database.
+		By default, the Scenario ID is -1, which means no scenarios will be simulated.
+	<calibrationID> is the ID of Calibration which has been defined in PARAMETERS table.
+		By default, the Calibration ID is -1, which means no calibration will be applied.
+	<subbasinID> is the subbasin that will be executed. 0 means the whole watershed. 9999 is reserved for Field version.
+	<logLevel> is the logging level: Trace, Debug, Info (default), Warning, Error, and Fatal.
+

@@ -88,8 +88,8 @@ int Percolation_DARCY::Execute() {
 				if (rechargeCap >= availableWater) {
 					rechargeCap = availableWater;
 				}
-                // Original: uniform deep percolation coefficient
-                rechargeCap *= g_deepPercCoef;
+                // Original: no deep percolation coefficient (c321a1ef behavior)
+                // rechargeCap *= g_deepPercCoef;
                 totalPrec += rechargeCap;
 
                 currentMoisture -= rechargeCap / m_rootDepth[i][j];
