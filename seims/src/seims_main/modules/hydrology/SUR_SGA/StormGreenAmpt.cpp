@@ -3,7 +3,7 @@
 #include "text.h"
 
 StormGreenAmpt::StormGreenAmpt() :
-    m_dt(-1), m_nCells(-1), m_tSnow(0.0f), m_t0(1.0f), m_infilFactor(1.0f), m_deepPercRate(0.0f),
+    m_dt(-1), m_nCells(-1), m_tSnow(0.0f), m_t0(1.0f), m_infilFactor(1.0f), m_deepPercRate(1.2f),
     m_maxSoilLyrs(-1), m_nSoilLyrs(nullptr),
     m_soilDepth(nullptr), m_soilPor(nullptr),
     m_soilClay(nullptr), m_soilSand(nullptr), m_ks(nullptr),
@@ -151,9 +151,10 @@ int StormGreenAmpt::Execute(void) {
     if (counter == 1) {
         FILE* f = fopen("/tmp/sga_infilfactor.txt", "w");
         if (f) {
-            fprintf(f, "m_infilFactor = %.4f\n", m_infilFactor);
+            fprintf(f, "m_infilFactor = %.4f, m_deepPercRate = %.4f\n", m_infilFactor, m_deepPercRate);
             fclose(f);
         }
+        printf("[DEBUG-SGA] m_infilFactor=%.4f m_deepPercRate=%.4f\n", m_infilFactor, m_deepPercRate);
     }
 # ifdef _DEBUG
     //string baseOutputPath = "G:\\program\\\seims\\\data\\log\\";

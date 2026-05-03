@@ -1,0 +1,88 @@
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.0_KG0.1
+Prepared GW0.0_KG0.1: GW0=0.0, KG=0.1
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.0_KG0.3
+Prepared GW0.0_KG0.3: GW0=0.0, KG=0.3
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.0_KG0.5
+Prepared GW0.0_KG0.5: GW0=0.0, KG=0.5
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.0_KG1.0
+Prepared GW0.0_KG1.0: GW0=0.0, KG=1.0
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.1_KG0.1
+Prepared GW0.1_KG0.1: GW0=0.1, KG=0.1
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.1_KG0.3
+Prepared GW0.1_KG0.3: GW0=0.1, KG=0.3
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.1_KG0.5
+Prepared GW0.1_KG0.5: GW0=0.1, KG=0.5
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.1_KG1.0
+Prepared GW0.1_KG1.0: GW0=0.1, KG=1.0
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.3_KG0.1
+Prepared GW0.3_KG0.1: GW0=0.3, KG=0.1
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.3_KG0.3
+Prepared GW0.3_KG0.3: GW0=0.3, KG=0.3
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.3_KG0.5
+Prepared GW0.3_KG0.5: GW0=0.3, KG=0.5
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.3_KG1.0
+Prepared GW0.3_KG1.0: GW0=0.3, KG=1.0
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.5_KG0.1
+Prepared GW0.5_KG0.1: GW0=0.5, KG=0.1
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.5_KG0.3
+Prepared GW0.5_KG0.3: GW0=0.5, KG=0.3
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.5_KG0.5
+Prepared GW0.5_KG0.5: GW0=0.5, KG=0.5
+Inserted 20 calibration parameters for the model storm!
+  Fixed VALUE fields for GW0.5_KG1.0
+Prepared GW0.5_KG1.0: GW0=0.5, KG=1.0
+
+Running 16 tasks with 16 workers...
+  GW0.0_KG0.1: rc=0, NSE=0.0635
+  GW0.5_KG0.3: rc=0, NSE=0.0635
+  GW0.3_KG0.5: rc=0, NSE=0.0635
+  GW0.1_KG1.0: rc=0, NSE=0.0635
+  GW0.0_KG1.0: rc=0, NSE=0.0635
+  GW0.1_KG0.5: rc=0, NSE=0.0635
+  GW0.3_KG1.0: rc=0, NSE=0.0635
+  GW0.5_KG0.5: rc=0, NSE=0.0635
+  GW0.3_KG0.1: rc=0, NSE=0.0635
+  GW0.0_KG0.5: rc=0, NSE=0.0635
+  GW0.1_KG0.3: rc=0, NSE=0.0635
+  GW0.0_KG0.3: rc=0, NSE=0.0635
+  GW0.3_KG0.3: rc=0, NSE=0.0635
+  GW0.1_KG0.1: rc=0, NSE=0.0635
+  GW0.5_KG1.0: rc=0, NSE=0.0635
+  GW0.5_KG0.1: rc=0, NSE=0.0635
+
+All done in 393.7s
+
+=== SUMMARY ===
+GW0.0_KG0.1: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.0_KG0.3: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.0_KG0.5: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.0_KG1.0: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.1_KG0.1: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.1_KG0.3: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.1_KG0.5: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.1_KG1.0: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.3_KG0.1: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.3_KG0.3: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.3_KG0.5: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.3_KG1.0: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.5_KG0.1: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.5_KG0.3: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.5_KG0.5: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+GW0.5_KG1.0: NSE=0.0635 PBIAS=-24.79% PeakError=-20.33% TTP=0.58h
+
+Best: GW0.0_KG0.1 with NSE=0.0635
