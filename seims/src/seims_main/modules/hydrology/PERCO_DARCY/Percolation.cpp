@@ -88,20 +88,8 @@ int Percolation_DARCY::Execute() {
 				if (rechargeCap >= availableWater) {
 					rechargeCap = availableWater;
 				}
-                // Layer-dependent deep percolation coefficient
-                // Surface layer: macropore-rich, faster percolation
-                // Bottom layer: restrict direct groundwater recharge, retain soil water for interflow
-                float layerCoef = g_deepPercCoef;
-                if (m_nSoilLyrs[i] == 1) {
-                    layerCoef = g_deepPercCoef * 0.8f;
-                } else if (j == 0) {
-                    layerCoef = g_deepPercCoef * 1.2f;
-                } else if (j == m_nSoilLyrs[i] - 1) {
-                    layerCoef = g_deepPercCoef * 0.6f;
-                } else {
-                    layerCoef = g_deepPercCoef * 1.0f;
-                }
-                rechargeCap *= layerCoef;
+                // Original: uniform deep percolation coefficient
+                rechargeCap *= g_deepPercCoef;
                 totalPrec += rechargeCap;
 
                 currentMoisture -= rechargeCap / m_rootDepth[i][j];
