@@ -7,6 +7,7 @@ InterFlow_IKW::InterFlow_IKW() :
     m_nCells(-1), m_dt(-1.0f), m_CellWidth(-1.0f), m_chWidth(nullptr),
     m_s0(nullptr), m_rootDepth(nullptr), m_ks(nullptr), m_landuseFactor(1.f),
     m_fastRatio(0.3f), m_anisotropy(10.0f), m_macroporeFactor(0.0f),
+    m_substeps(5),
     m_soilWtrSto(nullptr), m_porosity(nullptr), m_poreIndex(nullptr), m_fieldCapacity(nullptr),
     m_flowInIndex(nullptr), m_routingLayers(nullptr), m_nLayers(-1),m_nSoilLyrs(nullptr),
     m_qi(nullptr), m_h(nullptr), m_sr(nullptr), m_streamLink(nullptr), m_hReturnFlow(nullptr),
@@ -113,7 +114,7 @@ void InterFlow_IKW:: InitialOutputs() {
     }
 }
 
-bool InterFlow_IKW::FlowInSoil(const int id) {
+bool InterFlow_IKW::FlowInSoil(const int id, bool accumulateReturnFlow) {
 
     //Loop through all upstream cells
     vector<float> qUp(m_nSoilLyrs[id], 0.0f);
@@ -268,7 +269,9 @@ bool InterFlow_IKW::FlowInSoil(const int id) {
 	}
 
     // Add total return flow to surface runoff once, after all layers processed
-    m_sr[id] += m_hReturnFlow[id];
+    if (!accumulateReturnFlow) {
+        m_sr[id] += m_hReturnFlow[id];
+    }
 
     m_qi[id] = total_qi;
     m_h[id] = 1000 * total_h_vol / (m_CellWidth * m_CellWidth);
@@ -301,25 +304,53 @@ int InterFlow_IKW::Execute() {
 
     InitialOutputs();
 
-    for (int iLayer = 0; iLayer < m_nLayers; ++iLayer) {
-        // There are not any flow relationship within each routing layer.
-        // So parallelization can be done here.
-        int nCells = (int) m_routingLayers[iLayer][0];
-        //SetOpenMPThread(2);
-		int errCount = 0; //similar to SSR_DA, such that FlowInSoil(id) isn't called in omp loop
-//#pragma omp parallel for
-        for (int iCell = 1; iCell <= nCells; ++iCell) {
-            int id = (int) m_routingLayers[iLayer][iCell];
-            if (!FlowInSoil(id))
-            {
-                errCount++;
-            }
-        }
-        if (errCount > 0) {
-            throw ModelException(M_IKW_IF[0], "Execute:FlowInSoil",
-                                 "Please check the error message for more information");
+    // Substep routing: allow interflow to propagate multiple routing layers
+    // within a single model timestep, reducing peak timing lag.
+    float dtOriginal = m_dt;
+    m_dt = dtOriginal / m_substeps;
+
+    float* totalReturnFlow = nullptr;
+    if (m_nCells > 0) {
+        totalReturnFlow = new float[m_nCells];
+        for (int i = 0; i < m_nCells; i++) {
+            totalReturnFlow[i] = 0.f;
         }
     }
+
+    for (int sub = 0; sub < m_substeps; sub++) {
+        for (int iLayer = 0; iLayer < m_nLayers; ++iLayer) {
+            // There are not any flow relationship within each routing layer.
+            // So parallelization can be done here.
+            int nCells = (int) m_routingLayers[iLayer][0];
+            //SetOpenMPThread(2);
+            int errCount = 0; //similar to SSR_DA, such that FlowInSoil(id) isn't called in omp loop
+//#pragma omp parallel for
+            for (int iCell = 1; iCell <= nCells; ++iCell) {
+                int id = (int) m_routingLayers[iLayer][iCell];
+                if (!FlowInSoil(id, true))
+                {
+                    errCount++;
+                }
+                if (totalReturnFlow != nullptr) {
+                    totalReturnFlow[id] += m_hReturnFlow[id];
+                }
+            }
+            if (errCount > 0) {
+                throw ModelException(M_IKW_IF[0], "Execute:FlowInSoil",
+                                     "Please check the error message for more information");
+            }
+        }
+    }
+
+    // Apply accumulated return flow to surface runoff once per main timestep
+    if (totalReturnFlow != nullptr) {
+        for (int i = 0; i < m_nCells; i++) {
+            m_sr[i] += totalReturnFlow[i];
+        }
+        delete[] totalReturnFlow;
+    }
+
+    m_dt = dtOriginal;
     return 0;
 }
 
