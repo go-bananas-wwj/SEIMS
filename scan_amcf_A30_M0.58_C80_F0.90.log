@@ -1,0 +1,396 @@
+[INIT-DB] CheckModelPreparedData start...
+[INIT-DB] Creating InputStation...
+[INIT-DB] Reading climate site list...
+[INIT-DB] RegularMeasurement query: TMEAN, sites=8, records=4561, interval=300
+[INIT-DB] RegularMeasurement reading... 5000 docs processed
+[INIT-DB] RegularMeasurement reading... 10000 docs processed
+[INIT-DB] RegularMeasurement reading... 15000 docs processed
+[INIT-DB] RegularMeasurement reading... 20000 docs processed
+[INIT-DB] RegularMeasurement reading... 25000 docs processed
+[INIT-DB] RegularMeasurement reading... 30000 docs processed
+[INIT-DB] RegularMeasurement reading... 35000 docs processed
+[INIT-DB] RegularMeasurement reading... 40000 docs processed
+[INIT-DB] RegularMeasurement reading... 45000 docs processed
+[INIT-DB] RegularMeasurement reading... 50000 docs processed
+[INIT-DB] RegularMeasurement reading... 55000 docs processed
+[INIT-DB] RegularMeasurement total docs read: 59293
+[INIT-DB] RegularMeasurement query: TMAX, sites=8, records=4561, interval=300
+[INIT-DB] RegularMeasurement reading... 5000 docs processed
+[INIT-DB] RegularMeasurement reading... 10000 docs processed
+[INIT-DB] RegularMeasurement reading... 15000 docs processed
+[INIT-DB] RegularMeasurement reading... 20000 docs processed
+[INIT-DB] RegularMeasurement reading... 25000 docs processed
+[INIT-DB] RegularMeasurement reading... 30000 docs processed
+[INIT-DB] RegularMeasurement reading... 35000 docs processed
+[INIT-DB] RegularMeasurement reading... 40000 docs processed
+[INIT-DB] RegularMeasurement reading... 45000 docs processed
+[INIT-DB] RegularMeasurement reading... 50000 docs processed
+[INIT-DB] RegularMeasurement reading... 55000 docs processed
+[INIT-DB] RegularMeasurement total docs read: 59293
+[INIT-DB] RegularMeasurement query: TMIN, sites=8, records=4561, interval=300
+[INIT-DB] RegularMeasurement reading... 5000 docs processed
+[INIT-DB] RegularMeasurement reading... 10000 docs processed
+[INIT-DB] RegularMeasurement reading... 15000 docs processed
+[INIT-DB] RegularMeasurement reading... 20000 docs processed
+[INIT-DB] RegularMeasurement reading... 25000 docs processed
+[INIT-DB] RegularMeasurement reading... 30000 docs processed
+[INIT-DB] RegularMeasurement reading... 35000 docs processed
+[INIT-DB] RegularMeasurement reading... 40000 docs processed
+[INIT-DB] RegularMeasurement reading... 45000 docs processed
+[INIT-DB] RegularMeasurement reading... 50000 docs processed
+[INIT-DB] RegularMeasurement reading... 55000 docs processed
+[INIT-DB] RegularMeasurement total docs read: 59293
+[INIT-DB] RegularMeasurement query: SR, sites=8, records=4561, interval=300
+[INIT-DB] RegularMeasurement reading... 5000 docs processed
+[INIT-DB] RegularMeasurement reading... 10000 docs processed
+[INIT-DB] RegularMeasurement reading... 15000 docs processed
+[INIT-DB] RegularMeasurement reading... 20000 docs processed
+[INIT-DB] RegularMeasurement reading... 25000 docs processed
+[INIT-DB] RegularMeasurement reading... 30000 docs processed
+[INIT-DB] RegularMeasurement reading... 35000 docs processed
+[INIT-DB] RegularMeasurement reading... 40000 docs processed
+[INIT-DB] RegularMeasurement reading... 45000 docs processed
+[INIT-DB] RegularMeasurement reading... 50000 docs processed
+[INIT-DB] RegularMeasurement reading... 55000 docs processed
+[INIT-DB] RegularMeasurement total docs read: 59293
+[INIT-DB] RegularMeasurement query: WS, sites=8, records=4561, interval=300
+[INIT-DB] RegularMeasurement reading... 5000 docs processed
+[INIT-DB] RegularMeasurement reading... 10000 docs processed
+[INIT-DB] RegularMeasurement reading... 15000 docs processed
+[INIT-DB] RegularMeasurement reading... 20000 docs processed
+[INIT-DB] RegularMeasurement reading... 25000 docs processed
+[INIT-DB] RegularMeasurement reading... 30000 docs processed
+[INIT-DB] RegularMeasurement reading... 35000 docs processed
+[INIT-DB] RegularMeasurement reading... 40000 docs processed
+[INIT-DB] RegularMeasurement reading... 45000 docs processed
+[INIT-DB] RegularMeasurement reading... 50000 docs processed
+[INIT-DB] RegularMeasurement reading... 55000 docs processed
+[INIT-DB] RegularMeasurement total docs read: 59293
+[INIT-DB] RegularMeasurement query: RM, sites=8, records=4561, interval=300
+[INIT-DB] RegularMeasurement reading... 5000 docs processed
+[INIT-DB] RegularMeasurement reading... 10000 docs processed
+[INIT-DB] RegularMeasurement reading... 15000 docs processed
+[INIT-DB] RegularMeasurement reading... 20000 docs processed
+[INIT-DB] RegularMeasurement reading... 25000 docs processed
+[INIT-DB] RegularMeasurement reading... 30000 docs processed
+[INIT-DB] RegularMeasurement reading... 35000 docs processed
+[INIT-DB] RegularMeasurement reading... 40000 docs processed
+[INIT-DB] RegularMeasurement reading... 45000 docs processed
+[INIT-DB] RegularMeasurement reading... 50000 docs processed
+[INIT-DB] RegularMeasurement reading... 55000 docs processed
+[INIT-DB] RegularMeasurement total docs read: 59293
+[INIT-DB] RegularMeasurement query: P, sites=2, records=4561, interval=300
+[INIT-DB] RegularMeasurement reading... 5000 docs processed
+[INIT-DB] RegularMeasurement total docs read: 9122
+[INIT-DB] Climate site list done.
+[INIT-DB] Reading parameters...
+[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: BACT_SWF value=0.15 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: CO2 value=330 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: CO2HI value=660 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: COND_RATE value=3.75 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: ESCO value=0.95 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: HCOEF_PET value=0.0023 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: K_PET value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: A_BNK value=0.2 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: B_BNK value=0.05 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: BASE_EX value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: BNK0 value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: CHS0 value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: CHS0_PERC value=0.05 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: DF_COEF value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: EP_CH value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: GW0 value=1 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: GWMAX value=300 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: KG value=0.1 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: KI value=3 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.363 INFO  [default] Loaded parameter: MANNING value=0.08 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: MSK_CO1 value=0.75 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: MSK_X value=0.2 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: THETA value=0.75 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: GW_RECHARGE value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: GWRQ value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: ALGAE value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: CBOD value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: CHLORA value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: DISO2 value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: DISP value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: K_L value=0.75 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: K_N value=0.02 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: K_P value=0.025 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: NH3 value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: NO2 value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: NO3 value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: ORGN value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: ORGP value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: INIT_IS value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: PI_B value=1.35 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: OM value=2 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: SOL_CBN value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: AI0 value=50 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: AI1 value=0.08 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: AI2 value=0.015 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: AI3 value=1.6 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: AI4 value=2 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: AI5 value=3.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: AI6 value=1.07 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: BC1 value=0.55 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: BC2 value=1.1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: BC3 value=0.21 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: BC4 value=0.35 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: CDN value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: CH_ONCO value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: CH_OPCO value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: CMN value=0.002 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: COD_K value=0.7 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: COD_N value=6.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: CONRAINAMM value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: CONRAINNITRA value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: DRYDEP_NH4 value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: DRYDEP_NO3 value=5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: INITCONC_NH4 value=0.001 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: INITCONC_NO3 value=0.001 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: INITCONC_P value=0.001 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: KN_PADDY value=0.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: KV_PADDY value=0.4 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: LAMBDA0 value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.364 INFO  [default] Loaded parameter: LAMBDA1 value=0.03 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: LAMBDA2 value=0.0541 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: MUMAX value=2 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: NACTFR value=0.02 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: NPERCO value=0.5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: P_N value=0.5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: PHOSKD value=175 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: PPERCO value=10 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: PSP value=0.4 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RCA value=2 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RCN value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RHOQ value=0.3 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RK1 value=1.71 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RK2 value=50 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RK3 value=0.36 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RK4 value=2 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RNUM1 value=0.05 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RS1 value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RS2 value=0.05 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RS3 value=0.5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RS4 value=0.05 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: RS5 value=0.05 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: SDNCO value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: TFACT value=0.3 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: EPCO value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: N_UPDIS value=20 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: NFIXCO value=0.5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: NFIXMX value=20 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.365 INFO  [default] Loaded parameter: P_UPDIS value=20 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: BIO_E value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: BLAI value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: DLAI value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: ALAI_MIN value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: LAI_INIT value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: EVLAI value=3 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: EVPOT value=0.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: POT_NO3L value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: POT_SOLPL value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: POT_TILE value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: ADJ_PKR value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: CCOE value=0.05 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: CHDETCO value=0.001 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: CHTCCO value=0.8 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: DOWNCUT value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: ECO1 value=146 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: ECO2 value=146 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: OMEGA value=0.02 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: P_RF value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: RAIN_YRS value=10 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: RSD_COVCO value=0.3 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: SPCON value=0.0001 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: SPEXP value=1.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: SPL_DELRATIO value=0.1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: USLE_C value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: USLE_K value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: USLE_P value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: C_RAIN value=0.04 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: C_SNOW value=3 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: C_SNOW12 value=6.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: C_SNOW6 value=2.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: K_BLOW value=1 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: K_CURVATURE value=145 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: K_RAIN value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: K_SLOPE value=60 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: K_SNOW value=2 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: K_SUBLI value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: LAG_SNOW value=0.8 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: SHC_CROP value=50 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.366 INFO  [default] Loaded parameter: SNO50COV value=0.5 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SNOCOVMX value=20 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SWE0 value=10 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: T_SNOW value=0 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: T_WIND value=-27.27 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: T0 value=0.5 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: U0 value=10 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: UT0 value=6.98 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: CN2 value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: DEPRE_IN value=0.2 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: K_RUN value=2.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: K_SOIL10 value=1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: P_MAX value=30 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: POT_K value=0.1 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: RV_CO value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: S_FROZEN value=0.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SOIL_TA0 value=4.768 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SOIL_TA1 value=0.174 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SOIL_TA2 value=0.163 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SOIL_TA3 value=0.223 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SOIL_TB1 value=-1.361 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SOIL_TB2 value=-3.762 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SOIL_TD1 value=0.057 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SOIL_TD2 value=0.339 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: T_SOIL value=-5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: INFIL_FACTOR value=0.5 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SUR_DELAY value=0.1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: WEIGHT_P value=1 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: WEIGHT_PET value=1 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: WEIGHT_T value=1 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: COVERFRAC value=0.8 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: INTERC_MAX value=5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: INTERC_MIN value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: DORMHR value=0 impact=0 change=AC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: RSDIN value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: ACC value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: RANDROUGH value=0 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: T0_S value=0 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: GSI value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: VPDFR value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: FRGMAX value=1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: CURVA_WIND value=0 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: D_SNOW value=100 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SHC value=50 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SLOPE_WIND value=0 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: SUBBASIN value=0 impact=0 change=NC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: CLAY value=20.5354 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: CONDUCTIVITY value=100 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: DENSITY value=2.65 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.367 INFO  [default] Loaded parameter: DEPRESSION value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: POREINDEX value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: POROSITY value=0.737007 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: ROOTDEPTH value=1000 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: RUNOFF_CO value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: SAND value=32.3914 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: SLOPE value=0.1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: SOIL_T10 value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: SOILTEMP0 value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: MOIST_IN value=0.595 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: RESIDUAL value=0.05 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: WILTINGPOINT value=0.1 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: FIELDCAP value=0.50094 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: SW_CAP value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_WIDTH value=5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_DEPTH value=2 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_LEN value=1000 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_SLP value=0.001 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_SSLP value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_N value=0.05 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BNK_K value=150 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BED_K value=150 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BNK_BD value=1.5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BED_BD value=1.5 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BNK_COV value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BED_COV value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BNK_EROD value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BED_EROD value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BNK_D50 value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: CH_BED_D50 value=0 impact=1 change=RC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: FC_ADJUST value=1 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: DEEPCOEFFICIENT value=0 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: FAST_RATIO value=0.85 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: ANISOTROPY value=15 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: OL_SPEED_FACTOR value=1 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: MACROPORE_FACTOR value=12 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: DEEP_PERC_RATE value=1.2 impact=-9999 change=VC
+[0m[36m2026-05-04T08:40:13.368 INFO  [default] Loaded parameter: DEEP_PERC_COEF value=1 impact=0 change=NC
+[0m[CALI] param=ANISOTROPY
+[CALI-DONE] ANISOTROPY: Value=30.0000 Impact=30.0000 Change=VC
+[CALI] param=CH_N
+[CALI-DONE] CH_N: Value=0.1800 Impact=0.1800 Change=VC
+[CALI] param=CONDUCTIVITY
+[CALI-DONE] CONDUCTIVITY: Value=80.0000 Impact=80.0000 Change=VC
+[CALI] param=FAST_RATIO
+[CALI-DONE] FAST_RATIO: Value=0.9000 Impact=0.9000 Change=VC
+[CALI] param=FC_ADJUST
+[CALI-DONE] FC_ADJUST: Value=1.0000 Impact=1.0000 Change=VC
+[CALI] param=GW0
+[CALI-DONE] GW0: Value=0.5000 Impact=0.5000 Change=VC
+[CALI] param=KG
+[CALI-DONE] KG: Value=0.1000 Impact=0.1000 Change=VC
+[CALI] param=KI
+[CALI-DONE] KI: Value=0.0070 Impact=0.0070 Change=VC
+[CALI] param=K_BLOW
+[CALI-DONE] K_BLOW: Value=1.0000 Impact=1.0000 Change=VC
+[CALI] param=LAG_SNOW
+[CALI-DONE] LAG_SNOW: Value=0.3000 Impact=0.3000 Change=VC
+[CALI] param=MACROPORE_FACTOR
+[CALI-DONE] MACROPORE_FACTOR: Value=21.0000 Impact=21.0000 Change=VC
+[CALI] param=MANNING
+[CALI-DONE] MANNING: Value=0.0300 Impact=0.0300 Change=VC
+[CALI] param=MOIST_IN
+[CALI-DONE] MOIST_IN: Value=0.5800 Impact=0.5800 Change=VC
+[CALI] param=OL_SPEED_FACTOR
+[CALI-DONE] OL_SPEED_FACTOR: Value=0.5000 Impact=0.5000 Change=VC
+[CALI] param=SNO50COV
+[CALI-DONE] SNO50COV: Value=0.5000 Impact=0.5000 Change=VC
+[CALI] param=SNOCOVMX
+[CALI-DONE] SNOCOVMX: Value=20.0000 Impact=20.0000 Change=VC
+[CALI] param=T0
+[CALI-DONE] T0: Value=0.5000 Impact=0.5000 Change=VC
+[CALI] param=T_SNOW
+[CALI-DONE] T_SNOW: Value=0.0000 Impact=0.0000 Change=VC
+[CALI-SUMMARY] Total calibrated params: 18
+[INIT-DB] Parameters done.
+[INIT-DB] Reading mask raster...
+[INIT-DB] Reading subbasin data...
+[INIT-DB] Initializing subbasins...
+[INIT-DB] Reading reaches data...
+[INIT-DB] Reaches data done.
+[INIT-DB] CheckModelPreparedData done.
+[INIT] ModelMain constructor start...
+[INIT] Creating module list...
+[INIT] Module list created, loading parameters...
+[INIT] LoadParametersForModules start, 23 modules...
+[IKW_OL_SETVALUE] OL_SPEED_FACTOR set to 0.5000
+[DEBUG-DC] Param KI                   Value=0.007000 Impact=0.007000 Change=VC Max=10.000000 Min=0.000000 Result=0.007000
+[DEBUG-DC] Param FAST_RATIO           Value=0.900000 Impact=0.900000 Change=VC Max=9999.000000 Min=-9999.000000 Result=0.900000
+[DEBUG-DC] Param KG                   Value=0.100000 Impact=0.100000 Change=VC Max=10.000000 Min=0.001000 Result=0.100000
+[DEBUG-GW] KG loaded from param system: 0.100000
+[DEBUG-DC] Param GW0                  Value=0.500000 Impact=0.500000 Change=VC Max=50000.000000 Min=0.000000 Result=0.500000
+[INIT] LoadParametersForModules done in 0.476 sec.
+[INIT] Parameters loaded.
+[INIT] ModelMain constructor done.
+[36m2026-05-04T08:40:14.677 INFO  [TIMESPAN] [IO  ][Input] 5.509
+[0m[DEBUG-SGA] m_infilFactor=0.5000 m_deepPercRate=1.2000
+[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][ALL] 320.299
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libTSD_RD_P] 0.001
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libTSD_RD_TMEAN] 0.000
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libTSD_RD_TMAX] 0.000
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libTSD_RD_TMIN] 0.000
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libTSD_RD_SR] 0.000
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libTSD_RD_WS] 0.000
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libTSD_RD_RM] 0.000
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libITP_P] 1.917
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libITP_TMEAN] 5.757
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libITP_TMAX] 5.728
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libITP_TMIN] 5.718
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libITP_SR] 5.693
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libITP_WS] 5.721
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libITP_RM] 5.726
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libPI_MCS] 3.805
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libSNO_SP] 1.116
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libSUR_SGA] 19.102
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libDEP_FS] 0.803
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libIKW_OL] 99.199
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libIKW_IF] 124.024
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libPERCO_DARCY] 26.022
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libGW_RSVR] 3.392
+[0m[36m2026-05-04T08:45:34.976 INFO  [TIMESPAN] [COMP][libIKW_CH] 6.277
+[0m[36m2026-05-04T08:45:35.000 INFO  [TIMESPAN] [IO  ][Output] 0.024
+[0m[36m2026-05-04T08:45:35.000 INFO  [TIMESPAN] [SIMU][ALL] 325.832
+[0m

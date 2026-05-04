@@ -62,7 +62,7 @@ private:
     //		return -CalPow(-a, n);
     //}
 
-    bool FlowInSoil(int id, bool accumulateReturnFlow = false);
+    bool FlowInSoil(int id);
 
     void InitialOutputs(void);
 
@@ -131,7 +131,5 @@ private:
     /// number of soil layers of each cell
 	int *m_nSoilLyrs;
 	int m_maxSoilLyrs;
-    /// number of substeps for interflow routing (default 1)
-    int m_substeps;
 };
 #endif /* SEIMS_IKW_IF_H */

@@ -12,19 +12,34 @@
 - **算法来源**：整合自 SWAT、LISEM、WetSpa Extension、DHSVM、CASC2D 等。
 - **模拟模式**：支持日尺度 (daily, `simu_mode=0`) 和暴雨事件尺度 (storm, `simu_mode=1`)。
 - **并行支持**：OpenMP (`seims_omp`) 与 MPI+OpenMP (`seims_mpi`)。
-- **版本**：Python 包 `__version__ = "2.3"`。
+- **版本**：Python 包 `__version__ = "2.3"`（定义于 `seims/__init__.py`）。
 - **官方仓库**：https://github.com/lreis2415/SEIMS
 - **在线文档**：https://lreis2415.github.io/SEIMS/ (英文) / https://lreis2415.github.io/SEIMS/zh-cn/ (中文)
+
+## Key Configuration Files
+
+| 文件 | 作用 | 说明 |
+|------|------|------|
+| `CMakeLists.txt` (根 + `seims/`) | C++ 构建配置 | 根文件驱动全局，`seims/CMakeLists.txt` 添加子目录。CMake ≥ 3.1。 |
+| `seims/pyseims_env.yml` | Conda 环境定义 | Python 3.9 + gdal<3.6 + 若干依赖。创建方式：`conda env create -f seims/pyseims_env.yml`。 |
+| `seims/requirements.txt` | pip 依赖补充 | 包含 SALib、scoop、DEAP、PyGeoC 的 GitHub master 直链。**不要直接 `pip install -r`**，应通过 conda 环境创建。 |
+| `.editorconfig` | 代码风格约束 | 4 空格缩进、UTF-8、LF 换行。适用于 `*.py`、`*.h`、`*.cpp`、`*.hpp`、`*.c`、`*.cc`。 |
+| `seims/seims_model_cfg_template.ini` | 模型运行配置模板 | 定义 MongoDB 连接、模拟时段、并行线程数、流向与分层方法等。 |
+| `.github/workflows/*.yml` | CI/CD 流水线 | Ubuntu (GCC)、Windows (MSVC)、macOS (AppleClang) 三平台自动构建。 |
+| `docker/Dockerfile.TauDEMext` | Docker 镜像 | 基于 Debian 的 TauDEM_ext 构建镜像。 |
+| `docker/Dockerfile.test` | 测试镜像 | 基于 miniconda3，使用 conda-pack 打包 `pyseims` 环境。 |
+
+**注意**：本项目**没有** `setup.py`、`pyproject.toml`、`package.json` 或 `Cargo.toml`。Python 代码**不是** pip 可安装包，使用时需通过 `PYTHONPATH=seims` 引入。
 
 ## Technology Stack
 
 | 层级 | 技术 |
 |------|------|
-| 核心模拟引擎 | C++11, CMake, OpenMP, MPI (可选) |
+| 核心模拟引擎 | C++11, CMake, OpenMP, MPI (必须) |
 | 地理/栅格处理 | GDAL, TauDEM_ext (地形分析扩展) |
 | 数据存储 | MongoDB (WiredTiger), BSON, GridFS |
 | 预处理/后处理/校准 | Python 3.9, conda 环境 `pyseims` |
-| Python 关键依赖 | `PyGeoC`, `GDAL`, `pymongo`, `numpy`, `matplotlib`, `DEAP`, `scoop`, `SALib`, `Shapely`, `networkx` |
+| Python 关键依赖 | `PyGeoC` (≥0.3.6), `GDAL`, `pymongo`, `numpy`, `matplotlib`, `DEAP`, `scoop`, `SALib`, `Shapely`, `networkx` |
 | 测试框架 | GoogleTest (C++), 集成演示脚本 (Python) |
 | CI/CD | GitHub Actions (Linux/Ubuntu, Windows, macOS) |
 
@@ -35,17 +50,18 @@ SEIMS/
 ├── CMakeLists.txt              # 根构建脚本，驱动全部 C++ 代码
 ├── seims/
 │   ├── src/                    # C++ 源码
-│   │   ├── ccgl/               # 通用跨平台地理库 (GDAL/GridFS/工具)
+│   │   ├── ccgl/               # 通用跨平台地理库 (GDAL/GridFS/工具)，含独立测试
 │   │   ├── seims_main/         # 核心模拟框架
 │   │   │   ├── base/           # 静态库: util, data, bmps, module_setting, common_algorithm
-│   │   │   ├── modules/        # ~40+ 动态模块 (.so)，按领域分类
+│   │   │   ├── modules/        # ~40+ 动态模块 (.so)，按 8 个领域分类
 │   │   │   │   ├── climate/    # ITP, TSD_RD
 │   │   │   │   ├── hydrology/  # 暴雨模块: IKW_IF, IKW_OL, IKW_CH, GW_RSVR, PERCO_DARCY, SUR_SGA, etc.
 │   │   │   │   ├── hydrology_longterm/  # 长序列模块: PET_*, SNO_*, SOL_WB, MUSK_CH, etc.
 │   │   │   │   ├── erosion/    # MUSLE_I30, SERO_MUSLE, KinWavSed_*, etc.
 │   │   │   │   ├── nutrient/   # NutrCH_QUAL2E, NutrGW, etc.
 │   │   │   │   ├── ecology/    # AET_PTH, PG_EPIC, PG_ORYZA
-│   │   │   │   └── management/ # NPSMGT, PLTMGT_SWAT
+│   │   │   │   ├── management/ # NPSMGT, PLTMGT_SWAT
+│   │   │   │   └── test/       # 模块测试占位
 │   │   │   └── main/           # 入口程序
 │   │   │       ├── main_omp/   # seims_omp 可执行文件
 │   │   │       └── main_mpi/   # seims_mpi 可执行文件
@@ -61,7 +77,7 @@ SEIMS/
 │   ├── parameters_sensitivity/ # SALib 敏感性分析
 │   ├── scenario_analysis/      # BMP 情景分析
 │   ├── utility/                # I/O、配置解析、绘图工具
-│   ├── agent/                  # Agent 自动化框架 (tools, core, knowledge)
+│   ├── agent/                  # Agent 自动化框架 (cli, core, knowledge, tools, pipeline_configs)
 │   ├── test/                   # Python 集成演示脚本 (demo_*.py)
 │   ├── run_seims.py            # Python 驱动入口，封装 C++ 二进制调用
 │   ├── requirements.txt        # pip 依赖 (警告：不要直接 pip install -r)
@@ -78,12 +94,14 @@ SEIMS/
 └── challenges/                 # 实验结果存档目录
 ```
 
+每个模块类别目录（如 `modules/hydrology/`）下都有独立的 `CMakeLists.txt`，负责将该类别下的源文件编译为动态库。
+
 ## Build System & Commands
 
 ### 构建前提
 - CMake ≥ 3.1
 - C++11 编译器 (GCC/Clang/MSVC)
-- MPI (必须，OpenMPI 或 MPICH)
+- **MPI (必须)**，OpenMPI、MPICH 或 MSMPI
 - OpenMP (可选但推荐)
 - GDAL
 - MongoDB C driver (bson + mongoc)

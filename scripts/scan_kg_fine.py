@@ -1,0 +1,86 @@
+import os
+import subprocess
+import multiprocessing
+from pymongo import MongoClient
+
+MODEL_DIR = "/workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model"
+SEIMS_BIN = "/workspace/SEIMS/build/seims/bin/seims_project/seims_omp"
+DB_NAME = "demo_AndrewsForest30m_model"
+
+base_params = {
+    "ANISOTROPY": 30.0,
+    "CH_N": 0.18,
+    "CONDUCTIVITY": 50.0,
+    "FAST_RATIO": 0.90,
+    "FC_ADJUST": 1.0,
+    "GW0": 0.0,
+    "KG": 0.1,
+    "KI": 0.007,
+    "K_BLOW": 1.0,
+    "LAG_SNOW": 0.3,
+    "MACROPORE_FACTOR": 21.0,
+    "MANNING": 0.03,
+    "MOIST_IN": 0.58,
+    "OL_SPEED_FACTOR": 0.5,
+    "SNO50COV": 0.5,
+    "SNOCOVMX": 20.0,
+    "T0": 0.5,
+    "T_SNOW": 0.0,
+}
+
+kg_vals = [0.10, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.18]
+
+def run_combo(kg):
+    task_name = f"KG{kg:.3f}_FINE"
+    
+    client = MongoClient("127.0.0.1", 27017)
+    db = client[DB_NAME]
+    db["PARAMETERS_SPEC"].delete_many({"TASK": task_name})
+    
+    params = dict(base_params)
+    params["KG"] = kg
+    
+    docs = []
+    for name, impact in params.items():
+        docs.append({
+            "NAME": name,
+            "IMPACT": impact,
+            "CHANGE": "VC",
+            "SUB_MODEL": "storm",
+            "TASK": task_name,
+            "VALUE": impact,
+        })
+    if docs:
+        db["PARAMETERS_SPEC"].insert_many(docs)
+    
+    for doc in db["FILE_OUT_SPEC"].find({"TASK": "SingleRun"}):
+        del doc["_id"]
+        doc["TASK"] = task_name
+        db["FILE_OUT_SPEC"].replace_one(
+            {"TASK": task_name, "OUTPUTID": doc["OUTPUTID"]},
+            doc,
+            upsert=True
+        )
+    
+    client.close()
+    
+    cmd = [
+        SEIMS_BIN,
+        "-wp", MODEL_DIR,
+        "-cfg", "storm",
+        "-mode", "1",
+        "-fdir", "0",
+        "-lyr", "1",
+        "-thread", "1",
+        "-task", task_name,
+    ]
+    logfile = f"/workspace/SEIMS/scan_kg_{task_name}.log"
+    with open(logfile, "w") as f:
+        subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT)
+    return task_name
+
+if __name__ == "__main__":
+    print(f"Scanning {len(kg_vals)} combinations...")
+    with multiprocessing.Pool(8) as pool:
+        results = pool.map(run_combo, kg_vals)
+    print("Done:", results)

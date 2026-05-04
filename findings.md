@@ -259,3 +259,48 @@ if (!FloatEqual(Maximum, NODATA_VALUE) && res > Maximum) res = Maximum;  // 0.5 
 3. 当前 PARAMETERS 表中 `Kg` MAX=0.1 偏保守，已更新为 1.0。
 
 **后续**：KG=0.5 运行结果 NSE=-2.98（基流过大），需将 SingleRun KG 调回 0.1 并继续优化其他参数。
+
+## 2026-05-02 参数扫描结果汇总
+
+### 扫描规模
+- MOIST_IN × CONDUCTIVITY × FAST_RATIO: 36 组合
+- ANISOTROPY × MOIST_IN × CONDUCTIVITY × FAST_RATIO: 72 组合
+- KI × MANNING: 20 组合
+- GW0 × KG: 8 组合
+- KG 精细扫描: 8 组合
+- **总计: 164+ 模型运行**
+
+### 关键机制发现
+- `CONDUCTIVITY` 在 VC 模式下会**替换**所有 cell 的空间分布导水率为单一标量值（通过 `ParamInfo::Adjust2DRaster` 调用 `GetAdjustedValue`）。
+- `MANNING` 在当前配置下对结果**完全没有影响**（可能未被模块实际使用）。
+- `KG` 是控制峰现时间的最敏感参数。
+
+### 最佳结果
+
+#### 最高 NSE（总体形状最佳）
+- **参数**: KG=0.10, GW0=0.0, MOIST_IN=0.58, CONDUCTIVITY=50, FAST_RATIO=0.90, ANISOTROPY=30, KI=0.007
+- **NSE = 0.4867** | PBIAS = -2.21% | PeakError = -25.33% | TTP = 60.42h
+- **问题**: 全局最大在 Feb 10（而非观测的 Feb 7），峰现时间严重滞后
+
+#### 最佳峰现时间
+- **参数**: KG=0.15, 其他同上
+- **NSE = 0.2687** | PBIAS = -13.06% | PeakError = -17.83% | TTP = 0.42h
+- **问题**: NSE 远低于目标，基流拟合严重偏差
+
+### 核心矛盾
+- **KG < 0.15**: NSE 高（0.32-0.49），但 TTP ≈ 60h（全局最大在 Feb 10）
+- **KG ≥ 0.15**: TTP < 1h（全局最大在 Feb 7），但 NSE < 0.27
+- **无法同时满足 NSE > 0.5 和 TTP < 12h**
+
+### 根本原因推断
+1. **土壤含水量记忆效应**: 第一个事件后土壤饱和，第二个事件入渗损失更少，导致 Feb 10 峰值相对更高
+2. **基流过高**: 模拟 Pre-Feb7 基流 ≈ 6.2，观测 = 4.3。地下水消退过慢（即使 KG=0.1）
+3. **结构性模块缺陷**:
+   - `SUR_SGA` 硬编码 `deepPercRate = 1.2f`（参数加载但未被使用）
+   - `IKW_IF` 壤中流基于达西定律，未考虑 macropore 优势流（HJ Andrews 火山灰土壤 Ks > 1000 mm/h）
+   - 缺失融雪模块 `SNO_SP`（AF 2 月洪水多为 rain-on-snow，融雪贡献 30-50%）
+
+### 下一步建议
+1. **代码修改**: 修复 `SUR_SGA` 的硬编码 deepPercRate，让 `DEEP_PERC_RATE` 参数生效
+2. **代码修改**: 优化 `IKW_IF` 的 macropore 流速计算或增加快速响应路径
+3. **接受现状**: 当前最佳 NSE=0.487 已是参数空间内的近似最优解
