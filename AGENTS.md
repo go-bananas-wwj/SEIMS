@@ -273,6 +273,23 @@ python seims/pyseims_check.py
   - **缺失融雪模块（SNO_SP）** — AF 2 月洪水多为 rain-on-snow，融雪可能贡献 30–50% 径流。
 - **不要期望仅靠参数 sweep 修复峰现时间**，但坡度数据损坏是本次滞后的首要原因。
 
+### 6. PARAMETERS_SPEC 必须包含 SUB_MODEL 字段
+- **2026-05-05 关键发现**：C++ `DataCenterMongoDB::ReadCalibrateParametersInDB()` 查询 `PARAMETERS_SPEC` 时**硬编码同时匹配 `SUB_MODEL` 和 `TASK`**：
+  ```cpp
+  bson_t* b = BCON_NEW("SUB_MODEL", BCON_UTF8(model_cfgname_.c_str()),
+                       "TASK", BCON_UTF8(task_name_.c_str()));
+  ```
+- **若某参数缺少 `SUB_MODEL` 字段，查询不会匹配**，该参数将回退到 `PARAMETERS` 集合的默认值，导致校准失效且极难排查。
+- **案例**：`SingleRun` 的 `ANISOTROPY` 因缺少 `SUB_MODEL: "storm"`，实际使用默认值 15 而非校准值 32，导致 NSE 从 **0.7329 暴跌至 0.5784**，TTP 从 **8.75h 恶化到 84.75h**。
+- **修复**：手动补全缺失字段：
+  ```javascript
+  db.PARAMETERS_SPEC.updateOne(
+    {TASK: "SingleRun", NAME: "ANISOTROPY"},
+    {$set: {SUB_MODEL: "storm"}}
+  )
+  ```
+- **预防措施**：每次插入/更新 `PARAMETERS_SPEC` 时，务必显式包含 `SUB_MODEL: "storm"`（或当前 config name）。导入脚本若未设置该字段，需修复脚本。
+
 ---
 
 ## Task-specific Constraints
@@ -299,15 +316,23 @@ python seims/pyseims_check.py
 6. 用 `seims/agent/tools/af_evaluate.py` 评估（自动识别最新 OUTPUT）。
 7. 若 benchmark NSE < 0，先检查水文过程线形态与输入数据完整性 — **数据损坏无法通过 NSGA-II 修复**。
 
-### Andrews Forest storm-specific parameters（latest）
+### Andrews Forest storm-specific parameters（latest, 2026-05-05）
 | 参数 | 推荐值 | 说明 |
 |------|--------|------|
-| MANNING | 0.08 | 森林坡面流，文献 0.05–0.15 |
+| ANISOTROPY | 32 | 水平/垂直饱和导水率比，控制壤中流速 |
+| CH_N | 0.85 | 河道曼宁系数，影响峰现时间（存在阈值行为） |
 | Conductivity | 15 mm/h | HJ Andrews 火山灰土壤表层 Ks > 1000 mm/h，15 为等效剖面值 |
-| GW0 | 80 mm | 初始地下水储量 |
-| Kg | 0.1 | 地下水消退系数（1/day） |
-| MOIST_IN | 0.85 | 初始土壤含水率（已从 0.95 下调以降低基流） |
+| FAST_RATIO | 1.00 | 优先流比例， moisture-scaled bypass 的上限 |
+| FC_ADJUST | 1 | 田间持水量调整系数 |
+| GW0 | 0.5 | 初始地下水储量（mm 或相对值，视模块实现） |
+| KG | 0.1 | 地下水消退系数（1/day） |
+| KI | 0.007 | 壤中流传输系数 |
+| MACROPORE_FACTOR | 21 | 大孔隙流因子 |
+| MANNING | 0.03 | 坡面曼宁系数（已下调以匹配洪峰） |
+| MOIST_IN | 0.58 | 初始土壤含水率（相对田间持水量） |
+| OL_SPEED_FACTOR | 0.5 | 坡面流速加速因子 |
 - `0_SLOPE` 单位：**tan(slope)**（drop/distance），非角度或弧度。`IKW_CH` 通过 `IKW_OL` 输出获得弧度坡度，故 `0_SLOPE` 主要用于 `IKW_IF` 和 `PI_MCS`。
+- **当前最佳结果**：NSE = **0.7329**, TTP = **8.75 h**, PBIAS = **-4.42%**。
 
 ---
 
