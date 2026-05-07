@@ -1,0 +1,88 @@
+# SEIMS Andrews Forest 暴雨模型最小复现环境
+# 多阶段构建：编译 → 打包 → 运行时（无构建工具、无 MongoDB 服务器）
+#
+# 构建：
+#   docker build -f docker/Dockerfile.repro-minimal -t seims-af-repro:latest .
+#
+# 运行（需外部 MongoDB，推荐 docker-compose）：
+#   docker compose -f docker-compose.repro.yml up -d
+#
+# 预期镜像大小：~400-600MB
+
+# ==========================================
+# Stage 1: 编译 C++ 项目
+# ==========================================
+FROM ubuntu:22.04 AS cpp-builder
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y \
+    build-essential cmake \
+    libgdal-dev libmongoc-dev libopenmpi-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace/SEIMS
+COPY cmake cmake
+COPY seims/src seims/src
+COPY CMakeLists.txt .
+COPY .editorconfig .
+
+RUN mkdir -p build && cd build \
+    && cmake .. -DCMAKE_BUILD_TYPE=Release \
+    && make -j$(nproc) seims_omp
+
+# ==========================================
+# Stage 2: 打包 Python 环境
+# ==========================================
+FROM continuumio/miniconda3 AS conda-builder
+
+WORKDIR /workspace/SEIMS
+COPY seims seims
+
+RUN conda install -c conda-forge conda-pack \
+    && conda env create -f ./seims/pyseims_env.yml \
+    && conda-pack -n pyseims -o /tmp/env.tar \
+    && mkdir /venv && cd /venv && tar -xf /tmp/env.tar \
+    && rm /tmp/env.tar \
+    && /venv/bin/conda-unpack \
+    && /venv/bin/pip install --upgrade \
+        "https://github.com/lreis2415/PyGeoC/archive/master.zip"
+
+# ==========================================
+# Stage 3: 运行时镜像（最小化）
+# ==========================================
+FROM debian:bookworm-slim AS runner
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# 只安装运行时库（无编译工具）
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgdal32 \
+    libmongoc-1.0-0 \
+    libgomp1 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# 复制 Python 环境
+COPY --from=conda-builder /venv /venv
+
+# 复制 C++ 二进制和模块
+COPY --from=cpp-builder /workspace/SEIMS/build/seims/bin/seims_project /opt/seims/bin
+
+# 复制源码中的 Python 脚本（preprocess/postprocess/evaluate 等）
+COPY seims /workspace/SEIMS/seims
+COPY scripts /workspace/SEIMS/scripts
+COPY data/Andrews_Forest/demo_AndrewsForest30m_model/storm /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/storm
+
+# 设置环境
+ENV PATH=/opt/seims/bin:/venv/bin:$PATH
+ENV PYTHONPATH=/workspace/SEIMS/seims:$PYTHONPATH
+ENV SEIMS_BIN=/opt/seims/bin/seims_omp
+ENV LD_LIBRARY_PATH=/opt/seims/bin:$LD_LIBRARY_PATH
+
+WORKDIR /workspace/SEIMS
+
+# 入口脚本
+COPY docker/docker-entrypoint-minimal.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint-minimal.sh
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint-minimal.sh"]
+CMD ["/bin/bash"]

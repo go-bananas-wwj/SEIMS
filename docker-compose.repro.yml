@@ -1,37 +1,67 @@
-# SEIMS Andrews Forest 暴雨模型复现 Docker Compose
-# 
-# 使用说明：
-#   1. 确保本地有 MongoDB 数据目录（如 /workspace/seims-dev/mongo_data）
-#   2. 确保本地有 SEIMS 项目源码和数据目录
-#   3. 运行：docker compose -f docker-compose.repro.yml up -d
-#   4. 进入容器：docker compose -f docker-compose.repro.yml exec seims-af bash
+# SEIMS Andrews Forest 暴雨模型最小复现环境
+# 使用独立 MongoDB 容器 + 最小化 SEIMS 镜像
 #
-# 在容器内运行模型：
+# 前置条件：
+#   1. 本地已有 MongoDB 数据目录（如 ./mongo_data）
+#   2. 或首次运行需先执行数据预处理导入 MongoDB
+#
+# 首次运行（导入数据到 MongoDB）：
+#   docker compose -f docker-compose.repro.yml run --rm seims-af \
+#     python -c "from preprocess.main import workflow; workflow()" -ini /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/preprocess_linux.ini
+#
+# 启动服务（MongoDB + SEIMS 环境）：
+#   docker compose -f docker-compose.repro.yml up -d
+#
+# 进入容器运行模型：
+#   docker compose -f docker-compose.repro.yml exec seims-af bash
 #   cd /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model
-#   $SEIMS_BIN -wp . -cfg storm -mode 1 -fdir 0 -lyr 1 -thread 4
+#   seims_omp -wp . -cfg storm -mode 1 -fdir 0 -lyr 1 -thread 4
+#
+# 评估结果：
+#   docker compose -f docker-compose.repro.yml exec seims-af bash
+#   cd /workspace/SEIMS
+#   PYTHONPATH=seims python3 seims/agent/tools/af_evaluate.py \
+#     data/Andrews_Forest/demo_AndrewsForest30m_model/storm/OUTPUT_D8_DOWNUP--/Q.txt \
+#     data/Andrews_Forest/data_prepare/observed/observed_Q_storm.csv 1 \
+#     data/Andrews_Forest/demo_AndrewsForest30m_model/storm/OUTPUT_D8_DOWNUP--/
 
 version: "3.8"
 
 services:
-  seims-af:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile.repro
-    image: seims-af-repro:latest
-    container_name: seims-af-repro
-    # 挂载数据卷（根据本地路径修改）
+  mongodb:
+    image: mongo:7
+    container_name: seims-af-mongo
+    restart: unless-stopped
     volumes:
-      # SEIMS 源码（开发调试用，可选）
-      - .:/workspace/SEIMS
-      # Andrews Forest 流域数据
-      - ./data:/workspace/SEIMS/data
-      # MongoDB 数据目录（必须）
-      - /workspace/seims-dev/mongo_data:/workspace/seims-dev/mongo_data
+      # MongoDB 数据持久化（根据本地路径修改）
+      - ${MONGO_DATA:-./mongo_data}:/data/db
     ports:
       - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  seims-af:
+    image: ${SEIMS_IMAGE:-ghcr.io/go-bananas-wwj/seims-af-repro-minimal:latest}
+    container_name: seims-af-repro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    volumes:
+      # 挂载 Andrews Forest 完整数据（空间数据 + 配置 + 观测）
+      - ./data/Andrews_Forest:/workspace/SEIMS/data/Andrews_Forest:ro
+      # 挂载 challenges 目录（用于保存实验结果）
+      - ./challenges:/workspace/SEIMS/challenges
+      # 挂载 MongoDB 参数导入脚本输出（如需更新参数）
+      - ./scripts:/workspace/SEIMS/scripts
     environment:
-      - MONGO_DATA=/workspace/seims-dev/mongo_data
       - PYTHONPATH=/workspace/SEIMS/seims
+      - SEIMS_BIN=/opt/seims/bin/seims_omp
+      # MongoDB 连接地址（容器内通过服务名访问）
+      - MONGO_HOST=mongodb
+      - MONGO_PORT=27017
     stdin_open: true
     tty: true
     command: /bin/bash

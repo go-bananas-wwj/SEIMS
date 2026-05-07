@@ -123,19 +123,96 @@ _Water Resource Management_ 32: 155–177.
    - `docker/Dockerfile.repro`：一键构建包含 C++ 编译产物 + pyseims 环境的复现镜像
    - `docker-compose.repro.yml`：一键启动容器（需挂载 data/ 和 mongo_data/）
 
-### Docker 复现
+### Docker 复现（最小化环境）
+
+> **镜像地址**：`ghcr.io/go-bananas-wwj/seims-af-repro-minimal:latest`
+>
+> 由 GitHub Actions 自动构建，只包含 SEIMS 运行时的最小依赖（C++ 二进制 + Python 环境），**不含 MongoDB 服务器**。
+
+#### 前置条件
+
+1. 安装 [Docker](https://docs.docker.com/get-docker/) + [Docker Compose](https://docs.docker.com/compose/install/)
+2. 克隆本仓库并切换到 `validation-2026-05-07` 分支：
+   ```bash
+   git clone git@github.com:go-bananas-wwj/SEIMS.git
+   cd SEIMS
+   git checkout validation-2026-05-07
+   ```
+3. 准备 MongoDB 数据目录（或空目录用于新导入）：
+   ```bash
+   mkdir -p mongo_data
+   ```
+
+#### 方式一：直接拉取镜像运行（推荐）
 
 ```bash
-# 构建镜像
-docker build -f docker/Dockerfile.repro -t seims-af-repro:latest .
+# 1. 拉取镜像
+docker pull ghcr.io/go-bananas-wwj/seims-af-repro-minimal:latest
 
-# 运行容器（挂载数据和 MongoDB）
-docker run -it \
-  -v $(pwd)/data:/workspace/SEIMS/data \
-  -v /path/to/mongo_data:/workspace/seims-dev/mongo_data \
-  -p 27017:27017 \
-  seims-af-repro:latest
+# 2. 启动 MongoDB + SEIMS 容器（使用 docker-compose）
+docker compose -f docker-compose.repro.yml up -d
+
+# 3. 进入 SEIMS 容器
+docker compose -f docker-compose.repro.yml exec seims-af bash
+
+# 4. 在容器内运行模型
+cd /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model
+seims_omp -wp . -cfg storm -mode 1 -fdir 0 -lyr 1 -thread 4
+
+# 5. 评估结果
+PYTHONPATH=/workspace/SEIMS/seims python3 \
+  /workspace/SEIMS/seims/agent/tools/af_evaluate.py \
+  /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/storm/OUTPUT_D8_DOWNUP--/Q.txt \
+  /workspace/SEIMS/data/Andrews_Forest/data_prepare/observed/observed_Q_storm.csv 1 \
+  /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model/storm/OUTPUT_D8_DOWNUP--/
 ```
+
+#### 方式二：本地构建镜像
+
+如果镜像尚未构建或需要修改：
+
+```bash
+# 构建最小化镜像（多阶段，最终只含运行时）
+docker build -f docker/Dockerfile.repro-minimal -t seims-af-repro-minimal:latest .
+
+# 单独启动 MongoDB
+docker run -d --name mongo -v $(pwd)/mongo_data:/data/db -p 27017:27017 mongo:7
+
+# 运行 SEIMS 容器并连接 MongoDB
+docker run -it \
+  -v $(pwd)/data/Andrews_Forest:/workspace/SEIMS/data/Andrews_Forest:ro \
+  -v $(pwd)/challenges:/workspace/SEIMS/challenges \
+  --link mongo:mongodb \
+  seims-af-repro-minimal:latest
+```
+
+#### 参数复现
+
+当前最佳参数已写入 MongoDB `PARAMETERS_SPEC`（`TASK=SingleRun`），运行模型时自动加载：
+
+```
+ANISOTROPY=32, CH_N=0.85, CONDUCTIVITY=15, MOIST_IN=0.58,
+MANNING=0.03, KI=0.007, KG=0.1, GW0=0.5, FAST_RATIO=1.0,
+MACROPORE_FACTOR=21, OL_SPEED_FACTOR=0.5
+```
+
+如需重新导入参数：
+```bash
+cd /workspace/SEIMS
+PYTHONPATH=seims python3 -c "from preprocess.main import ImportCalibratedParameters; ImportCalibratedParameters()" \
+  -ini data/Andrews_Forest/demo_AndrewsForest30m_model/preprocess_linux.ini
+```
+
+#### 镜像说明
+
+| 特性 | 说明 |
+|------|------|
+| 基础镜像 | `debian:bookworm-slim` (~30MB) |
+| C++ 编译 | 多阶段构建，最终镜像**不含** gcc/cmake |
+| Python 环境 | `conda-pack` 精简版，仅含运行时依赖 |
+| MongoDB | **不包含**，需外部容器或宿主机提供 |
+| 数据挂载 | 运行时通过 `-v` 挂载 `data/` 和 `mongo_data/` |
+| 预期大小 | ~400-600MB |
 
 ## Support
 
