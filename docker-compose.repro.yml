@@ -1,0 +1,37 @@
+# SEIMS Andrews Forest 暴雨模型复现 Docker Compose
+# 
+# 使用说明：
+#   1. 确保本地有 MongoDB 数据目录（如 /workspace/seims-dev/mongo_data）
+#   2. 确保本地有 SEIMS 项目源码和数据目录
+#   3. 运行：docker compose -f docker-compose.repro.yml up -d
+#   4. 进入容器：docker compose -f docker-compose.repro.yml exec seims-af bash
+#
+# 在容器内运行模型：
+#   cd /workspace/SEIMS/data/Andrews_Forest/demo_AndrewsForest30m_model
+#   $SEIMS_BIN -wp . -cfg storm -mode 1 -fdir 0 -lyr 1 -thread 4
+
+version: "3.8"
+
+services:
+  seims-af:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.repro
+    image: seims-af-repro:latest
+    container_name: seims-af-repro
+    # 挂载数据卷（根据本地路径修改）
+    volumes:
+      # SEIMS 源码（开发调试用，可选）
+      - .:/workspace/SEIMS
+      # Andrews Forest 流域数据
+      - ./data:/workspace/SEIMS/data
+      # MongoDB 数据目录（必须）
+      - /workspace/seims-dev/mongo_data:/workspace/seims-dev/mongo_data
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_DATA=/workspace/seims-dev/mongo_data
+      - PYTHONPATH=/workspace/SEIMS/seims
+    stdin_open: true
+    tty: true
+    command: /bin/bash

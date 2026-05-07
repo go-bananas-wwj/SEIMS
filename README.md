@@ -85,6 +85,58 @@ _Water Resource Management_ 32: 155–177.
 + Liu, J., Fang, P., Que, Y., Zhu, L.-J., Duan, Z., Tang, G., Liu, P., Ji, M., Liu, Y., **2022**. [A dataset of lake-catchment characteristics for the Tibetan Plateau](https://doi.org/10.5194/essd-14-3791-2022). Earth Syst. Sci. Data, 14: 3791–3805.
 
 
+## Recent Changes (2026-05)
+
+本次更新聚焦于 **Andrews Forest 流域暴雨模型（Storm Mode）的参数校准、关键 Bug 修复与泛化性验证**。详细文档见项目内以下目录：
+
+| 文档路径 | 内容 |
+|----------|------|
+| `challenges/GENERALIZATION_TEST/VALIDATION_SUMMARY.md` | 参数泛化性验证完整报告（Phase 1 多事件 + Phase 2 长序列） |
+| `challenges/GENERALIZATION_TEST/FULLSEQ_JANAPR_v2_report.md` | 长序列（2015-01-01 ~ 04-24）评估报告 |
+| `knowledge/SEIMS_Storm_Model_Adjustments.md` | 模型调整历史与关键发现 |
+| `DOCX/SEIMS_FIXES.md` | 已修复 Bug 清单（Q.txt 追加模式、CONDUCTIVITY 强制覆盖、MOIST_IN 初始化等） |
+| `DOCX/IMPROVEMENT_PLAN_v2.md` | 改进计划与待办事项 |
+| `AGENTS.md` | 项目级 Agent 规范（含 MongoDB 生命周期、模型运行命令、参数加载规则等） |
+
+### 主要变更摘要
+
+1. **C++ 核心 Bug 修复**
+   - `PrintInfo.cpp`：Q.txt 输出改为 truncate 模式，解决重复追加问题
+   - `GW_RSVR`：修复水质量守恒、数组越界
+   - `IKW_IF`：修复 poreIndex 除零崩溃
+   - `PERCO_DARCY`：修复内存泄漏
+
+2. **物理过程调整**
+   - `IKW_IF`：恢复 linear moisture scaling 用于优先流
+   - `SUR_SGA`：重构渗透逻辑，保留 surplus 并支持 infilFactor 缩放
+   - `IKW_OL`：MANNING 除以 speedFactor 以提高坡面流速
+
+3. **数据修复**
+   - `0_SLOPE` 坡度 GridFS 数据从 DEM 重新计算（平均坡度 0.0011 → 0.405 rad）
+   - `db_import_precipitation.py`：自动检测 intensity 文件名，避免降水单位错误转换
+
+4. **参数优化（Andrews Forest Storm）**
+   - 最佳参数组合：`ANISOTROPY=32, CH_N=0.85, CONDUCTIVITY=15, MOIST_IN=0.58, MANNING=0.03, KI=0.007, KG=0.1, GW0=0.5`
+   - Feb Event 校准基准：NSE=0.7489, TTP=8.75h, PBIAS=-4.95%
+
+5. **Docker 复现环境**
+   - `docker/Dockerfile.repro`：一键构建包含 C++ 编译产物 + pyseims 环境的复现镜像
+   - `docker-compose.repro.yml`：一键启动容器（需挂载 data/ 和 mongo_data/）
+
+### Docker 复现
+
+```bash
+# 构建镜像
+docker build -f docker/Dockerfile.repro -t seims-af-repro:latest .
+
+# 运行容器（挂载数据和 MongoDB）
+docker run -it \
+  -v $(pwd)/data:/workspace/SEIMS/data \
+  -v /path/to/mongo_data:/workspace/seims-dev/mongo_data \
+  -p 27017:27017 \
+  seims-af-repro:latest
+```
+
 ## Support
 
 SEIMS is an open source software. Support is provided through the Github issues and Email of present developers.
